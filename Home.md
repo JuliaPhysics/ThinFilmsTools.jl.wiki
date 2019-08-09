@@ -1,4 +1,4 @@
-Welcome to the ThinFilmsTools.jl wiki!
+Welcome to the [ThinFilmsTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl) wiki!
 
 The package provides tools for the design and characterisation of thin films written in Julia.
 
