@@ -18,7 +18,7 @@ using Main.MixingRules: looyengaspheres
 ```
 
 ### Define the parameters of the beam
-The first thing to do is to define the parameters for the beam or the incident light to the structure, by setting the wavelength range (nanometers) and the angle of incidence. The λ0 parameter is the reference wavelength. Note that the angle of incidence must be wrapped into a vector.
+The first thing to do is to define the parameters for the beam or the incident light to the structure, by setting the wavelength range (nanometers) and the angle of incidence. The `λ0` parameter is the reference wavelength. Note that the angle of incidence must be wrapped into a vector.
 
 ```julia
 λi = 400 # intial wavelength [nm]
