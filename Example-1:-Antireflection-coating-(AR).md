@@ -4,10 +4,11 @@ Let's calculate an AR spectra defining three different layers plus the incident 
 
 
 ### Load modules
+We will use the Plots and LaTeXStrings packages for plotting and then load the modules for the calculations. The RIdb.jl and MixingRules.jl are not part of ThinFilmsTools.jl itself, as they are database for index of refraction and mixing rules.
+
 ```julia
 using Plots, LaTeXStrings
 pyplot(reuse=false, grid=false)
-closeall()
 include("ThinFilmsTools.jl")
 using Main.ThinFilmsTools
 include("RIdb.jl") # collection of refractive indexes data
@@ -17,6 +18,7 @@ using Main.MixingRules: looyengaspheres
 ```
 
 ### Define the parameters of the beam
+The first thing to do is to define the parameters for the beam or the incident light to the structure, by setting the wavelength range (nanometers) and the angle of incidence. The \lambda0.
 
 ```julia
 # Define beam
