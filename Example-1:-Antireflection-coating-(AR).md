@@ -75,4 +75,4 @@ And to plot the profile of indexes of refraction inside the structure:
 ```julia
 TMMOplotNprofile(sol;)
 ```
-![Example 1: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoating-jl/Nprofile.png "Example 1: AR Coating")
+![Example 1: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoating-jl/Nprofile.png "Example 1: AR Coating, Index of refraction profile")
