@@ -67,12 +67,12 @@ plot(TMMOplotSpectra1D(), sol.Beam.λ, [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(so
 gui()
 ```
 
-And we get:
-
 ![Example 1: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoating-jl/Spectra.png "Example 1: AR Coating")
 
 And to plot the profile of indexes of refraction inside the structure:
 
+
 ```julia
 TMMOplotNprofile(sol;)
 ```
+![Example 1: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoating-jl/Nprofile.png "Example 1: AR Coating")
