@@ -63,7 +63,9 @@ sol = TMMOptics(beam, layers)
 The results can be plotted using some recipes and functions included in the package. For instance, for plotting the Reflectance, Transmittance and Absorbance spectra, we could do:
 
 ```julia
-plot(TMMOplotSpectra1D(), sol.Beam.λ, [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(sol.Spectra.Rp.+sol.Spectra.Tp)], label=["Reflectance" "Transmittance" "Absorbance"], line=([:solid :dash :dashdot]))
+plot(TMMOplotSpectra1D(), sol.Beam.λ,
+     [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(sol.Spectra.Rp.+sol.Spectra.Tp)],
+     label=["Reflectance" "Transmittance" "Absorbance"], line=([:solid :dash :dashdot]))
 gui()
 ```
 
