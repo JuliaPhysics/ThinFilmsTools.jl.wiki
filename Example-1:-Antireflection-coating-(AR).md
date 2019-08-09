@@ -1,5 +1,3 @@
-# ThinFilmTools.jl
-
 ## Example 2: antireflection (AR) coating
 Last Update: Aug 9, 2019<br>
 
