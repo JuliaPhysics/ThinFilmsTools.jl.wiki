@@ -49,8 +49,11 @@ plot(TMMOplotSpectra1D(), sol.Beam.λ, [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(so
 gui()
 ```
 
+![Example 1: Single layer](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/singleLayer-jl/Spectra.png "Example 1: Single layer, Spectra")
+
 And to plot the profile of indexes of refraction inside the structure:
 
 ```julia
 TMMOplotNprofile(sol;)
 ```
+![Example 1: Single layer](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/singleLayer-jl/Nprofile.png "Example 1: Single layer, Index of refraction profile")
