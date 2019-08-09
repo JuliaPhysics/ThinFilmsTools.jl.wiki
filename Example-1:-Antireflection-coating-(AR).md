@@ -50,3 +50,25 @@ l3 = LayerTMMO(type=:GT, n=looyengaspheres(air(beam.λ),silicon(beam.λ),0.41), 
 l4 = LayerTMMO(type=:GT, n=silicon(beam.λ), d=0.)
 layers = [l0, l1, l2, l3, l4, l5]
 ```
+
+
+### Call main script
+After defining the parameters we call the main function for it `TMMOptics` and store the results in `sol`:
+
+```julia
+sol = TMMOptics(beam, layers)
+```
+
+### Optional examples to plot results
+The results can be plotted using some recipes and functions included in the package. For instance, for plotting the Reflectance, Transmittance and Absorbance spectra, we could do:
+
+```julia
+plot(TMMOplotSpectra1D(), sol.Beam.λ, [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(sol.Spectra.Rp.+sol.Spectra.Tp)], label=["Reflectance" "Transmittance" "Absorbance"], line=([:solid :dash :dashdot]))
+gui()
+```
+
+And to plot the profile of indexes of refraction inside the structure:
+
+```julia
+TMMOplotNprofile(sol;)
+```
