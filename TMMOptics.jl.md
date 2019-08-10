@@ -44,3 +44,31 @@ Where `TMMOptics` is the main function to compute the optical quantities exporte
 ```
 
 By setting `θ` and `λ` as arrays with more than one element each, the quantities that depends on them will be output as 2d-array or 3d-array.
+
+`TMMOptics.jl` performs the calculations by default for both types, p/TM and s/TE waves, at every run.
+
+### Materials type
+
+To define each layer in the sequence, the `LayerTMMO` structure is exported to ensure the proper parameters are included. For this, we invoke it as follow: `LayerTMMO(type=, n=, d=, nλ0=)`.
+
+#### First argument: type
+
+The first argument is used to define how treat the input thickness parameter `d`. `type` takes one of the following values for each layer:
+
+`type = :GT`, which indicates an input layer with its complex index of refraction `n` and geometrical thickness `d` in nanometers. Here, `d` has to be defined as the actual (physical) thickness of the layer.
+
+`type = :OT`, which is used to construct a layer with refractive `n` and the fraction of optical thickness at `beam.λ0`. This is useful for multilayer stacks normally written in terms of quarter/half-wave layers.
+
+Both types can be mixed into a sequence of layers, for instance:
+
+```julia
+LayerTMMO(type=:GT, n=air(beam.λ), d=0.),
+LayerTMMO(type=:GT, n=looyengaspheres(air(beam.λ),silicon(beam.λ),0.89), d=77.)
+LayerTMMO(type=:OT, n=dummy(beam.λ, 1.45, 0.), d=1/4.)
+LayerTMMO(type=:OT, n=dummy(beam.λ, 3.45, 0.), d=1/4.)
+```
+
+
+`nseq::Array{Materials}` is an array setting the sequence of the materials involved in the simulation, containing the information about the index of refraction and the thickness and type of thickness that compose the multilayer stack. The order set here will be used to alternate the layers in the multilayer.
+
+The first element in `nseq` indicates the incident medium while the last one the substrate.
