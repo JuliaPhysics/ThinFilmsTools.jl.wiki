@@ -57,7 +57,7 @@ The first argument is used to define how treat the input thickness parameter `d`
 
 `type = :GT`, which indicates an input layer with its complex index of refraction `n` and geometrical thickness `d` in nanometers. Here, `d` has to be defined as the actual (physical) thickness of the layer.
 
-`type = :OT`, which is used to construct a layer with refractive `n` and the fraction of optical thickness at `beam.λ0`. This is useful for multilayer stacks normally written in terms of quarter/half-wave layers.
+`type = :OT`, which is used to construct a layer with refractive `n` and the fraction of optical thickness at `beam.λ0`. This is useful for multilayer stacks ([Distributed Bragg Reflector](https://en.wikipedia.org/wiki/Distributed_Bragg_reflector)) normally specified in terms of quarter/half-wave layers.
 
 Both types can be mixed into a sequence of layers, for instance:
 
@@ -75,10 +75,14 @@ LayerTMMO(type=:OT, n=dummy(beam.λ, 3.45, 0.), d=1/4., nλ0=dummy([beam.λ0], 3
 LayerTMMO(type=:GT, n=dummy(beam.λ, 3.45, 0.), d=200., nλ0=dummy([beam.λ0], 3.45, 0.))
 ```
 
-Notice that if `λ0 ∈ λ`, this parameter is ignored.
+Notice that if `λ0 ∈ λ` the parameter `nλ0` is ignored.
 
+The structure of layers to simulate is set by letting the input `layers` to collect the information defined before. For instance, to define a thin film single layer with a incident (air) and substrate (silicon) media, we can write:
 
+```julia
+layers = [ LayerTMMO(type=:GT, n=air(beam.λ), d=0.),
+           LayerTMMO(type=:GT, n=looyengaspheres(air(beam.λ),silicon(beam.λ),0.89), d=250.),
+           LayerTMMO(type=:GT, n=silicon(beam.λ), d=0.)
+```
 
-`nseq::Array{Materials}` is an array setting the sequence of the materials involved in the simulation, containing the information about the index of refraction and the thickness and type of thickness that compose the multilayer stack. The order set here will be used to alternate the layers in the multilayer.
-
-The first element in `nseq` indicates the incident medium while the last one the substrate.
+For all cases, the thicknesses of the first and last layers are not taken into account as the calculations are performed for semi-infinite incident/substrate media, so we just put a zero regardless of the subtype.
