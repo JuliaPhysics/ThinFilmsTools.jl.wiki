@@ -47,9 +47,9 @@ By setting `θ` and `λ` as arrays with more than one element each, the quantiti
 
 `TMMOptics.jl` performs the calculations by default for both types, p/TM and s/TE waves, at every run.
 
-### Materials type
+### Material type
 
-To define each layer in the sequence, the `LayerTMMO` structure is exported to ensure the proper parameters are included. For this, we invoke it as follow: `LayerTMMO(type=, n=, d=, nλ0=)`.
+To define each layer in the sequence, the `LayerTMMO` structure is a `Material` subtype exported to ensure the proper parameters are included. For this, we invoke it as follow: `LayerTMMO(type=, n=, d=, nλ0=)`.
 
 #### First argument: type
 
@@ -67,6 +67,16 @@ LayerTMMO(type=:GT, n=looyengaspheres(air(beam.λ),silicon(beam.λ),0.89), d=77.
 LayerTMMO(type=:OT, n=dummy(beam.λ, 1.45, 0.), d=1/4.)
 LayerTMMO(type=:OT, n=dummy(beam.λ, 3.45, 0.), d=1/4.)
 ```
+
+The parameter `nλ0` is optional and is to be used when the wavelength range, `λ`, defined in `beam` does not include the reference wavelength, `λ0`. In this case, you must define the index of refraction at this wavelength, for example:
+
+```julia
+LayerTMMO(type=:OT, n=dummy(beam.λ, 3.45, 0.), d=1/4., nλ0=dummy([beam.λ0], 3.45, 0.))
+LayerTMMO(type=:GT, n=dummy(beam.λ, 3.45, 0.), d=200., nλ0=dummy([beam.λ0], 3.45, 0.))
+```
+
+Notice that if `λ0 ∈ λ`, this parameter is ignored.
+
 
 
 `nseq::Array{Materials}` is an array setting the sequence of the materials involved in the simulation, containing the information about the index of refraction and the thickness and type of thickness that compose the multilayer stack. The order set here will be used to alternate the layers in the multilayer.
