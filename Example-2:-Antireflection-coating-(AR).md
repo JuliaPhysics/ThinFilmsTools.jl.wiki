@@ -79,3 +79,5 @@ And to plot the profile of indexes of refraction inside the structure:
 TMMOplotNprofile(sol;)
 ```
 ![Example 2: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoating-jl/Nprofile.png "Example 2: AR Coating, Index of refraction profile")
+
+The light strike the system from the left to the right, being the incident medium the leftmost one and the substrate the rightmost one.
