@@ -65,7 +65,8 @@ The results can be plotted using some recipes and functions included in the pack
 ```julia
 plot(TMMOplotSpectra1D(), sol.Beam.λ,
      [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(sol.Spectra.Rp.+sol.Spectra.Tp)],
-     label=["Reflectance" "Transmittance" "Absorbance"], line=([:solid :dash :dashdot]))
+     label=["Reflectance" "Transmittance" "Absorbance"],
+     line=([:solid :dash :dashdot]), grid=false)
 gui()
 ```
 
