@@ -81,8 +81,22 @@ The structure of layers to simulate is set by letting the input `layers` to coll
 
 ```julia
 layers = [ LayerTMMO(type=:GT, n=air(beam.λ), d=0.),
-           LayerTMMO(type=:GT, n=looyengaspheres(air(beam.λ),silicon(beam.λ),0.89), d=250.),
+           LayerTMMO(type=:GT, n=sno2f(beam.λ), d=250.),
            LayerTMMO(type=:GT, n=silicon(beam.λ), d=0.)
 ```
 
 For all cases, the thicknesses of the first and last layers are not taken into account as the calculations are performed for semi-infinite incident/substrate media, so we just put a zero regardless of the subtype.
+
+## Optional input arguments
+
+### Electromagnetic field (EMF) flag
+
+`emfflag::Bool = true` is a flag that indicates whether to compute the field distribution inside the multilayer or not. If `emfflag=true`, the EMF is computed, while if `emfflag=false` is not. This is useful especially when you just want the reflectance or transmission spectra information but not the field distribution. The default value is `false`.
+
+### Number of layers division for EMF calculation
+
+`h::Int64` set the number of sub-layers the script will use to divide each layer defined in `layers` to calculate the EMF. If you set `emfflag=true` then you might want to set this to, say `10`, to better visualise the field distribution. You can think as to have more resolution when increasing `h`. The default value is `1`. If `emfflag=false`, then `h` is neglected.
+
+### Photonic band gap flag
+
+`pbgflag::Bool = false` indicates whether to calculate or not the photonic dispersion. It is only useful when computing photonic crystals whithout defects, i.e., when computing binary periodic systems that alternate two different refractive indexes. By default `pbgflag = false`. Notice that when `λ0 ∉ λ` the `pbgflag` is set to `false`.
