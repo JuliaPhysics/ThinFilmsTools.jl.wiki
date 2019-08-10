@@ -99,4 +99,4 @@ For all cases, the thicknesses of the first and last layers are not taken into a
 
 ### Photonic band gap flag
 
-`pbgflag::Bool = false` indicates whether to calculate or not the photonic dispersion. It is only useful when computing photonic crystals whithout defects, i.e., when computing binary periodic systems that alternate two different refractive indexes. By default `pbgflag = false`. Notice that when `λ0 ∉ λ` the `pbgflag` is set to `false`.
+`pbgflag::Bool = false` indicates whether to calculate or not the photonic dispersion. It is only useful when computing photonic crystals whithout defects, i.e., when computing binary periodic systems that alternate two different refractive indexes. By default `pbgflag=false`. Notice that when `λ0 ∉ λ` the `pbgflag` is set to `false`.
