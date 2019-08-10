@@ -60,3 +60,5 @@ And to plot the profile of indexes of refraction inside the structure:
 TMMOplotNprofile(sol;)
 ```
 ![Example 1: Single layer](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/singleLayer-jl/Nprofile.png "Example 1: Single layer, Index of refraction profile")
+
+This last plot is useful to see the indexes of refraction, at the reference wavelength, across the structure. The light strike the system from the left to the right, being the incident medium the leftmost one and the substrate the rightmost one.
