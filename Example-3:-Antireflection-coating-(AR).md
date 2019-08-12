@@ -1,4 +1,4 @@
-Last Update: Aug 9, 2019<br>
+Last Update: Aug 12, 2019<br>
 
 Let's calculate an AR spectra defining three different layers plus the incident and emergent media. The parameters for each layer are taken from [Solar Energy Materials & Solar Cells 95, 3069 (2011)](https://dx.doi.org/10.1016/j.solmat.2011.06.036).
 
@@ -70,7 +70,7 @@ plot(TMMOplotSpectra1D(), sol.Beam.λ,
 gui()
 ```
 
-![Example 2: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoating-jl/Spectra.png "Example 2: AR Coating, Spectra")
+![Example 3: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoating-jl/Spectra.png "Example 3: AR Coating, Spectra")
 
 And to plot the profile of indexes of refraction inside the structure:
 
@@ -78,6 +78,6 @@ And to plot the profile of indexes of refraction inside the structure:
 ```julia
 TMMOplotNprofile(sol;)
 ```
-![Example 2: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoating-jl/Nprofile.png "Example 2: AR Coating, Index of refraction profile")
+![Example 3: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoating-jl/Nprofile.png "Example 3: AR Coating, Index of refraction profile")
 
 The light strike the system from the left to the right, being the incident medium the leftmost one and the substrate the rightmost one.
