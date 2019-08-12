@@ -40,7 +40,9 @@ layers = [ LayerTMMO1DIso(type=:GT, n=RIdb.dummy(beam.λ, 1., 0.), d=0., nλ0=RI
 
 After defining the parameters we call the main function for it `TMMO1DIsotropic` and store the results in sol:
 
+```julia
 sol = TMMO1DIsotropic(beam, layers)
+```
 
 ### Optional examples to plot results
 
@@ -51,7 +53,7 @@ plot(TMMOplotSpectraAngle1D(), sol.Beam.θ, [sol.Spectra.Rp[1,:], sol.Spectra.Rs
 gui()
 ```
 
-
+![Example 2: Brewster](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples/4wiki/brewsterAngle-jl/Spectra.png "Example 2: Brewster's angle, Spectra")
 
 
 And we plot the refractive index profile
@@ -60,6 +62,6 @@ And we plot the refractive index profile
 TMMOplotNprofile(sol)
 ```
 
-
+![Example 2: Brewster](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples/4wiki/brewsterAngle-jl/Spectra.png "Example 2: Brewster's angle, Nprofile")
 
 Where we can see the last two layers having the same index of refraction, but different thicknesses, since the last one is the substrate, treated as semi-infinite medium.
