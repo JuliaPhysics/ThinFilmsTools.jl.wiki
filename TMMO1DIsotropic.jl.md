@@ -107,6 +107,62 @@ For all cases, the thicknesses of the first and last layers are not taken into a
 
 ### `solution` in details
 
+`solution::TMMO1DIsotropic <: Output` is a structure containing different subtypes of outputs depending on their relation (more or less). There are five subtypes included in the output:
 
+### Spectra subtype of output
 
+`solution.Spectra` contains information on the reflectance, transmittance and fresnell coefficients spectra. Inside this subtype there exist the following fields:
 
+`Rp::Array{Float64}(length(beam.λ), length(beam.θ))`: p-TM wave reflectance.
+
+`Rs::Array{Float64}(length(beam.λ), length(beam.θ))`: s-TE wave reflectance.
+
+`Tp::Array{Float64}(length(beam.λ), length(beam.θ))`: p-TM wave transmittance.
+
+`Ts::Array{Float64}(length(beam.λ), length(beam.θ))`: s-TE wave transmittance.
+
+`ρp::Array{ComplexF64}(length(beam.λ), length(beam.θ))`: p-TM wave complex reflection coefficient.
+
+`ρs::Array{ComplexF64}(length(beam.λ), length(beam.θ))`: s-TE wave complex reflection coefficient.
+
+`τp::Array{ComplexF64}(length(beam.λ), length(beam.θ))`: p-TM wave complex transmission coefficient.
+
+`τs::Array{ComplexF64}(length(beam.λ), length(beam.θ))`: s-TE wave complex transmission coefficient.
+
+### Field subtype of output
+
+`solution.Field` contains information on the electromagnetic field distribution calculated, with the following fields:
+
+`emfp::Array{Float64}(length(beam.λ), length(beam.θ), length(results.Misc.ℓ))`: p-TM wave electric field distribution.
+
+`emfs::Array{Float64}(length(beam.λ), length(beam.θ), length(results.Misc.ℓ))`: s-TE wave electric field distribution.
+
+### Bloch subtype of output
+
+`solution.Bloch` contains information on the Bloch wavevectors calculated for periodic structures, with the following fields:
+
+`κp::Array{ComplexF64}(length(beam.λ), length(beam.θ))`: p-TM wave Bloch dispersion wavevectors.
+
+`κs::Array{ComplexF64}(length(beam.λ), length(beam.θ))`: s-TE wave Bloch dispersion wavevectors.
+
+### Misc subtype of output
+
+`solution.Misc` gives information about the geometrical (physical) thicknesses in nanometers (even if you input the optical thickness information, the output returns the physical one), the geometrical thickness taking into account the `h` number defined above, and the index of refraction of each layer defined in `layers` at the wavelength of reference `λ0`. The fields are as follow:
+
+`d::Array{Float64}(size(layers,2)-2)`: geometrical (physical) thickness of each layer as ordered by `n` [nm].
+
+`ℓ::Array{Float64}((size(layers,2)-2)*h)`: geometrical (physical) thickness of each layer, where each layer is divided into `h` sub-layers [nm].
+
+`nλ0::Array{Float64}(size(layers,2))`: profile of index of refraction profile computed at the wavelength reference `λ0`.
+
+`nseq::Array{ComplexF64}(length(beam.λ),(size(layers, 2))`: contains the indices of refraction for each wavelength and layer in the structure.
+
+### AdmPhase subtype of output
+
+`solution.AdmPhase`: wraps the admittance for both polarizations and the phase shift angle (for the thickness) of the whole structure. The fields are as follow:
+
+`ηp::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(nseq,2)))`: p-TM wave admittance of the structure.
+
+`ηs::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(nseq,2)))`: s-TE wave admittance of the structure.
+
+`δ::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(nseq,2))-2)`: phase shift (thickness) of the structure without the incident and substrate media.
