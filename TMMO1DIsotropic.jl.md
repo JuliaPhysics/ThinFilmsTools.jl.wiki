@@ -1,4 +1,4 @@
-Simulation of the propagation of plane waves through arbitrary layered system of thin film stacks using optical matrices. Performs the calculation of reflectance, transmittance, absorptance, electromagnetic field and photonic band gap (for photonic crystals only) using the transfer matrix formalism. For further details see [https://arxiv.org/abs/1809.07708](https://arxiv.org/abs/1809.07708).
+Simulation of the propagation of plane waves through arbitrary layered system of thin film stacks using optical matrices. Performs the calculation of reflectance, transmittance, absorptance, electromagnetic field and photonic band gap (for photonic crystals only) using the transfer matrix formalism. This method supports the calculation of isotropic indices of refraction within one-dimensional (1D) media. For further details see [https://arxiv.org/abs/1809.07708](https://arxiv.org/abs/1809.07708).
 
 ## Usage
 
@@ -49,7 +49,7 @@ By setting `θ` and `λ` as arrays with more than one element each, the quantiti
 
 ### Material type
 
-To define each layer in the sequence, the `LayerTMMO1DIso` structure is a `Material` subtype exported to ensure the proper parameters are included. For this, we invoke it as follow: `LayerTMMO1DIso(type=, n=, d=, nλ0=)`.
+To define each layer in the sequence, the `LayerTMMO1DIso` structure is a `Material` subtype exported to ensure the proper parameters are included. This subtype is thought for isotropic media (index of refraction). For this, we invoke it as follow: `LayerTMMO1DIso(type=, n=, d=, nλ0=)`.
 
 #### First argument: type
 
