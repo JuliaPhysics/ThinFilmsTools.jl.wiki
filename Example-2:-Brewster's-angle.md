@@ -53,7 +53,7 @@ plot(TMMOplotSpectraAngle1D(), sol.Beam.θ, [sol.Spectra.Rp[1,:], sol.Spectra.Rs
 gui()
 ```
 
-![Example 2: Brewster](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples/4wiki/brewsterAngle-jl/Spectra.png "Example 2: Brewster's angle, Spectra")
+![Example 2: Brewster](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/brewsterAngle-jl/Spectra.png "Example 2: Brewster's angle, Spectra")
 
 
 And we plot the refractive index profile
@@ -62,6 +62,6 @@ And we plot the refractive index profile
 TMMOplotNprofile(sol)
 ```
 
-![Example 2: Brewster](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples/4wiki/brewsterAngle-jl/Spectra.png "Example 2: Brewster's angle, Nprofile")
+![Example 2: Brewster](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/brewsterAngle-jl/Nprofile.png "Example 2: Brewster's angle, Nprofile")
 
 Where we can see the last two layers having the same index of refraction, but different thicknesses, since the last one is the substrate, treated as semi-infinite medium.
