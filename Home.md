@@ -12,5 +12,5 @@ julia> ]
 (v1.1) pkg> add https://github.com/lnacquaroli/ThinFilmsTools.jl
 ```
 
-`ThinFilmsTools.jl` is compatible with Julia version 1.1.1 or later.
+`ThinFilmsTools.jl` is compatible with Julia version 1.1 or later.
 
