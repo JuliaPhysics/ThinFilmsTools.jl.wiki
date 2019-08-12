@@ -1,4 +1,4 @@
-Last Update: Aug 9, 2019<br>
+Last Update: Aug 12, 2019<br>
 
 Here we will calculate the spectra of a single layer of SnO2 deposited onto a silicon wafer, giving a three media system with air as incident one and silicon as substrate.
 
@@ -10,8 +10,6 @@ using Plots, LaTeXStrings
 pyplot(reuse=false, grid=false)
 include("ThinFilmsTools.jl")
 using Main.ThinFilmsTools
-include("RIdb.jl") # collection of refractive indexes data
-using Main.RIdb: sno2f, air, silicon
 ```
 
 ### Define the parameters of the beam
@@ -29,16 +27,16 @@ The first thing to do is to define the parameters for the beam or the incident l
 Here we define the information for each layer of interest that will be used in the calculations. For each layer we have to define the type `:GT` (geometrical or physical thickness), the index of refraction `n` and the thickness `d`.
 
 ```julia
-layers = [ LayerTMMO(type=:GT, n=air(beam.λ), d=0.),
-           LayerTMMO(type=:GT, n=sno2f(beam.λ), d=150.),
-           LayerTMMO(type=:GT, n=silicon(beam.λ), d=0.) ]
+layers = [ LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.),
+           LayerTMMO1DIso(type=:GT, n=RIdb.sno2f(beam.λ), d=150.),
+           LayerTMMO1DIso(type=:GT, n=RIdb.silicon(beam.λ), d=0.) ]
 ```
 
 ### Call main script
 After defining the parameters we call the main function for it `TMMOptics` and store the results in `sol`:
 
 ```julia
-sol = TMMOptics(beam, layers)
+sol = TMMO1DIsotropic(beam, layers)
 ```
 
 ### Optional examples to plot results
