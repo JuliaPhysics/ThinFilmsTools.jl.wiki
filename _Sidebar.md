@@ -1,5 +1,5 @@
 * [Home](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki)
-* [TMMOptics.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics.jl)
+* [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl)
   * [Example 1: Thin film single layer](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-1:-Thin-film-single-layer)
   * [Example 2: Antireflection coating (AR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-2:-Antireflection-coating-(AR))
   * []()
