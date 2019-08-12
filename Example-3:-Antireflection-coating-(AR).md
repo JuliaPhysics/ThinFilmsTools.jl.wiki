@@ -11,10 +11,6 @@ using Plots, LaTeXStrings
 pyplot(reuse=false, grid=false)
 include("ThinFilmsTools.jl")
 using Main.ThinFilmsTools
-include("RIdb.jl") # collection of refractive indexes data
-using Main.RIdb: air, silicon
-include("MixingRules.jl") # collection of mixing rules for dielectric functions
-using Main.MixingRules: looyengaspheres
 ```
 
 ### Define the parameters of the beam
@@ -33,30 +29,29 @@ beam = PlaneWave(λ, λ0, θ)
 Here we define the information for each layer of interest that will be used in the calculations. For each layer we have to define the type `:GT` (geometrical or physical thickness), the index of refraction `n` and the thickness `d`.
 
 ```julia
-layers = [ LayerTMMO(type=:GT, n=air(beam.λ), d=0.),
-           LayerTMMO(type=:GT, n=looyengaspheres(air(beam.λ),silicon(beam.λ),0.89), d=77.),
-           LayerTMMO(type=:GT, n=looyengaspheres(air(beam.λ),silicon(beam.λ),0.70), d=56.),
-           LayerTMMO(type=:GT, n=looyengaspheres(air(beam.λ),silicon(beam.λ),0.41), d=39.),
-           LayerTMMO(type=:GT, n=silicon(beam.λ), d=0.) ]
+layers = [ LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.),
+           LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.89), d=77.),
+           LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.70), d=56.),
+           LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.41), d=39.),
+           LayerTMMO1DIso(type=:GT, n=silicon(beam.λ), d=0.) ]
 ```
 
 You could also do
 
 ```julia
-l0 = LayerTMMO(type=:GT, n=air(beam.λ), d=0.)]
-l1 = LayerTMMO(type=:GT, n=looyengaspheres(air(beam.λ),silicon(beam.λ),0.89), d=77.)
-l2 = LayerTMMO(type=:GT, n=looyengaspheres(air(beam.λ),silicon(beam.λ),0.70), d=56.)
-l3 = LayerTMMO(type=:GT, n=looyengaspheres(air(beam.λ),silicon(beam.λ),0.41), d=39.)
-l4 = LayerTMMO(type=:GT, n=silicon(beam.λ), d=0.)
+l0 = LayerTMMO1DIso(type=:GT, n=air(beam.λ), d=0.)]
+l1 = LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.89), d=77.)
+l2 = LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.70), d=56.))
+l3 = LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.41), d=39.)
+l4 = LayerTMMO1DIso(type=:GT, n=silicon(beam.λ), d=0.)
 layers = [l0, l1, l2, l3, l4, l5]
 ```
 
-
 ### Call main script
-After defining the parameters we call the main function for it `TMMOptics` and store the results in `sol`:
+After defining the parameters we call the main function for it `TMMO1DIsotropic` and store the results in `sol`:
 
 ```julia
-sol = TMMOptics(beam, layers)
+sol = TMMO1DIsotropic(beam, layers)
 ```
 
 ### Optional examples to plot results
