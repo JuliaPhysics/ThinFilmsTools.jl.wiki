@@ -91,7 +91,7 @@ For all cases, the thicknesses of the first and last layers are not taken into a
 
 ### Electromagnetic field (EMF) flag
 
-`emfflag::Bool = true` is a flag that indicates whether to compute the field distribution inside the multilayer or not. If `emfflag=true`, the EMF is computed, while if `emfflag=false` is not. This is useful especially when you just want the reflectance or transmission spectra information but not the field distribution. The default value is `false`.
+`emfflag::Bool` is a flag that indicates whether to compute the field distribution inside the multilayer or not. If `emfflag=true`, the EMF is computed, while if `emfflag=false` is not. This is useful especially when you just want the reflectance or transmission spectra information but not the field distribution. The default value is `false`.
 
 ### Number of layers division for EMF calculation
 
@@ -99,7 +99,14 @@ For all cases, the thicknesses of the first and last layers are not taken into a
 
 ### Photonic band gap flag
 
-`pbgflag::Bool = false` indicates whether to calculate or not the photonic dispersion. It is only useful when computing photonic crystals whithout defects, i.e., when computing binary periodic systems that alternate two different refractive indexes. By default `pbgflag=false`. Notice that when `λ0 ∉ λ` the `pbgflag` is set to `false`.
+`pbgflag::Bool` indicates whether to calculate or not the photonic dispersion. It is only useful when computing photonic crystals whithout defects, i.e., when computing binary periodic systems that alternate two different refractive indexes. By default `pbgflag=false`. Notice that when `λ0 ∉ λ` the `pbgflag` is set to `false`.
 
 ## Output arguments
+
+`solution` contains all the information regarding the calculations of the desired parameters. The reflectance and transmittance spectra are calculated by default since is the base of what `TMMO1DIsotropic` does. The other parameters, except the photonic dispersion. Maybe in the future we can add this flag as well, to only compute the photonic dispersion instead of the whole spectra as well.
+
+### `solution` in details
+
+
+
 
