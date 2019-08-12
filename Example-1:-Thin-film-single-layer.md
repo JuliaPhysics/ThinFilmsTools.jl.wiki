@@ -33,7 +33,7 @@ layers = [ LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.),
 ```
 
 ### Call main script
-After defining the parameters we call the main function for it `TMMOptics` and store the results in `sol`:
+After defining the parameters we call the main function for it `TMMO1DIsotropic` and store the results in `sol`:
 
 ```julia
 sol = TMMO1DIsotropic(beam, layers)
