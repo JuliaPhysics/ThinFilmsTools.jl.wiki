@@ -3,5 +3,6 @@
   * [Example 1: Thin film single layer](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-1:-Thin-film-single-layer)
   * [Example 2: Brewster's angle](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-2:-Brewster's-angle)
   * [Example 3: Antireflection coating (AR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-3:-Antireflection-coating-(AR))
+  * [Example 4: Antireflection coating 2 (AR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-4:-Antireflection-coating-2-(AR))
 * [ThreeOmegaMethod.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod.jl)
   * []()
