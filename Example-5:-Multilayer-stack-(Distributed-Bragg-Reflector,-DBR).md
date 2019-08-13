@@ -1,0 +1,53 @@
+Last Updated: Aug 13, 2019 <br>
+
+Now we can draw an example of another type of thin film multilayer stack (AR are also multilayer, but they are referred to as AR within the literature). Here, we will alternate two different layers periodically, plus the two incident and emergent media, giving one type of the so-called [DBR](https://en.wikipedia.org/wiki/Distributed_Bragg_reflector).
+
+### Load modules
+
+```julia
+using Plots, LaTeXStrings
+pyplot(reuse=false, grid=false)
+include("ThinFilmsTools.jl")
+using Main.ThinFilmsTools
+```
+
+### Define beam
+```julia
+λi = 200 # intial wavelength [nm]
+λf = 1000 # final wavelength [nm]
+λ = LinRange(λi, λf, λf-λi) # wavelength range [nm]
+λ0 = 700. # reference wavelength
+θ = [0.] # angle of incidence [degrees]
+beam = PlaneWave(λ, λ0, θ)
+```
+
+### Build up the layers
+
+```julia
+l0 = LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.)
+l1 = LayerTMMO1DIso(type=:OT, n=RIdb.dummy(beam.λ, 1.45, 0.), d=1/4.)
+l2 = LayerTMMO1DIso(type=:OT, n=RIdb.dummy(beam.λ, 3.45, 0.), d=1/4.)
+layers = [l0, l1, l2, l1, l2, l1, l2, l1, l2, l0]
+```
+
+### Solve
+
+```julia
+sol = TMMO1DIsotropic(beam, layers; emfflag=true, h=10, pbgflag=true)
+```
+
+### Optional examples to plot results
+
+We plot the spectra, the distribution of electric field inside the stack, the indices profile and the dispersion.
+
+```julia
+plot(TMMOplotSpectra1D(), sol.Beam.λ, [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(sol.Spectra.Rp.+sol.Spectra.Tp)], label=["Reflectance" "Transmittance" "Absorbance"], line=([:solid :dash :dashdot]), ylims=(0.0,1.0), xlims=(sol.Beam.λ[1], sol.Beam.λ[end]));
+gui()
+
+plot(TMMOplotEMF2D(), sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,1,:]), title=("Log of EMF intensity"))
+gui()
+
+TMMOplotNprofile(sol;)
+
+TMMOplotdispersion(sol)
+```
