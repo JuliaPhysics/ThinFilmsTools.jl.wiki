@@ -57,17 +57,25 @@ gui()
 Now the EMF for both types of polarizations, for normal incidence and for 15°:
 
 ```julia
-plot(TMMOplotEMF2D(), sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,1,:]), title="Log EMF intesnsity, p-TM")
+plot(TMMOplotEMF2D(),
+     sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,1,:]),
+     title="Log EMF intesnsity, p-TM")
 gui()
 
-plot(TMMOplotEMF2D(), sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfs[:,1,:]), title="Log EMF intesnsity, s-TE")
+plot(TMMOplotEMF2D(),
+     sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfs[:,1,:]), 
+     title="Log EMF intesnsity, s-TE")
 gui()
 
 aux1 = findmin(abs.(sol.Beam.θ .- 15.0))[2][1]
-plot(TMMOplotEMF2D(), sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,aux1,:]), title="Log EMF intesnsity, p-TM, θ = 15 [°]")
+plot(TMMOplotEMF2D(), 
+     sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,aux1,:]), 
+     title="Log EMF intesnsity, p-TM, θ = 15 [°]")
 gui()
 
-plot(TMMOplotEMF2D(), sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfs[:,aux1,:]), title="Log EMF intesnsity, s-TE, θ = 15 [°]")
+plot(TMMOplotEMF2D(), 
+     sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfs[:,aux1,:]), 
+     title="Log EMF intesnsity, s-TE, θ = 15 [°]")
 gui()
 ```
 
