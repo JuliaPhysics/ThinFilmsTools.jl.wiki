@@ -50,7 +50,9 @@ sol = TMMO1DIsotropic(beam, layers; pbgflag=true)
 
 ### Optional examples to plot results
 
-# plot the R, T and A spectra
+Let's first plot the spectra for the selected angles of incidence:
+
+```julia
 t45 = findmin(abs.(sol.Beam.θ .- 45.0))[2][1]
 t80 = findmin(abs.(sol.Beam.θ .- 80.0))[2][1]
 p1 = plot(TMMOplotSpectra1D(), sol.Beam.λ, [sol.Spectra.Rp[:,1,:], sol.Spectra.Rs[:,1,:]], label=["p-wave" "s-wave"], yaxis=("Reflectance", (0., 1.)), xlims=(sol.Beam.λ[1], sol.Beam.λ[end]), title=(L"$\theta$ = 0 [$\degree$]"));
@@ -58,13 +60,36 @@ p2 = plot(TMMOplotSpectra1D(), sol.Beam.λ, [sol.Spectra.Rp[:,t45,:], sol.Spectr
 p3 = plot(TMMOplotSpectra1D(), sol.Beam.λ, [sol.Spectra.Rp[:,t80,:], sol.Spectra.Rs[:,t80,:]], label=["p-wave" "s-wave"], yaxis=("Reflectance", (0., 1.)), xlims=(sol.Beam.λ[1], sol.Beam.λ[end]), title=(L"$\theta$ = 80 [$\degree$]"));
 plot(p1, p2, p3, layout=(3,1))
 gui()
+```
 
+![Example 7: OM](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/omnidirectionalMirror-jl/Spectra.png "Example 7: OM, Spectra")
+
+And now let's plot the reflectance for both polarization on the entire range of angles:
+
+```julia
+plot(TMMOplotSpectra2D(), sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rp, title=("p-wave Reflectance"))
+gui()
 plot(TMMOplotSpectra2D(), sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rs, title=("s-wave Reflectance"))
 gui()
+```
 
-# plot the refractive index profile
+![Example 7: OM](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/omnidirectionalMirror-jl/RefSpectra_p.png "Example 7: OM, Rp")
+
+![Example 7: OM](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/omnidirectionalMirror-jl/RefSpectra_s.png "Example 7: OM, Rs")
+
+
+The refractive index profile
+
+```julia
 TMMOplotNprofile(sol)
+```
 
-# plot the photonic dispersion with custom function
+![Example 7: OM](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/omnidirectionalMirror-jl/Nprofile.png "Example 7: OM, Nprofile")
+
+And the photonic dispersion
+
+```julia
 TMMOplotdispersion(sol)
+```
 
+![Example 7: OM](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/omnidirectionalMirror-jl/Bloch.png "Example 7: OM, Dispersion")
