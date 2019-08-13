@@ -8,8 +8,7 @@ We will use the `Plots` and `LaTeXStrings` packages for plotting and then load t
 ```julia
 using Plots, LaTeXStrings
 pyplot(reuse=false, grid=false)
-include("ThinFilmsTools.jl")
-using Main.ThinFilmsTools
+using ThinFilmsTools
 ```
 
 ### Define the parameters of the beam
