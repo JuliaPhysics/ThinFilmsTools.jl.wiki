@@ -6,10 +6,8 @@ We explore a design of multilayer stack that permits omnidirectional reflectivit
 
 ```julia
 using Plots, LaTeXStrings
-pyplot(reuse=false, grid=false, size=(640,480))
-closeall()
-include("ThinFilmsTools.jl")
-using Main.ThinFilmsTools
+pyplot(reuse=false, grid=false)
+using ThinFilmsTools
 ```
 
 We define a function for the index of refraction of the substrate, taken from [here](https://refractiveindex.info/?shelf=main&book=NaCl&page=Li). It may differ from that of the article.
