@@ -16,7 +16,7 @@ We define a function for the index of refraction of the substrate, taken from [h
 
 ```julia
 function nacl(x)
-    x /= 1000 # we use nm and the function is for μm
+    x /= 1000 # we use nm and the equation is defined for μm
     n=@. sqrt(complex.(1+0.00055+0.19800./(1-(0.050./x).^2)+0.48398./(1-(0.100./x).^2)+0.38696./(1-(0.128./x).^2)+0.25998./(1-(0.158./x).^2)+0.08796./(1-(40.50./x).^2)+3.17064./(1-(60.98./x).^2)+0.30038./(1-(120.34./x).^2)))
     return real.(n)
 end
