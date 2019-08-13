@@ -167,4 +167,5 @@ For all cases, the thicknesses of the first and last layers are not taken into a
 
 `δ::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(nseq,2))-2)`: phase shift (thickness) of the structure without the incident and substrate media.
 
+## Examples
 Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
