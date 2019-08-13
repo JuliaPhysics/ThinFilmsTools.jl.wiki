@@ -7,8 +7,7 @@ Now let's see another example of a DBR (same as Example 5 in fact) when the prop
 ```julia
 using Plots, LaTeXStrings
 pyplot(reuse=false, grid=false)
-include("ThinFilmsTools.jl")
-using Main.ThinFilmsTools
+using ThinFilmsTools
 ```
 
 ### Define beam
