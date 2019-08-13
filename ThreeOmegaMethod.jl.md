@@ -86,3 +86,7 @@ The method implemented here allows to input the resistances given by the interfa
 ## We welcome suggestions
 
 If you have ideas and suggestions to improve this module, PRs and issues are welcomed.
+
+## Examples
+
+Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
