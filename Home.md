@@ -2,7 +2,7 @@ Welcome to the [ThinFilmsTools.jl](https://github.com/lnacquaroli/ThinFilmsTools
 
 The package provides tools for the design and characterisation of thin films written in Julia.
 
-WIP: The idea is to integrate the old [TMMOptics.jl ](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics.jl) and [ThreeOmegaMethod.jl ](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics.jl) into one framework, but also to expand it with other techniques.
+WIP: The idea is to integrate the old [`TMMOptics.jl`](https://github.com/lnacquaroli/TMMOptics.jl) and [`ThreeOmegaMethod.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod.jl) into one framework, but also to expand it with other techniques.
 
 ## Installation
 
@@ -14,9 +14,9 @@ julia> ]
 
 `ThinFilmsTools.jl` is compatible with Julia version 1.1 or later.
 
-## `ThinFilmsTools.jl`
+## ThinFilmsTools.jl
 
-The package includes two main modules for the calculation of parameters of thin films: [`TMMO1DIsotropic.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl) (replacing `TMMOptics.jl`) for the simulation of optical properties of thin films, and [`ThreeOmegaMethod.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod.jl) to model the thermal properties of thin films based on the 3ω method.
+So far, the package includes two main modules for the calculation of parameters of thin films: [`TMMO1DIsotropic.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl) (replacing `TMMOptics.jl`) for the simulation of optical properties of thin films, and [`ThreeOmegaMethod.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod.jl) to model the thermal properties of thin films based on the 3ω method.
 
 The package also contains a number of indices of refraction for different materials in a database [`RefractiveIndicesDB.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl) ready to use.
 
