@@ -49,7 +49,12 @@ sol = TMMO1DIsotropic(beam, layers)
 We plot the reflectance for both polarizations and the ratio:
 
 ```julia
-plot(TMMOplotSpectraAngle1D(), sol.Beam.θ, [sol.Spectra.Rp[1,:], sol.Spectra.Rs[1,:], sol.Spectra.Rs[1,:]./sol.Spectra.Rp[1,:]./1000.], label=["p-wave" "s-wave" "(Rs/Rp)/1000"], line=([:solid :dash :dashdot]), xlims=(sol.Beam.θ[1], sol.Beam.θ[end]), yaxis=("Reflectance", (0.,0.2)));
+plot(TMMOplotSpectraAngle1D(), 
+     sol.Beam.θ, [sol.Spectra.Rp[1,:], sol.Spectra.Rs[1,:],
+     sol.Spectra.Rs[1,:]./sol.Spectra.Rp[1,:]./1000.],
+     label=["p-wave" "s-wave" "(Rs/Rp)/1000"],
+     line=([:solid :dash :dashdot]),
+     xlims=(sol.Beam.θ[1], sol.Beam.θ[end]), yaxis=("Reflectance", (0.,0.2)))
 gui()
 ```
 
