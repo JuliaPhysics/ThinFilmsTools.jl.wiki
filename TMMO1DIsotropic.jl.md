@@ -2,7 +2,7 @@ Simulation of the propagation of plane waves through arbitrary layered system of
 
 ## Usage and description
 
-The typical calling structure is as follow:
+The typical calling structure is as follow (check examples as well):
 
 ```julia
 solution = TMMO1DIsotropic(beam, layers; emfflag=false, h=1, pbgflag=false)
