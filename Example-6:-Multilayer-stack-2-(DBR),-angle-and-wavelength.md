@@ -1,6 +1,6 @@
 Last Updated: Aug 13, 2019<br>
 
-Now let's see another example of a DBR when the properties change with the wavelength and the angle of incidence.
+Now let's see another example of a DBR (same as Example 5 in fact) when the properties change with the wavelength and the angle of incidence.
 
 ### Load modules
 
@@ -26,29 +26,74 @@ beam = PlaneWave(λ, λ0, θ)
 
 ### Build up the system
 
+```julia
 l0 = LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.)
 l1 = LayerTMMO1DIso(type=:OT, n=RIdb.dummy(beam.λ, 1.45, 0.), d=1/4.)
 l2 = LayerTMMO1DIso(type=:OT, n=RIdb.dummy(beam.λ, 3.45, 0.), d=1/4.)
 layers = [l0, l1, l2, l1, l2, l1, l2, l1, l2, l0]
+```
 
-# call main script
+### Solve
+
+```julia
 sol = TMMO1DIsotropic(beam, layers; emfflag=true, h=10, pbgflag=true)
+```
 
 ### Optional examples to plot results
 
-# plot the R, T and A spectra
-# plot(TMMOplotSpectra2D(), sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rp)
-# gui()
-#
-# plot(TMMOplotSpectra2D(), sol.Beam.λ, sol.Beam.θ, sol.Spectra.Tp)
-# gui()
-#
-# # plot the EMF pattern for normal incidence
-# plot(TMMOplotEMF2D(), sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,1,:]))
-# gui()
-#
-# # plot the refractive index profile
-# TMMOplotNprofile(sol)
+We first plot the reflectance for p-TM and s-TE waves:
 
-# plot the photonic dispersion with custom function
+```julia
+plot(TMMOplotSpectra2D(), sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rp)
+gui()
+plot(TMMOplotSpectra2D(), sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rs)
+gui()
+```
+
+![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/SpectraRef_p.png "Example 6: DBR 2, Spectra Rp")
+
+![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/SpectraRef_s.png "Example 6: DBR 2, Spectra Rs")
+
+Now the EMF for both types of polarizations, for normal incidence and for 15°:
+
+```julia
+plot(TMMOplotEMF2D(), sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,1,:]), title="Log EMF intesnsity, p-TM")
+gui()
+
+plot(TMMOplotEMF2D(), sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfs[:,1,:]), title="Log EMF intesnsity, s-TE")
+gui()
+
+aux1 = findmin(abs.(sol.Beam.θ .- 15.0))[2][1]
+plot(TMMOplotEMF2D(), sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,aux1,:]), title="Log EMF intesnsity, p-TM, θ = 15 [°]")
+gui()
+
+plot(TMMOplotEMF2D(), sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfs[:,aux1,:]), title="Log EMF intesnsity, s-TE, θ = 15 [°]")
+gui()
+```
+
+![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/EMF_p.png "Example 6: DBR 2, EMF p-TM, normal incidence")
+
+![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/EMF_s.png "Example 6: DBR 2, EMF s-TE, normal incidence")
+
+![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/EMF_p_15.png "Example 6: DBR 2, EMF p-TM, 15")
+
+![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/EMF_s_15.png "Example 6: DBR 2, EMF s-TE, 15")
+
+Plot the refractive index profile
+
+```julia
+TMMOplotNprofile(sol)
+```
+
+![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/Nprofile.png "Example 6: DBR 2, Nprofile")
+
+![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/NprofileEMF.png "Example 6: DBR 2, NprofileEMF")
+
+
+And at last the photonic dispersion:
+
+```julia
 TMMOplotdispersion(sol)
+```
+
+![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/Dispersion.png "Example 6: DBR 2, Dispersion")
