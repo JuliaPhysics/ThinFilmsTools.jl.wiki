@@ -31,9 +31,9 @@ beam = PlaneWave(λ, λ0, θ)
 Here, we notice that `λ` is outside the range, so we must specify the `nλ0` input parameter. Also, we simulate the systems with three layers although we are actually interested in the interface of the first two, for which put different thicknesses in the last two.
 
 ```julia
-layers = [ LayerTMMO1DIso(type=:GT, n=RIdb.dummy(beam.λ, 1., 0.), d=0., nλ0=RIdb.dummy([beam.λ0], 1., 0.)),
-           LayerTMMO1DIso(type=:GT, n=RIdb.dummy(beam.λ, 1.5, 0.), d=10., nλ0=RIdb.dummy([beam.λ0], 1.5, 0.)),
-           LayerTMMO1DIso(type=:GT, n=RIdb.dummy(beam.λ, 1.5, 0.), d=0., nλ0=RIdb.dummy([beam.λ0], 1.5, 0.)) ]
+layers = [ LayerTMMO1DIso(type=:GT, n=RIdb.dummy(beam.λ, 1., 0.), d=0., nλ0=RIdb.dummy(beam.λ0, 1., 0.)),
+           LayerTMMO1DIso(type=:GT, n=RIdb.dummy(beam.λ, 1.5, 0.), d=10., nλ0=RIdb.dummy(beam.λ0, 1.5, 0.)),
+           LayerTMMO1DIso(type=:GT, n=RIdb.dummy(beam.λ, 1.5, 0.), d=0., nλ0=RIdb.dummy(beam.λ0, 1.5, 0.)) ]
 ```
 
 ### Call main script
