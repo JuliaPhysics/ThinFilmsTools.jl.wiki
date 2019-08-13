@@ -11,8 +11,7 @@ We will use the `Plots` and main modules for calculation and plotting:
 ```julia
 using Plots, LaTeXStrings
 pyplot(reuse=false, grid=false)
-include("ThinFilmsTools.jl")
-using Main.ThinFilmsTools
+using ThinFilmsTools
 ```
 
 ### Define the parameters of the beam
