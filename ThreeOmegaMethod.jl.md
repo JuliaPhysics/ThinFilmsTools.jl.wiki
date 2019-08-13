@@ -9,7 +9,7 @@ To call the main program we can do as follow:
                                  int_limit=1.0e6)
 ```
 
-Where `ThreeOmegaMatrix` is the main function exported from the module `ThreeOmegaMethod.jl`.
+Where `ThreeOmegaMethod` is the main function exported from the module [`ThinFilmTools.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Home).
 
 ## Input arguments
 
