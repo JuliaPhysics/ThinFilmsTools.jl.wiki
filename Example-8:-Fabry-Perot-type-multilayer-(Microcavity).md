@@ -7,9 +7,7 @@ We will compute the spectral behaviour of a periodic binary thin film multilayer
 ```julia
 using Plots, LaTeXStrings
 pyplot(reuse=false, grid=false)
-closeall()
-include("ThinFilmsTools.jl")
-using Main.ThinFilmsTools
+using ThinFilmsTools
 ```
 
 ### Define beam
