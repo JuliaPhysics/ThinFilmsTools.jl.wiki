@@ -149,7 +149,7 @@ For all cases, the thicknesses of the first and last layers are not taken into a
 
 `solution.Misc` gives information about the geometrical (physical) thicknesses in nanometers (even if you input the optical thickness information, the output returns the physical one), the geometrical thickness taking into account the `h` number defined above, and the index of refraction of each layer defined in `layers` at the wavelength of reference `λ0`. The fields are as follow:
 
-`d::Array{Float64}(size(layers,2)-2)`: geometrical (physical) thickness of each layer as ordered by `n` [nm].
+`d::Array{Float64}(size(layers,2))`: geometrical (physical) thickness of each layer as ordered by `n` [nm].
 
 `ℓ::Array{Float64}((size(layers,2)-2)*h)`: geometrical (physical) thickness of each layer, where each layer is divided into `h` sub-layers [nm].
 
