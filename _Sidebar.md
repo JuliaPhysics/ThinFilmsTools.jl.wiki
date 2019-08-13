@@ -7,5 +7,6 @@
   * [Example 5: Multilayer-stack (DBR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-5:-Multilayer-stack-(Distributed-Bragg-Reflector,-DBR))
   * [Example 6: Multilayer-stack 2 (DBR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-6:-Multilayer-stack-2-(DBR),-angle-and-wavelength)
   * [Example 7: Omnidirectional mirror](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-7:-Omnidirectional-mirror)
+  * [Example 8: Fabry-Perot/Microcavity](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-8:-Fabry-Perot-type-multilayer-(Microcavity))
 * [ThreeOmegaMethod.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod.jl)
   * []()
