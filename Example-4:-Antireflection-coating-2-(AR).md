@@ -56,8 +56,7 @@ plot!(TMMOplotSpectra1D(), sol2.Beam.λ, sol2.Spectra.Rs, label=L"Y$_2$O$_3$", l
 gui()
 ```
 
-[](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoatingMacleod-jl/Spectra.png)
-
+![Example 4: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoatingMacleod-jl/Spectra.png "Example 4: AR Coating, Spectra")
 
 And the indices profiles as well, for tantala and yttria, respectively:
 
@@ -65,3 +64,7 @@ And the indices profiles as well, for tantala and yttria, respectively:
 TMMOplotNprofile(sol1;)
 TMMOplotNprofile(sol2;)
 ```
+
+![Example 4: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoatingMacleod-jl/Nprofile_1.png "Example 4: AR Coating, Nprofile 1")
+
+![Example 4: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoatingMacleod-jl/Nprofile_2.png "Example 4: AR Coating, Nprofile 2")
