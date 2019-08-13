@@ -7,8 +7,7 @@ Let's take another example defining two AR systems with two layers plus the inci
 ```julia
 using Plots, LaTeXStrings
 pyplot(reuse=false, grid=false)
-include("ThinFilmsTools.jl")
-using Main.ThinFilmsTools
+using ThinFilmsTools
 ```
 
 ### Define beam
