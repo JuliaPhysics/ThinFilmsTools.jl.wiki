@@ -7,8 +7,7 @@ Now we can draw an example of another type of thin film multilayer stack (AR are
 ```julia
 using Plots, LaTeXStrings
 pyplot(reuse=false, grid=false)
-include("ThinFilmsTools.jl")
-using Main.ThinFilmsTools
+using ThinFilmsTools
 ```
 
 ### Define beam
