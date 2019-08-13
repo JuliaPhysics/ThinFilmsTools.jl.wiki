@@ -5,7 +5,8 @@ Simulation of the temperature rise response to the sinusoidal heating excitation
 To call the main program we can do as follow:
 
 ```julia
-ΔT, int_error = ThreeOmegaMethod(layers, hgeometry, source, thresistances; int_limit=1.0e6)
+ΔT, int_error = ThreeOmegaMethod(layers, hgeometry, source, thresistances;
+                                 int_limit=1.0e6)
 ```
 
 Where `ThreeOmegaMatrix` is the main function exported from the module `ThreeOmegaMethod.jl`.
