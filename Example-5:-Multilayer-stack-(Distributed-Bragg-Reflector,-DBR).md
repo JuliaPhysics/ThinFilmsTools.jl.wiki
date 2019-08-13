@@ -69,7 +69,5 @@ And we get:
 
 ![Example 5: DBR](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack1D-jl/Dispersion_3.png "Example 5: DBR, Dispersion")
 
-Notice that there are two plots of indices profile, where the second one overlap the electric field across the multilayer. This plot appears only when the EMF is calculated.
-
-
+Notice that there are two plots of indices profile, where the second one overlap the electric field across the multilayer for both polarizations. This plot appears only when the EMF is calculated. Also, notice that the EMF plot overlapping the indices profile is not in `log` but the as calculated.
 
