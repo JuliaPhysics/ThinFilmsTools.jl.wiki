@@ -51,8 +51,12 @@ sol2 = TMMO1DIsotropic(beam, layers2)
 We plot the Reflectance spectra for the two systems as follow:
 
 ```julia
-plot(TMMOplotSpectra1D(), sol1.Beam.λ, sol1.Spectra.Rs, label=L"Ta$_2$O$_5$", line=(:solid), ylims=(0.0, 0.025), xlims=(sol1.Beam.λ[1], sol1.Beam.λ[end]))
-plot!(TMMOplotSpectra1D(), sol2.Beam.λ, sol2.Spectra.Rs, label=L"Y$_2$O$_3$", line=(:dashdot))
+plot(TMMOplotSpectra1D(),
+     sol1.Beam.λ, sol1.Spectra.Rs, label=L"Ta$_2$O$_5$", 
+     line=(:solid),
+     ylims=(0.0, 0.025), xlims=(sol1.Beam.λ[1], sol1.Beam.λ[end]))
+plot!(TMMOplotSpectra1D(), sol2.Beam.λ, sol2.Spectra.Rs,
+      label=L"Y$_2$O$_3$", line=(:dashdot))
 gui()
 ```
 
