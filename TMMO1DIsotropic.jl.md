@@ -145,6 +145,10 @@ For all cases, the thicknesses of the first and last layers are not taken into a
 
 `κs::Array{ComplexF64}(length(beam.λ), length(beam.θ))`: s-TE wave Bloch dispersion wavevectors.
 
+`ω::Array{Float64}`(length(beam.λ): angular frequency obtained from the wavelength.
+
+`Λ::Float64`: Period of a periodic structure. Adds two different thicknesses in a binary periodic multilayer, without considering the incident and emergent media.
+
 ### Misc subtype of output
 
 `solution.Misc` gives information about the geometrical (physical) thicknesses in nanometers (even if you input the optical thickness information, the output returns the physical one), the geometrical thickness taking into account the `h` number defined above, and the index of refraction of each layer defined in `layers` at the wavelength of reference `λ0`. The fields are as follow:
@@ -165,7 +169,7 @@ For all cases, the thicknesses of the first and last layers are not taken into a
 
 `ηs::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(nseq,2)))`: s-TE wave admittance of the structure.
 
-`δ::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(nseq,2))-2)`: phase shift (thickness) of the structure without the incident and substrate media.
+`δ::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(nseq,2)))`: phase shift (thickness) of the structure.
 
 ## Examples
 Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
