@@ -38,16 +38,35 @@ sol = TMMO1DIsotropic(beam, layers; emfflag=true, h=10, pbgflag=true)
 
 ### Optional examples to plot results
 
-We plot the spectra, the distribution of electric field inside the stack, the indices profile and the dispersion.
+We plot the spectra, the distribution of electric field inside the stack in `log` for a better visualisation, the indices profile and the dispersion.
 
 ```julia
 plot(TMMOplotSpectra1D(), sol.Beam.λ, [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(sol.Spectra.Rp.+sol.Spectra.Tp)], label=["Reflectance" "Transmittance" "Absorbance"], line=([:solid :dash :dashdot]), ylims=(0.0,1.0), xlims=(sol.Beam.λ[1], sol.Beam.λ[end]));
 gui()
 
-plot(TMMOplotEMF2D(), sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,1,:]), title=("Log of EMF intensity"))
+plot(TMMOplotEMF2D(),
+     sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,1,:]),
+     title=("Log of EMF intensity"))
 gui()
 
 TMMOplotNprofile(sol;)
 
 TMMOplotdispersion(sol)
 ```
+
+And we get:
+
+![Example 5: DBR](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack1D-jl/Spectra.png "Example 5: DBR, Spectra")
+
+![Example 5: DBR](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack1D-jl/EMF.png "Example 5: DBR, EMF")
+
+![Example 5: DBR](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack1D-jl/Nprofile.png "Example 5: DBR, Nprofile")
+
+![Example 5: DBR](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack1D-jl/NprofileEMF.png "Example 5: DBR, NprofileEMF")
+
+![Example 5: DBR](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack1D-jl/Dispersion_3.png "Example 5: DBR, Dispersion")
+
+Notice that there are two plots of indices profile, where the second one overlap the electric field across the multilayer. This plot appears only when the EMF is calculated.
+
+
+
