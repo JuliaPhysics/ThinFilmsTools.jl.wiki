@@ -30,7 +30,7 @@ help?> RIdb.aluminum
   for a given range of wavelengths in nm.
       N = aluminum(λ)
   Input args:
-      λ = wavelength range (nm)
+      λ = wavelength range (nm), ∈ [4.15, 31000] (nm)
   
   Source: http://www-swiss.ai.mit.edu/~jaffer/FreeSnell/nk.html
 
@@ -39,9 +39,8 @@ help?> RIdb.silicontemperature
   format, for a given range of wavelengths in nm and a one temperature value.
       N = silicontemperature(λ, T)
   Input args:
-      λ = wavelength range (nm)
-      T = value of temperature (C)
-  Note: temperature in C (valid range: 20-450)
+      λ = wavelength range (nm), ∈ [264, 826.5]
+      T = value of temperature (C),  ∈ [20, 450]
   
   Source: http://refractiveindex.info/
 ```
