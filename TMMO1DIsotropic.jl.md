@@ -30,9 +30,9 @@ beam = PlaneWave(λ, λ0, θ)
 To define each layer in the sequence, the `LayerTMMO1DIso` structure is a `Material` subtype exported to ensure the proper parameters are included. This subtype is thought for isotropic media (index of refraction). For instance, the structure of layers to simulate is set by letting the input `layers` to collect the information defined before. For instance, to define a thin film single layer with a incident (air) and substrate (silicon) media, we can write:
 
 ```julia
-layers = [ LayerTMMO1DIso(type=:GT, n=air(beam.λ), d=0.),
-           LayerTMMO1DIso(type=:GT, n=sno2f(beam.λ), d=250.),
-           LayerTMMO1DIso(type=:GT, n=silicon(beam.λ), d=0.)
+layers = [ LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.),
+           LayerTMMO1DIso(type=:GT, n=RIdb.sno2f(beam.λ), d=250.),
+           LayerTMMO1DIso(type=:GT, n=RIdb.silicon(beam.λ), d=0.)
 ```
 
 For more details, see [LayerTMMO1DIso struct](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO1DIso-structure).
