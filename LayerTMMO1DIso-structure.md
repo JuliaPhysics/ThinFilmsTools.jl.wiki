@@ -3,7 +3,7 @@ The `LayerTMMO1DIso` structure is a `Material` subtype exported to ensure the pr
 For using this subtype, we invoke it as follow
 
 ```julia
-LayerTMMO1DIso(type=, n=, d=, nλ0=[0.])`
+LayerTMMO1DIso(type=, n=, d=, nλ0=[0.])
 ```
 
 #### Argument `type`
