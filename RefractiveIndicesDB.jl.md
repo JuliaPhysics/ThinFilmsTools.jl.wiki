@@ -7,19 +7,19 @@ To see the available indices, type:
 ```julia
 julia> RIdb.Info()
 Available functions for materials index of refraction:
-   aluminum(λ), λ ∈ []
-   air(λ), λ ∈ any
-   bk7(λ), λ ∈ []
-   chrome(λ), λ ∈ []
-   dummy(λ), λ ∈ any
-   glass(λ), λ ∈ []
-   gold(λ), λ ∈ []
-   silicon(λ), λ ∈ []
-   silicontemperature(λ, T), λ ∈ [], T ∈ [20,450]
-   silver(λ), λ ∈ []
-   sno2f(λ), λ ∈ []
-   h2o(λ), λ ∈ []
-   etoh(λ), λ ∈ []
+   aluminum(λ), λ ∈ [4.15, 31000] (nm)
+   air(λ), λ ∈ any (nm)
+   bk7(λ), λ ∈ [191, 1239] (nm)
+   chrome(λ), λ ∈ [207, 1240] (nm)
+   dummy(λ), λ ∈ any (nm)
+   glass(λ), λ ∈ [300, 2500] (nm)
+   gold(λ), λ ∈ [34.15, 10240] (nm)
+   silicon(λ), λ ∈ [163.15, 25000] (nm)
+   silicontemperature(λ, T), λ ∈ [264, 826.5], T ∈ [20, 450]
+   silver(λ), λ ∈ [0.124, 9919] (nm)
+   sno2f(λ), λ ∈ [308.25, 2490.9] (nm), fluor doped!
+   h2o(λ), λ ∈ [10.0, 1e10] (nm)
+   etoh(λ), λ ∈ [476.5, 830] (nm)
 ```
 
 And to see the details, write:
