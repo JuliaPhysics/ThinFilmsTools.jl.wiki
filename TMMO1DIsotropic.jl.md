@@ -14,38 +14,16 @@ Where `TMMO1DIsotropic` is the main function to compute the optical quantities e
 
 ### LightSource type
 
-`beam::PlaneWave` is a subtype that defines the type of light source used in the simulation. At the moment the only subtype accepted is `PlaneWave <: LightSource`, which is exported by `TMMO1DIsotropic.jl`. To call this subtype we can write `beam = PlaneWave(λ, λ0, θ)`, where the parameters required are described below.
+`beam` can be constructed using the `PlaneWave` subtype of `LightSource`. It usually wraps the wavelength range, the reference wavelength and the angles of incidence. For example:
 
-#### Wavelength range
-
-`λ` defines the wavelength range in nanometers, over which the calculations are performed. The recommended input are 1-d arrays, linear or step ranges (although not explicitly defined). For instance:
 ```julia
-λ = LinRange(200, 1000, 801)
 λ = 200:1000
-λ = [245. 300. 450. 868.]
-λ = [632.]
-```
-
-#### Reference wavelength
-
-`λ0::Float64` sets the reference wavelength in nanometers, especially useful when computing mutlilayer stacks. It is used to compute the geometrical (physical) thickness of each layer and also to plot the profile of index of refraction allowing to visualise the optical structure processed. Accepts floating numbers. For instance:
-```julia
 λ0 = 632.8
+θ = [0.] # normal incidence
+beam = PlaneWave(λ, λ0, θ)
 ```
 
-#### Angle of incidence
-
-`θ` defines the angle of incidence (in degrees) of the wave into the first (incident) medium. It takes the same type of input as `λ`. For instance:
-```julia
-θ = LinRange(0, 90, 901)
-θ = [0.] # zero degress --> normal incidence
-θ = [45.] # 45. degrees
-θ = 0:1:60
-```
-
-By setting `θ` and `λ` as arrays with more than one element each, the quantities that depends on them will be output as 2d-array or 3d-array.
-
-`TMMO1DIsotropic.jl` performs the calculations by default for both types, p/TM and s/TE waves, at every run.
+`TMMO1DIsotropic.jl` performs the calculations by default for both types, p/TM and s/TE waves, at every run. For more details see [`PlaneWave`]()
 
 ### Material type
 
