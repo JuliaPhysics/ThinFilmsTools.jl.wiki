@@ -26,7 +26,8 @@ And to see the details, write:
 
 ```julia
 help?> RIdb.aluminum
-  Returns the index of refraction of aluminum in complex format, for a given range of wavelengths in nm.
+  Returns the index of refraction of aluminum in complex format
+  for a given range of wavelengths in nm.
       N = aluminum(λ)
   Input args:
       λ = wavelength range (nm)
@@ -34,7 +35,8 @@ help?> RIdb.aluminum
   Source: http://www-swiss.ai.mit.edu/~jaffer/FreeSnell/nk.html
 
 help?> RIdb.silicontemperature
-  Returns the index of refraction of crystalline silicon in complex format, for a given range of wavelengths in nm and a one temperature value.
+  Returns the index of refraction of crystalline silicon in complex
+  format, for a given range of wavelengths in nm and a one temperature value.
       N = silicontemperature(λ, T)
   Input args:
       λ = wavelength range (nm)
