@@ -40,7 +40,7 @@ n = RIdb.air(beam.λ)
 n = DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.89)
 ```
 
-using the builtin database of indices of refraction exported by `ThinFilmsTools.jl`, see [`RefractiveIndexDB.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl). You can use your own index of refraction as long as it is constructed in the same way, a 1D complex floating array.
+using the builtin database of indices of refraction exported by `ThinFilmsTools.jl`, see [`RefractiveIndicesDB.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl). You can use your own index of refraction as long as it is constructed in the same way, a 1D complex floating array.
 
 #### Argument `d`
 
