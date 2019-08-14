@@ -3,7 +3,7 @@ Last Update: Aug 12, 2019<br>
 Here we will calculate the spectra of a single layer of SnO2 deposited onto a silicon wafer, giving a three media system with air as incident one and silicon as substrate.
 
 ### Load modules
-We will use the `Plots` and `LaTeXStrings` packages for plotting and then load the modules for the calculations. The `RIdb.jl` and `MixingRules.jl` are not part of `ThinFilmsTools.jl` itself, as they are database for index of refraction and mixing rules.
+We will use the `Plots` and `LaTeXStrings` packages for plotting and then load the modules for the calculations. The [`RefractiveIndicesDB.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl) and [`MixingRules.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/MixingRules.jl) are part of `ThinFilmsTools.jl` and export the `RIdb` and `DF` modules, respectively to handle the builtin functions.
 
 ```julia
 using Plots, LaTeXStrings
