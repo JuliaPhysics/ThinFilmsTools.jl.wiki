@@ -23,39 +23,11 @@ Where `TMMO1DIsotropic` is the main function to compute the optical quantities e
 beam = PlaneWave(λ, λ0, θ)
 ```
 
-`TMMO1DIsotropic.jl` performs the calculations by default for both types, p/TM and s/TE waves, at every run. For more details see [`PlaneWave struct`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure).
+`TMMO1DIsotropic.jl` performs the calculations by default for both types, p/TM and s/TE waves, at every run. For more details see [PlaneWave struct](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure).
 
 ### Material type
 
-To define each layer in the sequence, the `LayerTMMO1DIso` structure is a `Material` subtype exported to ensure the proper parameters are included. This subtype is thought for isotropic media (index of refraction). For this, we invoke it as follow: `LayerTMMO1DIso(type=, n=, d=, nλ0=)`.
-
-#### First argument: type
-
-The first argument is used to define how treat the input thickness parameter `d`. `type` takes one of the following values for each layer:
-
-`type = :GT`, which indicates an input layer with its complex index of refraction `n` and geometrical thickness `d` in nanometers. Here, `d` has to be defined as the actual (physical) thickness of the layer.
-
-`type = :OT`, which is used to construct a layer with refractive `n` and the fraction of optical thickness at `beam.λ0`. This is useful for multilayer stacks ([Distributed Bragg Reflector](https://en.wikipedia.org/wiki/Distributed_Bragg_reflector)) normally specified in terms of quarter/half-wave layers.
-
-Both types can be mixed into a sequence of layers, for instance:
-
-```julia
-LayerTMMO1DIso(type=:GT, n=air(beam.λ), d=0.),
-LayerTMMO1DIso(type=:GT, n=looyengaspheres(air(beam.λ),silicon(beam.λ),0.89), d=77.)
-LayerTMMO1DIso(type=:OT, n=dummy(beam.λ, 1.45, 0.), d=1/4.)
-LayerTMMO1DIso(type=:OT, n=dummy(beam.λ, 3.45, 0.), d=1/4.)
-```
-
-The parameter `nλ0` is optional and is to be used when the wavelength range, `λ`, defined in `beam` does not include the reference wavelength, `λ0`. In this case, you must define the index of refraction at this wavelength, for example:
-
-```julia
-LayerTMMO1DIso(type=:OT, n=dummy(beam.λ, 3.45, 0.), d=1/4., nλ0=dummy([beam.λ0], 3.45, 0.))
-LayerTMMO1DIso(type=:GT, n=dummy(beam.λ, 3.45, 0.), d=200., nλ0=dummy([beam.λ0], 3.45, 0.))
-```
-
-Notice that if `λ0 ∈ λ` the parameter `nλ0` is ignored.
-
-The structure of layers to simulate is set by letting the input `layers` to collect the information defined before. For instance, to define a thin film single layer with a incident (air) and substrate (silicon) media, we can write:
+To define each layer in the sequence, the `LayerTMMO1DIso` structure is a `Material` subtype exported to ensure the proper parameters are included. This subtype is thought for isotropic media (index of refraction). For instance, the structure of layers to simulate is set by letting the input `layers` to collect the information defined before. For instance, to define a thin film single layer with a incident (air) and substrate (silicon) media, we can write:
 
 ```julia
 layers = [ LayerTMMO1DIso(type=:GT, n=air(beam.λ), d=0.),
@@ -63,7 +35,7 @@ layers = [ LayerTMMO1DIso(type=:GT, n=air(beam.λ), d=0.),
            LayerTMMO1DIso(type=:GT, n=silicon(beam.λ), d=0.)
 ```
 
-For all cases, the thicknesses of the first and last layers are not taken into account as the calculations are performed for semi-infinite incident/substrate media, so we just put a zero regardless of the subtype.
+For more details, see [LayerTMMO1DIso struct](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO1DIso-structure).
 
 ## Optional input arguments
 
