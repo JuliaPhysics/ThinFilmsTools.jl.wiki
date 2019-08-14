@@ -1,7 +1,7 @@
 * [Home](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki)
-* [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl)
 * [MixingRules.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/MixingRules.jl)
 * [PlottingTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlottingTools.jl)
+* [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl)
 * [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl)
   * [PlaneWave struct](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure)
   * [LayerTMMO1DIso struct](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO1DIso-structure)
