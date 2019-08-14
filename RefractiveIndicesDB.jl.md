@@ -40,7 +40,7 @@ help?> RIdb.silicontemperature
       N = silicontemperature(λ, T)
   Input args:
       λ = wavelength range (nm), ∈ [264, 826.5]
-      T = value of temperature (C),  ∈ [20, 450]
+      T = value of temperature (C), ∈ [20, 450]
   
   Source: http://refractiveindex.info/
 ```
