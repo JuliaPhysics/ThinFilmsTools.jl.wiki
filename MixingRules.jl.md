@@ -18,19 +18,27 @@ Available mixing rules functions:
 
 To see a particular function information, write for example:
 ```julia
-help?> DF.gedf
-  Calculates the complex refractive index of a porous material using a general dielectric model, for nonmagnetic and isotropic materials. It considers n1) hosted in another material (n2).
+help?> DF.looyengaspheres
+  Calculates the complex refractive index of the porous material using Looyenga-Landau-Lifshitz model, for nonmagnetic and isotropic materials. It considers spheres (n1) hosted in another material (n2).
   
-  Usage: neff = gedf(n1, n2, p, β)
+  Usage:
+     neff = looyengaspheres(n1,n2,p)
   
   Input:
-     n1:    refractive index of filling material
-     n2:    refractive index of host material
+     n1:    refractive index of material 1
+     n2:    refractive index of material 2
      p:     porosity parameter (real number, 0<p<1), proportion of n1 over total
-     β:     either 1 or 3
   
   Output:
      neff:  effective refractive index
   
-  Source: Appl. Phys. Lett. 108, 102902 (2016); doi: 10.1063/1.4943639.
+  Source: IEEE TRANSACTIONS ON GEOSCIENCE AND REMOTE SENSING, VOL. 38, NO. 3, MAY 2000.
+```
+
+### Usage
+
+For using this functions combined with the indices of refraction from the [RefractiveIndicesDB.jl]() you can write for instance:
+
+```julia
+n = DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.86)
 ```
