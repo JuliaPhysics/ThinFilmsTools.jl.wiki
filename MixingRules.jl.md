@@ -37,7 +37,7 @@ help?> DF.looyengaspheres
 
 ### Usage
 
-For using this functions combined with the indices of refraction from the [RefractiveIndicesDB.jl]() you can write for instance:
+For using these functions combined with the indices of refraction from the [RefractiveIndicesDB.jl]() you can write for instance:
 
 ```julia
 n = DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.86)
