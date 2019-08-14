@@ -55,7 +55,7 @@ For all cases, the thicknesses of the first and last layers are not taken into a
 
 #### Argument `nλ0`
 
-The parameter `nλ0` is optional and is used when the wavelength range, `λ`, defined in `beam` does not include the reference wavelength, `λ0`. In this case, you must define the index of refraction at this wavelength, otherwise, the program will calculate it using the average of the index of refraction of that layer, i.e., `nλ0 = mean(n)`. 
+The parameter `nλ0` is optional and is used when the wavelength range, `λ`, defined in `beam` does not include the reference wavelength, `λ0`. In this case, you must define the index of refraction at this wavelength, otherwise, the program will calculate it using the average of the index of refraction of that layer, i.e., `nλ0 = mean(n)`. The default value is `[0.]`.
 
 This parameter is a complex floating number, containing the index of refraction of the reference wavelength. For instance:
 
