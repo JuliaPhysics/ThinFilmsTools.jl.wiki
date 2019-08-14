@@ -32,7 +32,7 @@ layers = [ LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.),
            LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.89), d=77.),
            LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.70), d=56.),
            LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.41), d=39.),
-           LayerTMMO1DIso(type=:GT, n=silicon(beam.λ), d=0.) ]
+           LayerTMMO1DIso(type=:GT, n=RIdb.silicon(beam.λ), d=0.) ]
 ```
 
 You could also do
@@ -42,7 +42,7 @@ l0 = LayerTMMO1DIso(type=:GT, n=air(beam.λ), d=0.)]
 l1 = LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.89), d=77.)
 l2 = LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.70), d=56.))
 l3 = LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.41), d=39.)
-l4 = LayerTMMO1DIso(type=:GT, n=silicon(beam.λ), d=0.)
+l4 = LayerTMMO1DIso(type=:GT, n=RIdb.silicon(beam.λ), d=0.)
 layers = [l0, l1, l2, l3, l4, l5]
 ```
 
