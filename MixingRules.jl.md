@@ -19,7 +19,9 @@ Available mixing rules functions:
 To see a particular function information, write for example:
 ```julia
 help?> DF.looyengaspheres
-  Calculates the complex refractive index of the porous material using Looyenga-Landau-Lifshitz model, for nonmagnetic and isotropic materials. It considers spheres (n1) hosted in another material (n2).
+  Calculates the complex refractive index of the porous material using
+  Looyenga-Landau-Lifshitz model, for nonmagnetic and isotropic materials.
+  It considers spheres (n1) hosted in another material (n2).
   
   Usage:
      neff = looyengaspheres(n1,n2,p)
