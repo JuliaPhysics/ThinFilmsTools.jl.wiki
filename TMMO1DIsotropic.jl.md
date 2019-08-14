@@ -111,6 +111,8 @@ For more details, see [LayerTMMO1DIso struct](https://github.com/lnacquaroli/Thi
 
 `nseq::Array{ComplexF64}(length(beam.λ),(size(layers, 2))`: contains the indices of refraction for each wavelength and layer in the structure.
 
+`nλ0specified::Bool`: for internal use only. It specifies whether the `nλ0` parameter was input or not.
+
 ### AdmPhase subtype of output
 
 `solution.AdmPhase`: wraps the admittance for both polarizations and the phase shift angle (for the thickness) of the whole structure. The fields are as follow:
