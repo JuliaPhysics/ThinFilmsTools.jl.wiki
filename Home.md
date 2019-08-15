@@ -2,8 +2,6 @@ Welcome to the [ThinFilmsTools.jl](https://github.com/lnacquaroli/ThinFilmsTools
 
 The package provides tools for the design and characterisation of thin films written in Julia.
 
-WIP: The idea is to integrate the old [TMMOptics.jl](https://github.com/lnacquaroli/TMMOptics.jl) and [ThreeOmegaMethod.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod.jl) into one framework, but also to expand it with other techniques.
-
 ### Installation
 
 This package is not yet registered. It can be installed in Julia with the following ([see further](https://docs.julialang.org/en/v1/stdlib/Pkg/index.html#Adding-unregistered-packages-1)):
