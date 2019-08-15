@@ -1,5 +1,3 @@
-Last Updated: Aug 13, 2019 <br>
-
 Now we can draw an example of another type of thin film multilayer stack (AR are also multilayer, but they are referred to as AR within the literature). Here, we will alternate two different layers periodically, plus the two incident and emergent media, giving one type of the so-called [DBR](https://en.wikipedia.org/wiki/Distributed_Bragg_reflector).
 
 ### Load modules
