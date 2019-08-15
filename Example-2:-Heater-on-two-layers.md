@@ -52,4 +52,4 @@ plot(TOMplot(), sol)
 gui()
 ```
 
-![Example 2: HO2L](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/heaterOnTwoLayers-jl/Temp_rise.png "Example 1: HO2L")
+![Example 2: HO2L](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/heaterOnTwoLayers-jl/Temp_rise.png "Example 2: HO2L")
