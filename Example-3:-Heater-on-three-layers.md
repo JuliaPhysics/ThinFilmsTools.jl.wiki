@@ -1,0 +1,1 @@
+Example 3: Heater on three layers
