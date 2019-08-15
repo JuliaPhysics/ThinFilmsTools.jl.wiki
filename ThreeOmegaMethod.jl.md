@@ -25,6 +25,8 @@ layers = [ LayerTOM(310.0, 1.0, 0.2e-6, 2.441e6), # heater
            LayerTOM(160.0, 1.0, 525.0e-6, 2320.0*700.0) ] # substrate
 ```
 
+**Remember that the first layer must always be the heater.**
+
 ### Heater Information
 
 We construct now the second input argument using the [`HeaterGeometry`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/HeaterGeometry-structure) structure to wrap the heater half-width `b` (in units of meter), the heater length `l` (in units of meter) and the heater thermal resistances `Rh`. For instance,
