@@ -13,61 +13,39 @@ Where `ThreeOmegaMethod` is the main function exported from the module [`ThinFil
 
 ## Input arguments
 
-### LayerInformation type
+### Layer information
 
-`layers::Array{LayerTOM}` is an array that contains the sequence of layers that compose the thin film multilayer system. Each layer is constructed using the `LayerTOM <: LayerInformation` subtype exported from the main module using the required information. For instance, we can construct different layers as follow, calling `layer1 = LayerTOM(ky, kxy, d, ρC)`, where the parameters required to calculate the thermal response are explained below.
+The first input `layers` is constructed using the [`LayerTOM`]() structure conveniently exported by the main module. Here, all the information about the layers is set, regarding the cross-plane thermal conductivity `ky` (in units of Watt/meter/Kelvin), the in-plane/cross-plane thermal conductivities ratio `kxy` (dimensionless), the thickness of the layer (in units of meter), and the heat capacitance `ρC`, which is the product of the material density (in units of kg per cubic meter) times the heat capacity (in units of calories per degree).
+
+For instance:
+
 ```julia
-heater = LayerTOM(ky_1, kxy_1, d_1, ρC_1)
-substrate = LayerTOM(ky_2, kxy_2, d_2, ρC_2)
-specimen = LayerTOM(ky_3, kxy_3, d_3, ρC_3)
-layers = [heater specimen substrate]
+layers = [ LayerTOM(310.0, 1.0, 0.2e-6, 2.441e6), # heater
+           LayerTOM(0.1, 1.0, 1.0e-6, 2320.0*700.0*0.1), # specimen_1
+           LayerTOM(160.0, 1.0, 525.0e-6, 2320.0*700.0) ] # substrate
 ```
 
-#### Cross-plane thermal conductivity
+### Heater Information
 
-`ky::Float64` is the thermal conductivity of the layer, in units of Watt/meter/Kelvin.
+We construct now the second input argument using the [`HeaterGeometry`]() structure to wrap the heater half-width `b` (in units of meter), the heater length `l` (in units of meter). For instance,
 
-#### In-plane/Cross-plane thermal conductivities ratio
+```julia
+b = (12.5/2)*1e-6
+l = 1.0e-3
+hgeometry = HeaterGeometry(b, l)
+```
 
-`kxy::Float64` is the ratio between the in-plane to cross-plane thermal conductivities. It is a dimensionless number. This is the parameter that accounts for the 2D heat conduction.
+### Heater source
 
-#### Thickness
+Here we define the third input wrapping the electrical source power `p` (in units of Watt) and the linear frequency range of the simulation `f` (in units of Hertz) with the structure [`Source`](). For instance:
 
-`d::Float64` defines the physical thickness of the layer in units of meter.
+```julia
+p = 0.030^2*22.11
+f = exp10.(LinRange(0, 9, 1500))
+source = Source(p, f)
+```
 
-#### Heat capacitance
-
-`ρC::Float64` is the product of the material density (kg per cubic meter) times the heat capacity (calories per degree).
-
-### HeaterInformation type
-
-This type contains the information about the geometry of the heater use to excite the films. The calling structure is `hgeometry = HeaterGeometry(b, l, ρh)`, where `HeaterGeometry <: HeaterInformation`. The method considers a planar geometry of the heater with defined width and length. The parameters are defined below.
-
-#### Heater half-width
-
-`b::Float64` is the heater half-width, in units of meter. The half-width appears naturally in the theory so it is a characteristic parameter instead of the width itself.
-
-#### Heater length
-
-`l::Float64` is the length of the heater, in units of meter. The length is defined, independently of the number of probes in the system, the distance between the pads used to measure the voltage drop, not those to drive the electrical current.
-
-#### Heat capacitance of the heater
-
-`ρh::Float64` is the product of the heater density (kg per cubic meter) times the heat capacity (calories per degree).
-
-### HeaterSource type
-
-This type wraps the electrical source power and the linear frequency range of the simulation. `source = Source(p, f)`, where `Source <: HeaterSource`. The parameters are defined below.
-
-#### Electrical power
-
-`p::Float64` is the peak power applied to the heater, in units of Watt. The power is defined as the product of the resistance at the temperature the measurements are taken times the squared electrical current that flows through the pads.
-
-#### Frequency range
-
-`f` is the frequency range in units of Hertz. The recommended way to define this parameters is in log-space. An easy way to do this is `f = exp10.(LinRange(f_initial, f_final, f_length))`. Notice that if you set the range in linear-space and then take a log-plot, results in a less convenient look of the simulation.
-
-### Interface resistance
+### Interface resistances
 
 The method implemented here allows to input the resistances given by the interfaces between layers. `thresistances::Array{Float64,1}` sets the resistance for each interface in units of Kelvin*meter/Watt. The parameter is an `Array` where `length(thresistances) == size(layers,2) - 1`.
 
