@@ -27,12 +27,13 @@ layers = [ LayerTOM(310.0, 1.0, 0.2e-6, 2.441e6), # heater
 
 ### Heater Information
 
-We construct now the second input argument using the [`HeaterGeometry`]() structure to wrap the heater half-width `b` (in units of meter), the heater length `l` (in units of meter). For instance,
+We construct now the second input argument using the [`HeaterGeometry`]() structure to wrap the heater half-width `b` (in units of meter), the heater length `l` (in units of meter) and the heater thermal resistances `ρh`. For instance,
 
 ```julia
 b = (12.5/2)*1e-6
 l = 1.0e-3
-hgeometry = HeaterGeometry(b, l)
+ρh = [8.5e-4 1e-12.]
+hgeometry = HeaterGeometry(b, l, ρh)
 ```
 
 ### Heater source
