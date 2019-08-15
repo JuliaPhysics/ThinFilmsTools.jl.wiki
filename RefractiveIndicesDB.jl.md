@@ -61,5 +61,5 @@ n = RIdb.silicontemperature(300:800, 25)
 But you can always rely on comprehension lists, for instance:
 
 ```julia
-n = [RIdb.silicontemperature(300:800, t) for t = 20:250]
-``
+n = [ RIdb.silicontemperature(300:800, t) for t = 20:250 ]
+```
