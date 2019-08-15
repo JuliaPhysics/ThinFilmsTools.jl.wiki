@@ -1,5 +1,3 @@
-Last Update: Aug 12, 2019<br>
-
 Brewster's angle is the angle of incidence at which light, with a particular polarization, is perfectly transmitted through a transparent dielectric surface, with no reflection. When unpolarized light is incident at this angle, the light that is reflected from the surface is therefore perfectly polarized. 
 
 Here we calculate the reflectance spectra for both polarizations and compare how they behave for the different angles of incidence. Example took from [here](https://www.rp-photonics.com/brewsters_angle.html).
