@@ -1,5 +1,3 @@
-Last Updated: Aug 13, 2019<br>
-
 We will compute the spectral behaviour of a periodic binary thin film multilayer with a defect placed in the middle. The defect is defined as a layer with certain index of refraction, equal to one of the two layers, with a different thickness. This type of structure is called Fabry-Perot interferometer (FPI) or also microcavities (MC). The example was taken from [Sensors and Actuators B 149 (2010) 189-193](https://www.sciencedirect.com/science/article/pii/S0925400510004739).
 
 ### Load modules
