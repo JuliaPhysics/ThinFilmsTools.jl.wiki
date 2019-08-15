@@ -44,3 +44,22 @@ help?> RIdb.silicontemperature
   
   Source: http://refractiveindex.info/
 ```
+
+Some examples:
+
+```julia
+n = RIdb.aluminum(400:1000)
+n = RIdb.silicon(250:2500)
+```
+
+Notice that `silicontemperature` works for scalar temperature input only, e.g.:
+
+```julia
+n = RIdb.silicontemperature(300:800, 25)
+```
+
+But you can always rely on comprehension lists, for instance:
+
+```julia
+n = [RIdb.silicontemperature(300:800, t) for t = 20:250]
+``
