@@ -51,3 +51,4 @@ plot(TOMplot(), sol)
 gui()
 ```
 
+![Example 1: HOS](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/0.2.0/examples/4wiki/heaterOnSubstrate-jl/Temp_rise.png "Example 1: HOS")
