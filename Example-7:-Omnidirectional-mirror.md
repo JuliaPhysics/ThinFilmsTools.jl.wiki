@@ -1,5 +1,3 @@
-Latest Updated: Aug 13, 2019<br>
-
 We explore a design of multilayer stack that permits omnidirectional reflectivity for all polarizations of incident light over a wide selectable range of frequencies was used in fabricating an all-dielectric omnidirectional reflector. This example was taken from [Science 282, 1679 (1998)](https://science.sciencemag.org/content/282/5394/1679).
 
 ### Load modules
