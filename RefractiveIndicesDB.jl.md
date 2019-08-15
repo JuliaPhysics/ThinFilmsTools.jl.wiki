@@ -57,9 +57,3 @@ Notice that `silicontemperature` works for scalar temperature input only, e.g.:
 ```julia
 n = RIdb.silicontemperature(300:800, 25)
 ```
-
-But you can always rely on comprehension lists, for instance:
-
-```julia
-n = [ RIdb.silicontemperature(300:800, t) for t = 20:250 ]
-```
