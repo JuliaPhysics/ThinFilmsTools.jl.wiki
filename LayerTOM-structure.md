@@ -5,7 +5,7 @@ For instance, we can construct different layers as follow, calling
 LayerTOM(ky, kxy, d, ρC)
 ```
 
-where the parameters required to calculate the thermal response are explained below.
+where the parameters required to calculate the thermal response are explained below. Remember that the first layer must always be the heater.
 
 ### Cross-plane thermal conductivity
 
