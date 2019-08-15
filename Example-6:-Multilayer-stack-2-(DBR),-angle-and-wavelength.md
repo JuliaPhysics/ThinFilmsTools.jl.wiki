@@ -1,5 +1,3 @@
-Last Updated: Aug 13, 2019<br>
-
 Now let's see another example of a DBR (same as Example 5 in fact) when the properties change with the wavelength and the angle of incidence.
 
 ### Load modules
