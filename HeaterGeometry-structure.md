@@ -14,4 +14,4 @@ HeaterGeometry(b, l, Rh)
 
 ### Heater thermal resistances
 
-`Rh::Array{Float64}` are the two heater thermal resistances. For convenience were introduced here, although they are not really a geometry feature. This parameter takes and array of two floats where the first one is the `Rh` defined in Eq. 58 in the [1811.00571](https://arxiv.org/abs/1811.00571), and the second goes in the denominator multiplying `ρh*ch*dh`.
+`Rh::Array{Float64}` are the two heater thermal resistances. For convenience were introduced here, although they are not really a geometry feature. This parameter takes and array of two floats where the first one is the `Rh` defined in Eq. 58 in the [https://arxiv.org/abs/1811.00571](https://arxiv.org/abs/1811.00571), and the second goes in the denominator multiplying `ρh*ch*dh`.
