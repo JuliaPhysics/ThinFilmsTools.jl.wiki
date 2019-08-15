@@ -5,7 +5,7 @@ We will compute the temperature rise `2ω` of a simple heater made of gold on a 
 ```julia
 using ThinFilmsTools
 using Plots
-pyplot(reuse=false, grid=false, size=(640,480))
+pyplot(reuse=false, grid=true, size=(640,480))
 ```
 
 ### Input data
