@@ -42,7 +42,7 @@ source = Source(p, f)
 ### Solve
 
 ```julia
-sol = ThreeOmegaMethod(layers, hgeometry, source, thresistances; int_limit=5.0e6)
+sol = ThreeOmegaMethod(layers, hgeometry, source, thresistances)
 ```
 
 ### Plot results
