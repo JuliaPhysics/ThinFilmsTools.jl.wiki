@@ -22,7 +22,7 @@ f = exp10.(LinRange(0, 9, 1500))
 # Power [W]
 p = 0.030^2*22.11
 # Heater thermal resistance
-ρh = [0.0 0.0] # I only need two actually, see F
+ρh = [0.0 0.0]
 # Interface thermal resistances
 thresistances = [1.0e-8 1.5e-9 1.0e-12]
 ```
