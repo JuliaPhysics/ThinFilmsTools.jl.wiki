@@ -15,7 +15,7 @@ Where `ThreeOmegaMethod` is the main function exported from the module [`ThinFil
 
 ### Layer information
 
-The first input `layers` is constructed using the [`LayerTOM`]() structure conveniently exported by the main module. Here, all the information about the layers is set, regarding the cross-plane thermal conductivity `ky` (in units of Watt/meter/Kelvin), the in-plane/cross-plane thermal conductivities ratio `kxy` (dimensionless), the thickness of the layer (in units of meter), and the heat capacitance `ρC`, which is the product of the material density (in units of kg per cubic meter) times the heat capacity (in units of calories per degree).
+The first input `layers` is constructed using the [`LayerTOM`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTOM-structure) structure conveniently exported by the main module. Here, all the information about the layers is set, regarding the cross-plane thermal conductivity `ky` (in units of Watt/meter/Kelvin), the in-plane/cross-plane thermal conductivities ratio `kxy` (dimensionless), the thickness of the layer (in units of meter), and the heat capacitance `ρC`, which is the product of the material density (in units of kg per cubic meter) times the heat capacity (in units of calories per degree).
 
 For instance:
 
@@ -27,7 +27,7 @@ layers = [ LayerTOM(310.0, 1.0, 0.2e-6, 2.441e6), # heater
 
 ### Heater Information
 
-We construct now the second input argument using the [`HeaterGeometry`]() structure to wrap the heater half-width `b` (in units of meter), the heater length `l` (in units of meter) and the heater thermal resistances `Rh`. For instance,
+We construct now the second input argument using the [`HeaterGeometry`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/HeaterGeometry-structure) structure to wrap the heater half-width `b` (in units of meter), the heater length `l` (in units of meter) and the heater thermal resistances `Rh`. For instance,
 
 ```julia
 b = (12.5/2)*1e-6
@@ -38,7 +38,7 @@ hgeometry = HeaterGeometry(b, l, Rh)
 
 ### Heater source
 
-Here we define the third input wrapping the electrical source power `p` (in units of Watt) and the linear frequency range of the simulation `f` (in units of Hertz) with the structure [`Source`](). For instance:
+Here we define the third input wrapping the electrical source power `p` (in units of Watt) and the linear frequency range of the simulation `f` (in units of Hertz) with the structure [`Source`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Source-structure). For instance:
 
 ```julia
 p = 0.030^2*22.11
