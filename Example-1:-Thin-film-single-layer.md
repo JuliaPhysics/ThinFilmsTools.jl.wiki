@@ -1,5 +1,3 @@
-Last Update: Aug 12, 2019<br>
-
 Here we will calculate the spectra of a single layer of SnO2 deposited onto a silicon wafer, giving a three media system with air as incident one and silicon as substrate.
 
 ### Load modules
