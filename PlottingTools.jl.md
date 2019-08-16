@@ -52,3 +52,41 @@ gui()
 
 where `num_levels` is an optional parameter for the number of levels in the contour plot.
 
+#### EMF plot for depth and wavelengths
+
+Plot the electromagnetic field distribution (EMF) for depth and λ, at a given angle of incidence θ. In this case, you have to select yourself which angle of incidence you chose by passing the correct emf array:
+
+```julia 
+plot(TMMOplotEMF2D(), λ, ℓ, emf; num_levels=80, s=(640,480))
+gui()
+```
+
+where `ℓ` is the depth of the multilayer that takes into account the `h` parameter, and `emf` is the selected field distribution to plot.
+
+#### EMF plot for depth and angles of incidence
+
+Plot the electromagnetic field distribution (EMF) for depth and θ, at a given λ. In this case, you have to select yourself which wavelength you chose by passing the correct emf array:
+
+```julia 
+plot(TMMOplotEMF2D(), θ, ℓ, emf; num_levels=80, s=(640,480))
+gui()
+```
+
+#### Refractive indices profile
+
+Plot the indices of refraction at certain wavelength (default to λ0) and angle of incidence (default to θ[1]) of a multilayer structure computed from `TMMO1DIsotropic`.
+
+```julia
+TMMOplotNprofile(solution; wave=:b, λ=solution.Beam.λ0, θ=solution.Beam.θ[1], s=(640,480))
+```
+
+If the EMF was also calculated, `emfflag=true`, then a second plot shows the EMF overlapping the profile of indices of refraction across the multilayer. This is useful to see the field distribution inside the structure. Here, you can pass the optional parameter `wave=:p` for p/TM-wave, or `wave=:s` for the s/TE-wave of the EMF to overlap. By default `wave=:b`, plots both types of polarisation.
+
+#### Photonic dispersion
+
+Plots the photonic dispersion of a binary perfect photonic crystal, using the indices of refraction and the thicknesses of the two different layers of the structure.
+
+```julia
+TMMOplotdispersion(solution; s=(640,480))
+```
+
