@@ -25,6 +25,9 @@ where all the parameters required are described below.
 λ0 = 632.8
 ```
 The reference wavelength is also used to compute the index of refraction at this wavelength (`nλ0`) used to plot the profile of indices in `PlottingTools.jl`, provided `λ0` lies inside the wavelength range `λ`.
+* [MixingRules.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/MixingRules.jl)
+* [PlottingTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlottingTools.jl)
+* [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl)
 
 #### Angle of incidence
 
@@ -39,4 +42,4 @@ The reference wavelength is also used to compute the index of refraction at this
 
 By setting `θ` and `λ` as arrays with more than one element each, the quantities that depends on them will be output as 2d-array or 3d-array.
 
-`TMMO1DIsotropic.jl` performs the calculations by default for both types, p/TM and s/TE waves, at every run.
+`TMMO1DIsotropic.jl` performs the calculations by default for both types of polarisation, p/TM and s/TE, at every run.
