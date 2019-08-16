@@ -23,7 +23,7 @@ Where `TMMO1DIsotropic` is the main function to compute the optical quantities e
 beam = PlaneWave(λ, λ0, θ)
 ```
 
-`TMMO1DIsotropic.jl` performs the calculations by default for both types, p/TM and s/TE waves, at every run. For more details see [PlaneWave struct](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure).
+`TMMO1DIsotropic.jl` performs the calculations by default for both types of polarisation, p/TM and s/TE, at every run. For more details see [PlaneWave struct](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure).
 
 ### Material type
 
