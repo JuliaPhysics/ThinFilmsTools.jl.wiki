@@ -77,7 +77,9 @@ gui()
 Plot the indices of refraction at certain wavelength (default to λ0) and angle of incidence (default to θ[1]) of a multilayer structure computed from `TMMO1DIsotropic`.
 
 ```julia
-TMMOplotNprofile(solution; wave=:b, λ=solution.Beam.λ0, θ=solution.Beam.θ[1], s=(640,480))
+TMMOplotNprofile(solution;
+                 wave=:b, λ=solution.Beam.λ0, θ=solution.Beam.θ[1],
+                 s=(640,480))
 ```
 
 If the EMF was also calculated, `emfflag=true`, then a second plot shows the EMF overlapping the profile of indices of refraction across the multilayer. This is useful to see the field distribution inside the structure. Here, you can pass the optional parameter `wave=:p` for p/TM-wave, or `wave=:s` for the s/TE-wave of the EMF to overlap. By default `wave=:b`, plots both types of polarisation.
