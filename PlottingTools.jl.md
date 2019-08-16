@@ -90,3 +90,4 @@ Plots the photonic dispersion of a binary perfect photonic crystal, using the in
 TMMOplotdispersion(solution; s=(640,480))
 ```
 
+This plot also draw the light line and the range to midrange ratio as described [here](https://science.sciencemag.org/content/282/5394/1679).
