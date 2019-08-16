@@ -1,4 +1,4 @@
-`MixingRules.jl` contains a bunch of way to combine indices of refraction functions of host materials with embedded materials. All functions exported by this module are for binary mixtures, i.e., you can combine two different indices of refraction, with different rules.
+This module contains several ways to combine indices of refraction functions of host materials with embedded materials. All functions exported by this module are for binary mixtures, i.e., you can combine two different indices of refraction, with different rules.
 
 The exported module is under the name `DF`, including the following functions:
 
