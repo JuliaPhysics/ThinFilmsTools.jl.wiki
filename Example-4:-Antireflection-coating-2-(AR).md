@@ -14,9 +14,8 @@ using ThinFilmsTools
 λi = 400 # intial wavelength [nm]
 λf = 700 # final wavelength [nm]
 λ = LinRange(λi, λf, λf-λi+1) # wavelength range [nm]
-λ0 = 509.8
 θ = [0.]
-beam = PlaneWave(λ, λ0, θ)
+beam = PlaneWave(λ, θ)
 ```
 
 ### Build up the layers
@@ -24,14 +23,15 @@ beam = PlaneWave(λ, λ0, θ)
 We have two different systems of AR with active layers being tantalum oxide and  yttrium oxide , respectively.
 
 ```julia
-layers1 = [ LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.),
-            LayerTMMO1DIso(type=:OT, n=RIdb.dummy(beam.λ, 1.38, 0.), d=1/4.),
-            LayerTMMO1DIso(type=:OT, n=RIdb.dummy(beam.λ, 2.15, 0.), d=1/2.),
-            LayerTMMO1DIso(type=:GT, n=RIdb.bk7(beam.λ), d=0.) ]
-layers2 = [ LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.),
-            LayerTMMO1DIso(type=:OT, n=RIdb.dummy(beam.λ, 1.38, 0.), d=1/4.),
-            LayerTMMO1DIso(type=:OT, n=RIdb.dummy(beam.λ, 1.9, 0.), d=1/2.),
-            LayerTMMO1DIso(type=:GT, n=RIdb.bk7(beam.λ), d=0.) ]
+layers1 = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
+            LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.38, 0.); type=:OT, d=1/4.),
+            LayerTMMO1DIso(RIdb.dummy(beam.λ, 2.15, 0.); type=:OT, d=1/2.),
+            LayerTMMO1DIso(RIdb.bk7(beam.λ)) ]
+
+layers2 = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
+            LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.38, 0.); type=:OT, d=1/4.),
+            LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.9, 0.); type=:OT, d=1/2.),
+            LayerTMMO1DIso(RIdb.bk7(beam.λ)) ]
 ```
 
 ### Call main script
