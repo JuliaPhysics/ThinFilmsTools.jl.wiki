@@ -34,7 +34,7 @@ layers2 = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
             LayerTMMO1DIso(RIdb.bk7(beam.λ)) ]
 ```
 
-## Reference wavelength
+### Reference wavelength
 
 We set the reference wavelength to be 509.8 nm, so the thickness is calculated accordingly.
 
