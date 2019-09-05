@@ -16,7 +16,6 @@ The first thing to do is to define the parameters for the beam or the incident l
 λi = 400 # intial wavelength [nm]
 λf = 1000 # final wavelength [nm]
 λ = LinRange(λi, λf, λf-λi+1) # wavelength range [nm]
-λ0 = 700. # reference wavelength
 θ = [0.] # angle of incidence [degrees]
 beam = PlaneWave(λ, θ)
 ```
