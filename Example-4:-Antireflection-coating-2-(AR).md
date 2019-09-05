@@ -20,7 +20,7 @@ beam = PlaneWave(λ, θ)
 
 ### Build up the layers
 
-We have two different systems of AR with active layers being tantalum oxide and  yttrium oxide , respectively.
+We have two different systems of AR with active layers being tantalum oxide and  yttrium oxide , respectively. Here we explicitly defined the thicknesses as quarter and half-wavelength.
 
 ```julia
 layers1 = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
@@ -34,13 +34,21 @@ layers2 = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
             LayerTMMO1DIso(RIdb.bk7(beam.λ)) ]
 ```
 
+## Reference wavelength
+
+We set the reference wavelength to be 509.8 nm, so the thickness is calculated accordingly.
+
+```julia
+λ0 = 509.8
+```
+
 ### Call main script
 
 We solve for the two systems:
 
 ```julia
-sol1 = TMMO1DIsotropic(beam, layers1)
-sol2 = TMMO1DIsotropic(beam, layers2)
+sol1 = TMMO1DIsotropic(beam, layers1; λ0=λ0)
+sol2 = TMMO1DIsotropic(beam, layers2; λ0=λ0)
 ```
 
 ### Optional examples to plot results
