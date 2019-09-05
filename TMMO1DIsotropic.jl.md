@@ -125,10 +125,9 @@ For more details, see [LayerTMMO1DIso struct](https://github.com/lnacquaroli/Thi
 
 `δ::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(nseq,2)))`: phase shift (thickness) of the structure.
 
-## Further information on the main structures
+## Main structures
 
-* [PlaneWave struct](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure)
-* [LayerTMMO1DIso struct](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO1DIso-structure)
+Details about the main structures to construct the models can be found in [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
 
 ## Examples
 
