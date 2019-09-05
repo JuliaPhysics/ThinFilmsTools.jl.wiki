@@ -18,15 +18,22 @@ The first thing to do is to define the parameters for the beam or the incident l
 λ = LinRange(λi, λf, λf-λi+1) # wavelength range [nm]
 λ0 = 700. # reference wavelength
 θ = [0.] # angle of incidence [degrees]
+beam = PlaneWave(λ, θ)
 ```
 
 ### Define layers for the structure
 Here we define the information for each layer of interest that will be used in the calculations. For each layer we have to define the type `:GT` (geometrical or physical thickness), the index of refraction `n` and the thickness `d`.
 
 ```julia
-layers = [ LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.),
-           LayerTMMO1DIso(type=:GT, n=RIdb.sno2f(beam.λ), d=150.),
-           LayerTMMO1DIso(type=:GT, n=RIdb.silicon(beam.λ), d=0.) ]
+layers = [LayerTMMO1DIso(RIdb.air(beam.λ)),
+          LayerTMMO1DIso(RIdb.sno2f(beam.λ); d=150., nλ0=RIdb.sno2f([beam.λ[150]])),
+          LayerTMMO1DIso(RIdb.silicon(beam.λ))]
+```
+
+### Reference wavelength
+
+```julia
+λ0 = 405.
 ```
 
 ### Call main script
