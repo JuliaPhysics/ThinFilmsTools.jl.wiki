@@ -10,7 +10,7 @@ using ThinFilmsTools
 
 ### Define beam
 ```julia
-λi = 400 # intial wavelength [nm]
+λi = 200 # intial wavelength [nm]
 λf = 1000 # final wavelength [nm]
 λ = LinRange(λi, λf, λf-λi) # wavelength range [nm]
 θ = [0.] # angle of incidence [degrees]
@@ -28,12 +28,14 @@ layers = [l0, l1, l2, l1, l2, l1, l2, l1, l2, l0]
 
 ### Reference wavelength
 
-We do not set the reference wavelength and take that one calculated by default, which is the mean of the wavelength range defined above.
+```julia
+λ0 = 700.
+```
 
 ### Solve
 
 ```julia
-sol = TMMO1DIsotropic(beam, layers; emfflag=true, h=10, pbgflag=true)
+sol = TMMO1DIsotropic(beam, layers; λ0=λ0, emfflag=true, h=10, pbgflag=true)
 ```
 
 ### Optional examples to plot results
