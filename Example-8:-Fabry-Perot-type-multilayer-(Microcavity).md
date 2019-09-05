@@ -14,9 +14,8 @@ using ThinFilmsTools
 λi = 400 # intial wavelength [nm]
 λf = 1000 # final wavelength [nm]
 λ = LinRange(λi, λf, λf-λi+1) # wavelength range [nm]
-λ0 = 730. # reference wavelength
 θ = [0.] # angle of incidence [degrees]
-beam = PlaneWave(λ, λ0, θ)
+beam = PlaneWave(λ, θ)
 ```
 
 ### Build up the layers
@@ -24,16 +23,22 @@ beam = PlaneWave(λ, λ0, θ)
 The way is constructed, the defect has to be written one by one. Here, we define a defect layer with ten times the optical thickness of the layer 1. To do this, we write down `l1` ten times by concatenating the left-side mirror with the defect using `repeat([l1], 1, 10)` and the right-side mirror. The `repeat([l1], 1, 10)` conveniently allows to repeat the `l1` the number of times we want.
 
 ```julia
-l0 = LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.)
-l1 = LayerTMMO1DIso(type=:OT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.86), d=1/4.)
-l2 = LayerTMMO1DIso(type=:OT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.54), d=1/4.)
-l3 = LayerTMMO1DIso(type=:GT, n=RIdb.glass(beam.λ), d=0.)
+l0 = LayerTMMO1DIso(RIdb.air(beam.λ))
+l1 = LayerTMMO1DIso(RI.looyengaspheresbin(0.86,RIdb.air(beam.λ),RIdb.silicon(beam.λ)); type=:OT, d=1/4.)
+l2 = LayerTMMO1DIso(RI.looyengaspheresbin(0.54,RIdb.air(beam.λ),RIdb.silicon(beam.λ)); type=:OT, d=1/4.)
+l3 = LayerTMMO1DIso(RIdb.glass(beam.λ./1e3))
 layers = vec([l0 l1 l2 l1 l2 l1 l2 l1 l2 repeat([l1], 1, 10) l2 l1 l2 l1 l2 l1 l2 l1 l3])
+```
+
+### Reference wavelength
+
+```julia
+λ0 = 730. 
 ```
 
 ### Solve
 ```julia
-sol = TMMO1DIsotropic(beam, layers; emfflag=true, h=10)
+sol = TMMO1DIsotropic(beam, layers; λ0 =λ0, emfflag=true, h=10)
 ```
 
 ### Optional examples to plot results
