@@ -8,12 +8,12 @@ pyplot(reuse=false, grid=false)
 using ThinFilmsTools
 ```
 
-We define a function for the index of refraction of the substrate, taken from [here](https://refractiveindex.info/?shelf=main&book=NaCl&page=Li). It may differ from that of the article.
+We define a function for the index of refraction of the substrate, taken the data from [here](https://refractiveindex.info/?shelf=main&book=NaCl&page=Li). It may differ from that of the article.
 
 ```julia
 function nacl(x)
     x /= 1000 # we use nm and the equation is defined for μm
-    n=@. sqrt(complex.(1+0.00055+0.19800./(1-(0.050./x).^2)+0.48398./(1-(0.100./x).^2)+0.38696./(1-(0.128./x).^2)+0.25998./(1-(0.158./x).^2)+0.08796./(1-(40.50./x).^2)+3.17064./(1-(60.98./x).^2)+0.30038./(1-(120.34./x).^2)))
+    n=@. sqrt(complex.(1+0.00055+0.19800./(1.0-(0.050./x).^2)+0.48398./(1.0-(0.100./x).^2)+0.38696./(1.0-(0.128./x).^2)+0.25998./(1.0-(0.158./x).^2)+0.08796./(1.0-(40.50./x).^2)+3.17064./(1.0-(60.98./x).^2)+0.30038./(1.0-(120.34./x).^2)))
     return real.(n)
 end
 ```
@@ -23,25 +23,31 @@ end
 λi = 4900 # intial wavelength [nm]
 λf = 15000 # final wavelength [nm]
 λ = LinRange(λi, λf, 2000) # wavelength range [nm]
-λ0 = 12000. # reference wavelength
 θi = 0
 θf = 80
 θ = LinRange(θi, θf, θf-θi+1) # angle of incidence [degrees]
-beam = PlaneWave(λ, λ0, θ)
+beam = PlaneWave(λ, θ)
 ```
 
 ### Build up layers
 ```julia
-l0 = LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.)
-l1 = LayerTMMO1DIso(type=:GT, n=RIdb.dummy(beam.λ, 4.6, 0.), d=800.)
-l2 = LayerTMMO1DIso(type=:GT, n=RIdb.dummy(beam.λ, 1.6, 0.), d=1650.)
-l3 = LayerTMMO1DIso(type=:GT, n=nacl(beam.λ), d=0.)
+l0 = LayerTMMO1DIso(RIdb.air(beam.λ))
+l1 = LayerTMMO1DIso(RIdb.dummy(beam.λ, 4.6, 0.); d=800.)
+l2 = LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.6, 0.); d=1650.)
+l3 = LayerTMMO1DIso(nacl(beam.λ))
 layers = [l0, l1, l2, l1, l2, l1, l2, l1, l2, l1, l3]
 ```
 
-### Solve
+### Reference wavelength
+
 ```julia
-sol = TMMO1DIsotropic(beam, layers; pbgflag=true)
+λ0 = 12000.
+```
+
+### Solve
+
+```julia
+sol = TMMO1DIsotropic(beam, layers; λ0=λ0, pbgflag=true)
 ```
 
 ### Optional examples to plot results
