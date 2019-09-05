@@ -16,21 +16,26 @@ using ThinFilmsTools
 
 ```julia
 λ = [1064.]
-λ0 = 510.
 θi = 0.01
 θf = 90
 θ = LinRange(θi, θf, 901)
-beam = PlaneWave(λ, λ0, θ)
+beam = PlaneWave(λ, θ)
 ```
 
 ### Define layers for the structure
 
-Here, we notice that `λ` is outside the range, so we must specify the `nλ0` input parameter. Also, we simulate the systems with three layers although we are actually interested in the interface of the first two, for which put different thicknesses in the last two.
+Here, we notice that `λ` is outside the range, but instead of specifying the `nλ0` parameter in the second layer, we use the one by default, since there is only one wavelength. Also, we simulate the systems with three layers although we are actually interested in the interface of the first two, for which put different thicknesses in the last two.
 
 ```julia
-layers = [ LayerTMMO1DIso(type=:GT, n=RIdb.dummy(beam.λ, 1., 0.), d=0., nλ0=RIdb.dummy(beam.λ0, 1., 0.)),
-           LayerTMMO1DIso(type=:GT, n=RIdb.dummy(beam.λ, 1.5, 0.), d=10., nλ0=RIdb.dummy(beam.λ0, 1.5, 0.)),
-           LayerTMMO1DIso(type=:GT, n=RIdb.dummy(beam.λ, 1.5, 0.), d=0., nλ0=RIdb.dummy(beam.λ0, 1.5, 0.)) ]
+layers = [ LayerTMMO1DIso(RIdb.dummy(beam.λ, 1., 0.)),
+           LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.5, 0.); d=10.),
+           LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.5, 0.)) ]
+```
+
+### Reference wavelength
+
+```julia
+λ0 = 510.0
 ```
 
 ### Call main script
