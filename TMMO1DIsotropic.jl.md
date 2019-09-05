@@ -125,7 +125,20 @@ For more details, see [LayerTMMO1DIso struct](https://github.com/lnacquaroli/Thi
 
 `δ::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(nseq,2)))`: phase shift (thickness) of the structure.
 
+## Further information on the main structures
+
+* [PlaneWave struct](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure)
+* [LayerTMMO1DIso struct](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO1DIso-structure)
+
 ## Examples
 
 Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
 
+  * [Example 1: Thin film single layer](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-1:-Thin-film-single-layer)
+  * [Example 2: Brewster's angle](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-2:-Brewster's-angle)
+  * [Example 3: Antireflection coating (AR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-3:-Antireflection-coating-(AR))
+  * [Example 4: Antireflection coating 2 (AR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-4:-Antireflection-coating-2-(AR))
+  * [Example 5: Multilayer-stack (DBR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-5:-Multilayer-stack-(Distributed-Bragg-Reflector,-DBR))
+  * [Example 6: Multilayer-stack 2 (DBR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-6:-Multilayer-stack-2-(DBR),-angle-and-wavelength)
+  * [Example 7: Omnidirectional mirror](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-7:-Omnidirectional-mirror)
+  * [Example 8: Fabry-Perot/Microcavity](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-8:-Fabry-Perot-type-multilayer-(Microcavity))
