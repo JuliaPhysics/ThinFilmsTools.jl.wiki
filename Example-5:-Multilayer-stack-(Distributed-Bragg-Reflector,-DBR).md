@@ -10,22 +10,25 @@ using ThinFilmsTools
 
 ### Define beam
 ```julia
-λi = 200 # intial wavelength [nm]
+λi = 400 # intial wavelength [nm]
 λf = 1000 # final wavelength [nm]
 λ = LinRange(λi, λf, λf-λi) # wavelength range [nm]
-λ0 = 700. # reference wavelength
 θ = [0.] # angle of incidence [degrees]
-beam = PlaneWave(λ, λ0, θ)
+beam = PlaneWave(λ, θ)
 ```
 
 ### Build up the layers
 
 ```julia
-l0 = LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.)
-l1 = LayerTMMO1DIso(type=:OT, n=RIdb.dummy(beam.λ, 1.45, 0.), d=1/4.)
-l2 = LayerTMMO1DIso(type=:OT, n=RIdb.dummy(beam.λ, 3.45, 0.), d=1/4.)
+l0 = LayerTMMO1DIso(RIdb.air(beam.λ))
+l1 = LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.45, 0.); type=:OT, d=1/4.)
+l2 = LayerTMMO1DIso(RIdb.dummy(beam.λ, 3.45, 0.); type=:OT, d=1/4.)
 layers = [l0, l1, l2, l1, l2, l1, l2, l1, l2, l0]
 ```
+
+### Reference wavelength
+
+We do not set the reference wavelength and take that one calculated by default, which is the mean of the wavelength range defined above.
 
 ### Solve
 
