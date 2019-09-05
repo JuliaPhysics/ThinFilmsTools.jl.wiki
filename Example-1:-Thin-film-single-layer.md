@@ -32,7 +32,7 @@ layers = [LayerTMMO1DIso(RIdb.air(beam.λ)),
 ### Reference wavelength
 
 ```julia
-λ0 = 405.
+λ0 = 700.
 ```
 
 ### Call main script
