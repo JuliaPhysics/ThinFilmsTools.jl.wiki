@@ -40,7 +40,7 @@ layers = [LayerTMMO1DIso(RIdb.air(beam.λ)),
 After defining the parameters we call the main function for it `TMMO1DIsotropic` and store the results in `sol`:
 
 ```julia
-sol = TMMO1DIsotropic(beam, layers)
+sol = TMMO1DIsotropic(beam, layers; λ0=λ0)
 ```
 
 ### Optional examples to plot results
