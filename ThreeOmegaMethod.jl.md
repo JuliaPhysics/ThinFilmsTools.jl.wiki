@@ -66,7 +66,7 @@ The method implemented here allows to input the resistances given by the interfa
 
 ## Main structures
 
-Details about the main structures to construct the models can be found in [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures)
+Details about the main structures to construct the models can be found in [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
 
 ## Examples
 
