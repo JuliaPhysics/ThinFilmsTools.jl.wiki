@@ -2,7 +2,7 @@ Let's calculate an AR spectra defining three different layers plus the incident 
 
 
 ### Load modules
-We will use the `Plots` and `LaTeXStrings` packages for plotting and then load the modules for the calculations. The `RIdb.jl` and `MixingRules.jl` are not part of `ThinFilmsTools.jl` itself, as they are database for index of refraction and mixing rules.
+We will use the `Plots` and `LaTeXStrings` packages for plotting and then load the modules for the calculations. The `RIdb.jl` and `RefractiveIndicesModels.jl` are not part of `ThinFilmsTools.jl` itself, as they are database for index of refraction and mixing rules.
 
 ```julia
 using Plots, LaTeXStrings
@@ -19,28 +19,28 @@ The first thing to do is to define the parameters for the beam or the incident l
 λ = LinRange(λi, λf, λf-λi+1) # wavelength range [nm]
 λ0 = 700. # reference wavelength
 θ = [0.] # angle of incidence [degrees]
-beam = PlaneWave(λ, λ0, θ)
+beam = PlaneWave(λ, θ)
 ```
 
 ### Define layers for the structure
 Here we define the information for each layer of interest that will be used in the calculations. For each layer we have to define the type `:GT` (geometrical or physical thickness), the index of refraction `n` and the thickness `d`.
 
 ```julia
-layers = [ LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.),
-           LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.89), d=77.),
-           LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.70), d=56.),
-           LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.41), d=39.),
-           LayerTMMO1DIso(type=:GT, n=RIdb.silicon(beam.λ), d=0.) ]
+layers = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
+           LayerTMMO1DIso(RI.looyengaspheresbin(0.89,RIdb.air(beam.λ),RIdb.silicon(beam.λ)); d=77.),
+           LayerTMMO1DIso(RI.looyengaspheresbin(0.70,RIdb.air(beam.λ),RIdb.silicon(beam.λ)); d=56.),
+           LayerTMMO1DIso(RI.looyengaspheresbin(0.41,RIdb.air(beam.λ),RIdb.silicon(beam.λ)), d=39.),
+           LayerTMMO1DIso(RIdb.silicon(beam.λ)) ]
 ```
 
 You could also do
 
 ```julia
-l0 = LayerTMMO1DIso(type=:GT, n=air(beam.λ), d=0.)]
-l1 = LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.89), d=77.)
-l2 = LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.70), d=56.))
-l3 = LayerTMMO1DIso(type=:GT, n=DF.looyengaspheres(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.41), d=39.)
-l4 = LayerTMMO1DIso(type=:GT, n=RIdb.silicon(beam.λ), d=0.)
+l0 = LayerTMMO1DIso(RIdb.air(beam.λ))
+l1 = LayerTMMO1DIso(RI.looyengaspheresbin(0.89,RIdb.air(beam.λ),RIdb.silicon(beam.λ)); d=77.)
+l2 = LayerTMMO1DIso(RI.looyengaspheresbin(0.70,RIdb.air(beam.λ),RIdb.silicon(beam.λ)); d=56.)
+l3 = LayerTMMO1DIso(RI.looyengaspheresbin(0.41,RIdb.air(beam.λ),RIdb.silicon(beam.λ)), d=39.)
+l4 = LayerTMMO1DIso(RIdb.silicon(beam.λ))
 layers = [l0, l1, l2, l3, l4, l5]
 ```
 
