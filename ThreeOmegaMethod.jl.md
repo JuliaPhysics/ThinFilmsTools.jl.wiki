@@ -64,9 +64,9 @@ The method implemented here allows to input the resistances given by the interfa
 
 `int_error::Array{Float64,1}` is the error returned from `QuadGK` process at each frequency.
 
-## We welcome suggestions
+## Main structures
 
-If you have ideas and suggestions to improve this module, PRs and issues are welcomed.
+Details about the main structures to construct the models can be found in [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures)
 
 ## Examples
 
