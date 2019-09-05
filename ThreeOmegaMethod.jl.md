@@ -71,3 +71,7 @@ If you have ideas and suggestions to improve this module, PRs and issues are wel
 ## Examples
 
 Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
+
+  * [Example 1: Heater on a substrate](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-1:-Heater-on-a-substrate-(single-layer))
+  * [Example 2: Heater on two layers](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-2:-Heater-on-two-layers)
+  * [Example 3: Heater on three layers](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-3:-Heater-on-three-layers)
