@@ -14,26 +14,30 @@ using ThinFilmsTools
 λi = 200 # intial wavelength [nm]
 λf = 5000 # final wavelength [nm]
 λ = LinRange(λi, λf, λf-λi) # wavelength range [nm]
-λ0 = 700. # reference wavelength
 θi = 0
 θf = 90
 θ = LinRange(0, 90, θf-θi)
-beam = PlaneWave(λ, λ0, θ)
+beam = PlaneWave(λ, θ)
 ```
 
 ### Build up the system
 
 ```julia
-l0 = LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.)
-l1 = LayerTMMO1DIso(type=:OT, n=RIdb.dummy(beam.λ, 1.45, 0.), d=1/4.)
-l2 = LayerTMMO1DIso(type=:OT, n=RIdb.dummy(beam.λ, 3.45, 0.), d=1/4.)
+l0 = LayerTMMO1DIso(RIdb.air(beam.λ))
+l1 = LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.45, 0.); type=:OT, d=1/4.)
+l2 = LayerTMMO1DIso(RIdb.dummy(beam.λ, 3.45, 0.); type=:OT, d=1/4.)
 layers = [l0, l1, l2, l1, l2, l1, l2, l1, l2, l0]
+```
+
+### Reference wavelenth
+```julia
+λ0 = 700.
 ```
 
 ### Solve
 
 ```julia
-sol = TMMO1DIsotropic(beam, layers; emfflag=true, h=10, pbgflag=true)
+sol = TMMO1DIsotropic(beam, layers; λ0=λ0, emfflag=true, h=10, pbgflag=true)
 ```
 
 ### Optional examples to plot results
