@@ -5,7 +5,9 @@ The exported module is under the name `RI`, including the following functions:
 ```julia
 julia> using ThinFilmsTools
 julia> RI.Info()
+
    Avaiable indices of refraction models:
+
       bruggemanspheresbin(p, n1, n2)
       looyengacylindersbin(p, n1, n2)
       looyengaspheresbin(p, n1, n2)
@@ -21,8 +23,7 @@ julia> RI.Info()
       forouhibloomer([A, B, C, Egap, Ninf], λ) *
       forouhibloomermodified([ninf, ħω0, Γ, f, Eg], λ) *
 
-      * Not tested yet
-
+      * Were not tested yet
 ```
 
 To see a particular function information, write for example:
