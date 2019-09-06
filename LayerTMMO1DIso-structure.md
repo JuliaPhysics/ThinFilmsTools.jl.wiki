@@ -39,9 +39,9 @@ layers = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
 The structure of layers to simulate is set by letting the input `layers` to collect the information defined before. For instance, to define a thin film single layer with a incident (air) and substrate (silicon) media, we can write:
 
 ```julia
-layers = [ LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.),
-           LayerTMMO1DIso(type=:GT, n=RIdb.sno2f(beam.λ), d=250.),
-           LayerTMMO1DIso(type=:GT, n=RIdb.silicon(beam.λ), d=0.)
+layers = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
+           LayerTMMO1DIso(RIdb.sno2f(beam.λ); d=250.),
+           LayerTMMO1DIso(RIdb.silicon(beam.λ))
 ```
 
 #### Argument `d`
