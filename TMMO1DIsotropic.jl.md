@@ -1,6 +1,21 @@
 Simulation of the propagation of plane waves through arbitrary layered system of thin film stacks using optical matrices. Performs the calculation of reflectance, transmittance, absorptance, electromagnetic field and photonic band gap (for photonic crystals only) using the transfer matrix formalism. This method supports the calculation of isotropic indices of refraction within one-dimensional (1D) media. For further details see [https://arxiv.org/abs/1809.07708](https://arxiv.org/abs/1809.07708).
 
-You can skip the following sections, directly to the [Examples](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl#examples) below.
+## Main structures
+
+Details about the main structures to construct the models can be found in [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
+
+## Examples
+
+Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
+
+  * [Example 1: Thin film single layer](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-1:-Thin-film-single-layer)
+  * [Example 2: Brewster's angle](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-2:-Brewster's-angle)
+  * [Example 3: Antireflection coating (AR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-3:-Antireflection-coating-(AR))
+  * [Example 4: Antireflection coating 2 (AR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-4:-Antireflection-coating-2-(AR))
+  * [Example 5: Multilayer-stack (DBR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-5:-Multilayer-stack-(Distributed-Bragg-Reflector,-DBR))
+  * [Example 6: Multilayer-stack 2 (DBR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-6:-Multilayer-stack-2-(DBR),-angle-and-wavelength)
+  * [Example 7: Omnidirectional mirror](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-7:-Omnidirectional-mirror)
+  * [Example 8: Fabry-Perot/Microcavity](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-8:-Fabry-Perot-type-multilayer-(Microcavity))
 
 ## Usage and description
 
@@ -124,20 +139,3 @@ For more details, see [LayerTMMO1DIso struct](https://github.com/lnacquaroli/Thi
 `ηs::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(nseq,2)))`: s-TE wave admittance of the structure.
 
 `δ::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(nseq,2)))`: phase shift (thickness) of the structure.
-
-## Main structures
-
-Details about the main structures to construct the models can be found in [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
-
-## Examples
-
-Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
-
-  * [Example 1: Thin film single layer](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-1:-Thin-film-single-layer)
-  * [Example 2: Brewster's angle](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-2:-Brewster's-angle)
-  * [Example 3: Antireflection coating (AR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-3:-Antireflection-coating-(AR))
-  * [Example 4: Antireflection coating 2 (AR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-4:-Antireflection-coating-2-(AR))
-  * [Example 5: Multilayer-stack (DBR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-5:-Multilayer-stack-(Distributed-Bragg-Reflector,-DBR))
-  * [Example 6: Multilayer-stack 2 (DBR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-6:-Multilayer-stack-2-(DBR),-angle-and-wavelength)
-  * [Example 7: Omnidirectional mirror](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-7:-Omnidirectional-mirror)
-  * [Example 8: Fabry-Perot/Microcavity](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-8:-Fabry-Perot-type-multilayer-(Microcavity))
