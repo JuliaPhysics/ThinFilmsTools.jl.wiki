@@ -41,7 +41,7 @@ The structure of layers to simulate is set by letting the input `layers` to coll
 ```julia
 layers = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
            LayerTMMO1DIso(RIdb.sno2f(beam.λ); d=250.),
-           LayerTMMO1DIso(RIdb.silicon(beam.λ))
+           LayerTMMO1DIso(RIdb.silicon(beam.λ)) ]
 ```
 
 #### Argument `d`
