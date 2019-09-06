@@ -1,19 +1,10 @@
-This module contains a bunch of functions and recipes for convenience to plot results from both [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl) and [ThreeOmegaMethod.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod.jl). Thus, its usage is optional respect to [ThinFilmsTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl).
+This module contains a bunch of functions and recipes for convenience to plot results from [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl), [FitReflectance.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitReflectance.jl), [FitTransmittance.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTransmittance.jl) and [ThreeOmegaMethod.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod.jl).
 
-All the functions and recipes are based on [Plots.jl](https://github.com/JuliaPlots/Plots.jl) with the [PyPlot.jl](https://github.com/JuliaPy/PyPlot.jl) backend.
+All the functions and recipes are based on [Plots.jl](https://github.com/JuliaPlots/Plots.jl) with the [PyPlot.jl](https://github.com/JuliaPy/PyPlot.jl) backend. The reason for this, is that it supports multiple window plotting.
+
+This is an optional module that exports functions for convenience, otherwise, you can use your own.
 
 ## Plotting options
-
-### ThreeOmegaMethod
-
-The results from `ThreeOmegaMethod` are quite simple and the recipe to plot them can be invoked as follow:
-
-```julia
-plotTOMplot, solution; s=(640,480))
-gui()
-```
-
-where `solution` is a structure returned by `ThreeOmegaMethod`, and `s` is is an optional parameter for the size of the figure.
 
 ### TMMO1DIsotropic
 
@@ -93,3 +84,23 @@ TMMOplotdispersion(solution; s=(640,480))
 ```
 
 This plot also draw the light line and the range to midrange ratio as described [here](https://science.sciencemag.org/content/282/5394/1679).
+
+### FitReflectance and FitTransmittance
+
+The results from any of these fitting procedures can be plotted using the following recipe:
+
+```julia
+plot(SpectraComparisonPlot(), solution.beam.λ, solution.Rexp, solution.Rmodel)
+gui()
+```
+
+### ThreeOmegaMethod
+
+The results from `ThreeOmegaMethod` are quite simple and the recipe to plot them can be invoked as follow:
+
+```julia
+plotTOMplot, solution; s=(640,480))
+gui()
+```
+
+where `solution` is a structure returned by `ThreeOmegaMethod`, and `s` is is an optional parameter for the size of the figure.
