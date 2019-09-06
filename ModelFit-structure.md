@@ -7,6 +7,9 @@ n1 = RIdb.air(beam.λ)
 n2 = RIdb.silicon(beam.λ)
 model1 = :looyengaspheresbin
 ModelFit(model1; N=(n1, n2))
+```
+
+```julia
 model2 = :sellmeier
 ModelFit(model2)
 ```
