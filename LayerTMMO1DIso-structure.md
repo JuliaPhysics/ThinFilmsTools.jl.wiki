@@ -17,7 +17,7 @@ n = RIdb.air(beam.λ)
 n = RI.bruggemanspheresbin(0.89, RIdb.air(beam.λ), RIdb.silicon(beam.λ))
 ```
 
-using the builtin database and models of indices of refraction and exported by `ThinFilmsTools.jl`, see [`RefractiveIndicesDB.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl) and [`RefractiveIndicesModels.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl). You can use your own index of refraction as long as it is constructed in the same way, a 1D complex floating array.
+using the builtin database and models of indices of refraction and exported by ThinFilmsTools.jl, see [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl) and [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl). You can use your own index of refraction as long as it is constructed in the same way, a 1D complex floating array.
 
 ## Optional input arguments
 
