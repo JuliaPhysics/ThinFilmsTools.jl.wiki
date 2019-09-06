@@ -1,4 +1,4 @@
-The `Planewave` is a `LightSource` subtype exported by `TMMO1DIsotropic.jl` in order to structure the input data of the beam or incident light in the calculations.
+The `Planewave` is a `LightSource` subtype exported by ThinFilmsTools.jl in order to structure the input data of the beam or incident light in the calculations.
 
 To call this subtype we can write
 
@@ -33,7 +33,7 @@ By setting `θ` and `λ` as arrays with more than one element each, the quantiti
 
 ### Linear polarisation
 
-`TMMO1DIsotropic.jl` performs the calculations by default for both types of polarisation, p/TM and s/TE, at every run. However, for the fitting procedures, FitReflectance.jl and FitTransmittance.jl, only one polarisation is used.
+`TMMO1DIsotropic.jl` performs the calculations by default for both types of polarisation, p/TM and s/TE, at every run. However, for the fitting procedures, [FitReflectance.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitReflectance.jl) and [FitTransmittance.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTransmittance.jl), only one polarisation is used.
 
 The optional parameter `p::Float` is used when the angle of incidence is other than zero, indicating whether the wave to be considered is p/TM type or s/TE type (see [here](https://en.wikipedia.org/wiki/Polarization_(waves)#s_and_p_designations)).
 
