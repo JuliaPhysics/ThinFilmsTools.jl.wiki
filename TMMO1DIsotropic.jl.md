@@ -22,7 +22,8 @@ Examples are posted in the following pages, and the full code for them can be ob
 The typical calling structure is as follow (check out the examples as well):
 
 ```julia
-solution = TMMO1DIsotropic(beam, layers; λ0=mean(beam.λ), emfflag=false, h=10, pbgflag=false)
+solution = TMMO1DIsotropic(beam, layers;
+                           λ0=mean(beam.λ), emfflag=false, h=10, pbgflag=false)
 ```
 
 Where `TMMO1DIsotropic` is the main function to compute the optical quantities exported from the module `ThinFilmsTools.jl`.
