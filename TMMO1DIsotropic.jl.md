@@ -22,7 +22,7 @@ Examples are posted in the following pages, and the full code for them can be ob
 The typical calling structure is as follow (check out the examples as well):
 
 ```julia
-solution = TMMO1DIsotropic(beam, layers; emfflag=false, h=1, pbgflag=false)
+solution = TMMO1DIsotropic(beam, layers; λ0=mean(beam.λ), emfflag=false, h=10, pbgflag=false)
 ```
 
 Where `TMMO1DIsotropic` is the main function to compute the optical quantities exported from the module `ThinFilmsTools.jl`.
@@ -31,30 +31,36 @@ Where `TMMO1DIsotropic` is the main function to compute the optical quantities e
 
 ### LightSource type
 
-`beam` can be constructed using the `PlaneWave` subtype of `LightSource`. It usually wraps the wavelength range, the reference wavelength and the angles of incidence. For example:
+`beam` can be constructed using the `PlaneWave` subtype of `LightSource`. It usually wraps the wavelength range and the angles of incidence. For example:
 
 ```julia
 λ = 200:1000
-λ0 = 632.8
 θ = [0.] # normal incidence
-beam = PlaneWave(λ, λ0, θ)
+beam = PlaneWave(λ, θ)
 ```
 
-`TMMO1DIsotropic.jl` performs the calculations by default for both types of polarisation, p/TM and s/TE, at every run. For more details see [PlaneWave struct](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure).
+`TMMO1DIsotropic.jl` performs the calculations by default for both types of polarisation, p/TM and s/TE, at every run. For more details see [PlaneWave structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure) inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-structures).
 
 ### Material type
 
 To define each layer in the sequence, the `LayerTMMO1DIso` structure is a `Material` subtype exported to ensure the proper parameters are included. This subtype is thought for isotropic media (index of refraction). For instance, the structure of layers to simulate is set by letting the input `layers` to collect the information defined before. For instance, to define a thin film single layer with a incident (air) and substrate (silicon) media, we can write:
 
 ```julia
-layers = [ LayerTMMO1DIso(type=:GT, n=RIdb.air(beam.λ), d=0.),
-           LayerTMMO1DIso(type=:GT, n=RIdb.sno2f(beam.λ), d=250.),
-           LayerTMMO1DIso(type=:GT, n=RIdb.silicon(beam.λ), d=0.)
+layers = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
+           LayerTMMO1DIso(RIdb.sno2f(beam.λ), d=250.),
+           LayerTMMO1DIso(RIdb.aluminum(beam.λ); type=:OT, d=1/2.),
+           LayerTMMO1DIso(RIdb.silicon(beam.λ)) ]
 ```
 
-For more details, see [LayerTMMO1DIso struct](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO1DIso-structure).
+For more details, see [LayerTMMO1DIso structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO1DIso-structure) inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-structures).
 
 ## Optional input arguments
+
+### Reference wavelength
+
+The reference wavelength is used when the input of the thickness is given in units of the reference wavelength. If you defined the `type=:OT` inside `LayerTMMO1DIso`, then the geometrical thickness is calculated based on the reference wavelength and the index of refraction at the given wavelength (see [LayerTMMO1DIso structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO1DIso-structure)).
+
+By default, the code assign to the reference wavelength the mean of the wavelength range.
 
 ### Electromagnetic field (EMF) flag
 
