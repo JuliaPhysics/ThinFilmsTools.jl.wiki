@@ -6,7 +6,9 @@ To see the available indices, type:
 
 ```julia
 julia> RIdb.Info()
+
 Available functions for materials index of refraction:
+
    aluminum(λ), λ ∈ [4.15, 31000] (nm)
    air(λ), λ ∈ any (nm)
    bk7(λ), λ ∈ [191, 1239] (nm)
