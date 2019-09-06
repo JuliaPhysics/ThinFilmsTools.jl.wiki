@@ -61,7 +61,9 @@ For more details, see [LayerTMMO1DIso structure](https://github.com/lnacquaroli/
 
 The reference wavelength is used when the input of the thickness is given in units of the reference wavelength. If you defined the `type=:OT` inside `LayerTMMO1DIso`, then the geometrical thickness is calculated based on the reference wavelength and the index of refraction at the given wavelength (see [LayerTMMO1DIso structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO1DIso-structure)).
 
-By default, the code assign to the reference wavelength the mean of the wavelength range.
+The reference wavelength is also used to compute the index of refraction at this wavelength (`nλ0`) used to plot the profile of indices in PlottingTools.jl.
+
+By default, the code assign to the reference wavelength the average of the wavelength range.
 
 ### Electromagnetic field (EMF) flag
 
