@@ -1,9 +1,9 @@
-The `Planewave` is a `LightSource` subtype exported by `TMMO1DIsotropic.jl` in order to structure the input data of the beam or incident light in the simulation.
+The `Planewave` is a `LightSource` subtype exported by `TMMO1DIsotropic.jl` in order to structure the input data of the beam or incident light in the calculations.
 
 To call this subtype we can write
 
 ```julia
-beam = PlaneWave(λ, λ0, θ)
+beam = PlaneWave(λ, θ)
 ```
 
 where all the parameters required are described below.
@@ -17,17 +17,6 @@ where all the parameters required are described below.
 λ = [245. 300. 450. 868.]
 λ = [632.]
 ```
-
-#### Reference wavelength
-
-`λ0::Float64` sets the reference wavelength in nanometers, especially useful when computing mutlilayer stacks. It is used to compute the geometrical (physical) thickness of each layer and also to plot the profile of index of refraction allowing to visualise the optical structure processed. Accepts floating numbers. For instance:
-```julia
-λ0 = 632.8
-```
-The reference wavelength is also used to compute the index of refraction at this wavelength (`nλ0`) used to plot the profile of indices in `PlottingTools.jl`, provided `λ0` lies inside the wavelength range `λ`.
-* [MixingRules.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/MixingRules.jl)
-* [PlottingTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlottingTools.jl)
-* [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl)
 
 #### Angle of incidence
 
