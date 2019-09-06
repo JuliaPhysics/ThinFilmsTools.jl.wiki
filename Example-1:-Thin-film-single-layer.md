@@ -1,7 +1,7 @@
 Here we will calculate the spectra of a single layer of SnO2 deposited onto a silicon wafer, giving a three media system with air as incident one and silicon as substrate.
 
 ### Load modules
-We will use the `Plots` and `LaTeXStrings` packages for plotting and then load the modules for the calculations. The [`RefractiveIndicesDB.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl) and [`RefractiveIndicesModels.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) are part of `ThinFilmsTools.jl` and export the `RIdb` and `DF` modules, respectively to handle the builtin functions.
+We will use the `Plots` and `LaTeXStrings` packages for plotting and then load the modules for the calculations. The [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl) and [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) are part of ThinFilmsTools.jl and export the `RIdb` and `DF` modules, respectively to handle the builtin functions.
 
 ```julia
 using Plots, LaTeXStrings
