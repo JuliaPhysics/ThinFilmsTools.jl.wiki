@@ -1,6 +1,6 @@
 Simulation of the propagation of plane waves through arbitrary layered system of thin film stacks using optical matrices. Performs the calculation of reflectance, transmittance, absorptance, electromagnetic field and photonic band gap (for photonic crystals only) using the transfer matrix formalism. This method supports the calculation of isotropic indices of refraction within one-dimensional (1D) media. For further details see [https://arxiv.org/abs/1809.07708](https://arxiv.org/abs/1809.07708).
 
-You can skip the following section if you feel, down to the [Examples](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl#examples) below.
+You can skip the following sections, directly to the [Examples](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl#examples) below.
 
 ## Usage and description
 
