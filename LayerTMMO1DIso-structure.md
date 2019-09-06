@@ -5,7 +5,7 @@ The structure is used to construct information of the modelled system for simula
 For using this subtype, we invoke it as follow
 
 ```julia
-LayerTMMO1DIso(n; type=:GT, d=0.0, nλ0=[-eps()])
+LayerTMMO1DIso(n; type=:GT, d=0.0, nλ0=n(λ0))
 ```
 
 ## Index of refraction
