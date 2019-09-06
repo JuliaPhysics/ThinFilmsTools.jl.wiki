@@ -20,9 +20,10 @@ julia> RI.Info()
       tauclorentz([A, E0, C, Eg, ϵinf], λ) *
       forouhibloomer([A, B, C, Egap, Ninf], λ) *
       forouhibloomermodified([ninf, ħω0, Γ, f, Eg], λ) *
-```
 
-```julia *``` **Not tested yet**.
+      * Not tested yet
+
+```
 
 To see a particular function information, write for example:
 ```julia
