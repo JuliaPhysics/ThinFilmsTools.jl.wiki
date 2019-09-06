@@ -19,7 +19,7 @@ using the builtin database and models of indices of refraction and exported by `
 
 ## Optional input arguments
 
-#### Argument `type`
+### Argument `type`
 
 It is used to define how to treat the input thickness parameter `d`. `type` takes one of the following values for each layer:
 
@@ -44,7 +44,7 @@ layers = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
            LayerTMMO1DIso(RIdb.silicon(beam.λ)) ]
 ```
 
-#### Argument `d`
+### Argument `d`
 
 The thickness of the layer is defined here. Depending on the `type` chosen, this value is taken as the fraction of optical thickness (`type=:OT`) or as the geometrical (physical) thickness in nanometers (`type=:GT`). For instance:
 
@@ -57,7 +57,7 @@ For all cases, the thicknesses of the first and last layers are not taken into a
 
 **Be careful not to set `d = 1/4.` with `type=:GT` (default), because you will get undesired results.**
 
-#### Argument `nλ0`
+### Argument `nλ0`
 
 The parameter `nλ0` is used to calculate the thickness of the layer when is set to `type=:OT`, and also to plot the profile of indices of refraction.
 
