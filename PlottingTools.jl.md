@@ -1,6 +1,6 @@
 This module contains a bunch of functions and recipes for convenience to plot results from [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl), [FitReflectance.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitReflectance.jl), [FitTransmittance.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTransmittance.jl) and [ThreeOmegaMethod.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod.jl).
 
-All the functions and recipes are based on [Plots.jl](https://github.com/JuliaPlots/Plots.jl) with the [PyPlot.jl](https://github.com/JuliaPy/PyPlot.jl) backend. The reason for this, is that it supports multiple window plotting.
+All the functions and recipes are based on [Plots.jl](https://github.com/JuliaPlots/Plots.jl) with the [PyPlot.jl](https://github.com/JuliaPy/PyPlot.jl) backend. The reason for this ([at least for now](https://github.com/jheinen/GR.jl/issues/96)), is that it supports multiple window plotting.
 
 This is an optional module that exports functions for convenience, otherwise, you can use your own.
 
