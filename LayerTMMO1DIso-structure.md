@@ -55,7 +55,7 @@ d = 1/4. # type=:OT
 
 For all cases, the thicknesses of the first and last layers are not taken into account as the calculations are performed for semi-infinite incident/substrate media, so we just put a zero regardless of the subtype.
 
-**Be careful not to set `d = 1/4.` with `type=:GT (default), because you will get undesired results.**
+**Be careful not to set `d = 1/4.` with `type=:GT` (default), because you will get undesired results.**
 
 #### Argument `nλ0`
 
