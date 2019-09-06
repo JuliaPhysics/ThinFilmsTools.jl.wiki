@@ -35,7 +35,7 @@ By setting `θ` and `λ` as arrays with more than one element each, the quantiti
 
 `TMMO1DIsotropic.jl` performs the calculations by default for both types of polarisation, p/TM and s/TE, at every run. However, for the fitting procedures, FitReflectance.jl and FitTransmittance.jl, only one polarisation is used.
 
-The optional parameter `p::Float` is used when the angle of incidence is other than zero, indicating whether the wave to be considered is p/TM type or s/TE type (see [here] (https://en.wikipedia.org/wiki/Polarization_(waves)#s_and_p_designations).
+The optional parameter `p::Float` is used when the angle of incidence is other than zero, indicating whether the wave to be considered is p/TM type or s/TE type (see [here] (https://en.wikipedia.org/wiki/Polarization_(waves)#s_and_p_designations)).
 
 When `p=1.0` means that the type considered is p/TM, while when `p=0.0` sets the wave to s/TE. Particular cases when are when you have unpolarised light, in which case you can omit this parameter, taken to be 0.5 by default. In any cases when you choose `p` in between 0 and 1, the spectrum will be polarisation averaged. For instance, if you have a mix of polarisation in the light, say 0.4, the spectrum will be more p/TM polarised.
 
