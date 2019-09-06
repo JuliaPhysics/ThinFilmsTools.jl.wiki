@@ -22,7 +22,7 @@ julia> RI.Info()
       forouhibloomermodified([ninf, ħω0, Γ, f, Eg], λ) *
 ```
 
-* **Not tested yet**.
+```*``` **Not tested yet**.
 
 To see a particular function information, write for example:
 ```julia
