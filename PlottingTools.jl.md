@@ -90,7 +90,7 @@ This plot also draw the light line and the range to midrange ratio as described 
 The results from any of these fitting procedures can be plotted using the following recipe:
 
 ```julia
-plot(SpectraComparisonPlot(), solution.beam.λ, solution.Rexp, solution.Rmodel)
+plot(FitSpectraPlot(), solution.beam.λ, solution.Rexp, solution.Rmodel)
 gui()
 ```
 
