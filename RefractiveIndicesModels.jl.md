@@ -28,6 +28,7 @@ julia> RI.Info()
 To see the information about a particular function, type for example:
 ```julia
 help?> RI.looyengaspheresbin
+
   Calculates the complex refractive index of the porous material using
   Looyenga-Landau-Lifshitz model, for nonmagnetic and isotropic materials.
   It considers spheres (n1) hosted in another material (n2).
@@ -44,6 +45,7 @@ help?> RI.looyengaspheresbin
      neff:  effective refractive index
   
   Source: IEEE TRANSACTIONS ON GEOSCIENCE AND REMOTE SENSING, VOL. 38, NO. 3, MAY 2000.
+
 ```
 
 ### Usage
