@@ -1,4 +1,4 @@
-`ModelFit` is a `FitSpectrum` subtype constructor to be used in conjunction with `LayerTMMO1DIso` when building your system for the fitting procedure, either with [FitReflectance.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitReflectance.jl) or [FitTransmittance.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTransmittance.jl).
+`ModelFit` is a `FitSpectrum` subtype constructor to be used in conjunction with `LayerTMMO1DIso` when building your system for the fitting procedure [FitTMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMO1DIsotropic.jl).
 
 To call this subtype we can type, for instance
 
