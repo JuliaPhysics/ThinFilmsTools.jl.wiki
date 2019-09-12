@@ -17,16 +17,15 @@ julia> RI.Info()
       gedfbin([p, β], n1, n2)
       gembin([ϕ, ϕc, tp], n1, n2)
       sellmeier([B1, B2, B3, C1, C2, C3], λ)
-      cauchyurbach([A, B, C, D, E0], λ) *
-      lorentzdispersion([Einf, ħωp, Γ], λ) *
-      tauclorentz([A, E0, C, Eg, ϵinf], λ) *
-      forouhibloomer([A, B, C, Egap, Ninf], λ) *
-      forouhibloomermodified([ninf, ħω0, Γ, f, Eg], λ) *
+      cauchyurbach([A, B, C, D, E0], λ)
+      lorentzdispersion([Einf, ħωp, Γ], λ)
+      tauclorentz([A, E0, C, Eg, ϵinf], λ)
+      forouhibloomer([A, B, C, Egap, Ninf], λ)
+      forouhibloomermodified([ninf, ħω0, Γ, f, Eg], λ)
 
-      * Were not tested yet
 ```
 
-To see a particular function information, write for example:
+To see the information about a particular function, type for example:
 ```julia
 help?> RI.looyengaspheresbin
   Calculates the complex refractive index of the porous material using
