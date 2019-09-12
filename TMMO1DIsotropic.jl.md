@@ -1,4 +1,4 @@
-Simulation of the propagation of plane waves through arbitrary layered system of thin film stacks using optical matrices. Performs the calculation of reflectance, transmittance, absorptance, electromagnetic field and photonic band gap (for photonic crystals only) using the transfer matrix formalism. This method supports the calculation of isotropic indices of refraction within one-dimensional (1D) media with uniform thickness for each layer. For further details see [https://arxiv.org/abs/1809.07708](https://arxiv.org/abs/1809.07708).
+Simulation of the propagation of plane waves through an arbitrary layered system of thin-film stacks using optical matrices. Performs the calculation of reflectance, transmittance, absorptance, electromagnetic field and photonic bandgap (for photonic crystals only) using the transfer matrix formalism. This method supports the calculation of isotropic indices of refraction within one-dimensional (1D) media with uniform thickness for each layer. For further details see [https://arxiv.org/abs/1809.07708](https://arxiv.org/abs/1809.07708).
 
 ## Main structures
 
@@ -63,7 +63,7 @@ The reference wavelength is used when the input of the thickness is given in uni
 
 The reference wavelength is also used to compute the index of refraction at this wavelength (`nλ0`) used to plot the profile of indices in PlottingTools.jl.
 
-By default, the code assign to the reference wavelength the average of the wavelength range.
+By default, the code assigns to the reference wavelength the average of the wavelength range.
 
 ### Electromagnetic field (EMF) flag
 
@@ -71,9 +71,9 @@ By default, the code assign to the reference wavelength the average of the wavel
 
 ### Number of layers division for EMF calculation
 
-`h::Int64` set the number of sub-layers the script will use to divide each layer defined in `layers` to calculate the EMF. If you set `emfflag=true` then you might want to set this to, say `10`, to better visualise the field distribution. You can think as to have more resolution when increasing `h`. The default value is `1`. If `emfflag=false`, then `h` is neglected.
+`h::Int64` set the number of sub-layers the script will use to divide each layer defined in `layers` to calculate the EMF. If you set `emfflag=true`, then you might want to set this to, say `10`, to better visualise the field distribution. You can think as to have more resolution when increasing `h`. The default value is `10`. If `emfflag=false`, then `h` is neglected. Increasing the value of `h` comes with a higher computing cost.
 
-### Photonic band gap flag
+### Photonic bandgap flag
 
 `pbgflag::Bool` indicates whether to calculate or not the photonic dispersion. It is only useful when computing photonic crystals whithout defects, i.e., when computing binary periodic systems that alternate two different refractive indexes. By default `pbgflag=false`. Notice that when `λ0 ∉ λ` the `pbgflag` is set to `false`.
 
@@ -87,7 +87,7 @@ By default, the code assign to the reference wavelength the average of the wavel
 
 ### Spectra subtype of output
 
-`solution.Spectra` contains information on the reflectance, transmittance and fresnell coefficients spectra. Inside this subtype there exist the following fields:
+`solution.Spectra` contains information on the reflectance, transmittance and Fresnel coefficients spectra. Inside this subtype there exist the following fields:
 
 `Rp::Array{Float64}(length(beam.λ), length(beam.θ))`: p-TM wave reflectance.
 
@@ -143,8 +143,8 @@ By default, the code assign to the reference wavelength the average of the wavel
 
 `solution.AdmPhase`: wraps the admittance for both polarizations and the phase shift angle (for the thickness) of the whole structure. The fields are as follow:
 
-`ηp::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(nseq,2)))`: p-TM wave admittance of the structure.
+`ηp::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(layers,2)))`: p-TM wave admittance of the structure.
 
-`ηs::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(nseq,2)))`: s-TE wave admittance of the structure.
+`ηs::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(layers,2)))`: s-TE wave admittance of the structure.
 
-`δ::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(nseq,2)))`: phase shift (thickness) of the structure.
+`δ::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(layers,2)))`: phase shift (thickness) of the structure.
