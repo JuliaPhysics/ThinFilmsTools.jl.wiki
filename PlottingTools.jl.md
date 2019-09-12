@@ -99,7 +99,7 @@ gui()
 The results from `ThreeOmegaMethod` are quite simple and the recipe to plot them can be invoked as follow:
 
 ```julia
-plotTOMplot, solution; s=(640,480))
+plot(TOMplot(), solution; s=(640,480))
 gui()
 ```
 
