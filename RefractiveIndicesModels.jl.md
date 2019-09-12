@@ -53,5 +53,5 @@ help?> RI.looyengaspheresbin
 For using these functions combined with the indices of refraction from the [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl) you can write for instance:
 
 ```julia
-n = RI.looyengaspheresbin(RIdb.air(beam.λ),RIdb.silicon(beam.λ),0.86)
+n = RI.looyengaspheresbin(0.86, RIdb.air(beam.λ), RIdb.silicon(beam.λ))
 ```
