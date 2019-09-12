@@ -1,6 +1,6 @@
-This module contains a bunch of functions and recipes for convenience to plot results from [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl), [FitReflectance.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitReflectance.jl), [FitTransmittance.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTransmittance.jl) and [ThreeOmegaMethod.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod.jl).
+This module contains a bunch of functions and recipes for convenience to plot results from [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl), [FitTMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMO1DIsotropic.jl) and [ThreeOmegaMethod.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod.jl).
 
-All the functions and recipes are based on [Plots.jl](https://github.com/JuliaPlots/Plots.jl) with the [PyPlot.jl](https://github.com/JuliaPy/PyPlot.jl) backend. The reason for this ([at least for now](https://github.com/jheinen/GR.jl/issues/96)), is that it supports multiple windows.
+All the functions and recipes are based on [RecipesBase.jl](https://github.com/JuliaPlots/RecipesBase.jl) so you need to use [Plots.jl](https://github.com/JuliaPlots/Plots.jl) when invoking them. Thus, ThinFilmsTools.jl does not depends directly on Plots.jl, but on RecipesBase.jl.
 
 This is an optional module that exports functions for convenience, otherwise, you can use your own.
 
@@ -45,7 +45,7 @@ where `num_levels` is an optional parameter for the number of levels in the cont
 
 #### EMF plot for depth and wavelengths
 
-Plot the electromagnetic field distribution (EMF) for depth and λ, at a given angle of incidence θ. In this case, you have to select yourself which angle of incidence you chose by passing the correct emf array:
+Plot the electromagnetic field distribution (EMF) for depth and λ, at a given angle of incidence θ. In this case, you have to select yourself which angle of incidence you choose, passing the correct emf array:
 
 ```julia 
 plot(TMMOplotEMF2D(), λ, ℓ, emf; num_levels=80, s=(640,480))
@@ -56,7 +56,7 @@ where `ℓ` is the depth of the multilayer that takes into account the `h` param
 
 #### EMF plot for depth and angles of incidence
 
-Plot the electromagnetic field distribution (EMF) for depth and θ, at a given λ. In this case, you have to select yourself which wavelength you chose by passing the correct emf array:
+Plot the electromagnetic field distribution (EMF) for depth and θ, at a given λ. In this case, you have to select yourself which wavelength you choose, passing the correct emf array:
 
 ```julia 
 plot(TMMOplotEMF2D(), θ, ℓ, emf; num_levels=80, s=(640,480))
@@ -85,12 +85,12 @@ TMMOplotdispersion(solution; s=(640,480))
 
 This plot also draw the light line and the range to midrange ratio as described [here](https://science.sciencemag.org/content/282/5394/1679).
 
-### FitReflectance and FitTransmittance
+### FitTMMO1DIsotropic
 
 The results from any of these fitting procedures can be plotted using the following recipe:
 
 ```julia
-plot(FitSpectraPlot(), solution.beam.λ, solution.Rexp, solution.Rmodel)
+plot(PlotFitSpectrum(), solution.beam.λ, solution.spectrumExp, solution.spectrumFit)
 gui()
 ```
 
@@ -103,4 +103,4 @@ plotTOMplot, solution; s=(640,480))
 gui()
 ```
 
-where `solution` is a structure returned by `ThreeOmegaMethod`, and `s` is is an optional parameter for the size of the figure.
+where `solution` is a structure returned by `ThreeOmegaMethod`, and `s` is an optional parameter for the size of the figure.
