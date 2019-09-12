@@ -26,7 +26,7 @@ solution = TMMO1DIsotropic(beam, layers;
                            λ0=mean(beam.λ), emfflag=false, h=10, pbgflag=false)
 ```
 
-Where `TMMO1DIsotropic` is the main function to compute the optical quantities exported from the module `ThinFilmsTools.jl`.
+Where `TMMO1DIsotropic` is the main function to compute the optical properties using `ThinFilmsTools.jl`.
 
 ## Input arguments
 
