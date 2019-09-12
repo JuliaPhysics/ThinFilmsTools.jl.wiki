@@ -1,4 +1,4 @@
-This is a small database compiled with several indices of refraction of different materials. The module information is exported by `ThinFilmsTools.jl` under the name of `RIdb`. All the functions exported are to be used as a function of the wavelength, and in some cases other parameters, such as temperature.
+This is a small database compiled with several indices of refraction of different materials. The module information is exported by ThinFilmsTools.jl under the name of `RIdb`. All the functions exported are to be used as a function of the wavelength, and in some cases other parameters, such as temperature.
 
 ### Usage
 
