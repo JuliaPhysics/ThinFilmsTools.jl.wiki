@@ -1,6 +1,6 @@
 The `LayerTMMO1DIso` structure is a `Material` subtype exported to ensure the proper parameters are included for the calculations. This means, the information of each layer of interest are set here. Then you can combine them to arrange the final structure. This subtype is thought for isotropic media (index of refraction).
 
-The structure is used to construct information of the modelled system for simulations, with [TMMO1dIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1dIsotropic.jl) and for fitting procedures, with [FitReflectance.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitReflectance.jl) and [FitTransmittance.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTransmittance.jl).
+The structure is used to construct information of the modelled system for simulations, with [TMMO1dIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1dIsotropic.jl) and for fitting procedure [FitTMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMO1DIsotropic.jl).
 
 For using this subtype, we invoke it as follow
 
