@@ -97,8 +97,27 @@ The ModelFit structure will tell the function to fit the parameters of the model
 The `options = Optim.Options()` are used to tweak the optimisation process using Optim.jl. By default uses the Optim.jl default. You can pass whatever parameters are accepted within the algorithms used for the optimisation, for instance,
 
 ```julia
-options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=true);
+options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5,
+                        show_trace=true, store_trace=true);
 ```
 
 Check [here](https://julianlsolvers.github.io/Optim.jl/stable/#user/config/) for more information.
+
+### Optimisation algorithm
+
+Since the optimisation of the thin film systems is different each time and for each system, using a gradient algorithm is more complicated to use. You can use the gradient using the numerical differentiation by it will take a long time. Another option is to calculate the gradient using [Zygote.jl](https://github.com/FluxML/Zygote.jl), but for now we will stick to gradient-free options.
+
+`alg` contains the optimisation algorithm as defined by Optim.jl. By default uses `alg = SAMIN()`, which is the simulated annealing algorithm with bounds. More information (here)[https://julianlsolvers.github.io/Optim.jl/stable/#algo/samin/]. The other optimsation algorithm supported by the fitting procedure is the `alg = NelderMead()`, also avaible in Optim.jl. More information [here](https://julianlsolvers.github.io/Optim.jl/stable/#algo/nelder_mead/).
+
+Every specific option as defined in Optim.jl for the chosen algorithm can be passed as well. For example, `alg = SAMIN(rt = 0.1)`.
+
+### Boundaries of parameters
+
+`lb::Array{Array{Float64,1},1}` and `ub::Array{Array{Float64,1},1}` are the boundaries for the parameters defined in the `seed`. The boundaries have the same structure as `seed`, and default to `lb = 0.5.*seed` and `ub = 1.5.*seed`, i.e. taking a 50% lower and upper values of the `seed`.
+
+### Type of fitting
+
+`arrange::FitProcedure` sets the type of fitting procedure. Usually, the parameters of the layers to fit are defined with the `ModelFit` structure inside the `layers`, with `arrange = Generic()` as default. This way the package fits those layers with `ModelFit` type.
+
+The reason for `arrange` to exists lies in two other custom options to fit a thin film structure: Distributed Bragg Reflectors, with `arrange = DBR()` and Fabry-Perot (microcavities), with `arrange = MC()`. For these two options, the module allows creating, using only two `ModelFit` layers, a multilayer binary system (with two indices of refraction) with DBR or MC configuration. Check the examples for more details on how to do this.
 
