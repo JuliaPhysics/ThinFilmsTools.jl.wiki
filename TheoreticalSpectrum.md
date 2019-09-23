@@ -16,7 +16,7 @@ Returns the polarisation averaged theoretical spectrum calculated with the trans
 
 ### LightSource type
 
-`beam` can be constructed using the PlaneWave subtype of LightSource. It usually wraps the wavelength range, the angles of incidence and the polarisation. For example:
+`beam` can be constructed using the `PlaneWave` subtype of `LightSource`. It usually wraps the wavelength range, the angles of incidence and the polarisation. For example:
 
 ```julia
 λ = 200:1000
