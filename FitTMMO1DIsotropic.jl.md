@@ -1,4 +1,4 @@
-This module contains different functions to be used in the fitting procedure and others. The fitting procedure fits a reflection or transmission spectrum of a thin film system using the [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/) package.
+This module contains different functions to be used in the fitting procedure and others. The fitting procedure fits a reflection or transmission spectrum of a thin film system using the [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/) package. The idea is to fit an input spectrum (usually an experimental spectrum) to a theoretical one based on an index of refraction model.
 
 The theory behind it is the same as the one developed for [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl), as it uses the same functions. The idea of the package is to help with the construction of the system of interest and perform the optimisation of the thickness and the parameters of the index of refraction model. The models used here available within the [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) module.
 
@@ -9,5 +9,63 @@ The structures used here are very much the same as those in the TMMO1DIsotropic.
 ## Examples
 
 Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
+
+## Usage and description
+
+The typical calling structure is as follow (check out the examples as well):
+
+```julia
+solution = FitTMMO1DIsotropic(specType, seed, beam, Xexp, layers;
+                              σ=ones.(length(beam.λ)),
+                              options=Optim.Options(),
+                              alg=SAMIN(),
+                              lb=0.5.*xinit,
+                              ub=1.5.*xinit,
+                              arrange=Generic(),
+                              L=[1],
+                              Ld=[1])
+```
+
+Where FitTMMO1DIsotropic is the main function to fit the optical constants.
+
+## Input arguments
+
+### Type of spectrum to fit
+
+`specType::FitProcedure`, defines the type of spectrum to fit, taking values `Reflectance()` or `Transmittance()`. This indicates as well the input spectrum to compare to.
+
+### Initial parameters
+
+To optimse the parameters, you need to input and initial estimation of them. This is not a minor matter, as it is always better to know your system before optimisation and input the best initial guess as possible. This indeed will help to a faster optimisation process and also to a better physical meaning of the parameters. You can always try to simulate your system first with [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl) have an idea of where you are standing at. 
+
+The `seed::Array{Array{Float64,1},1}` is constructed in a special way to cope with the quirks of the package. For instance, for a single layer on a substrate, we could do:
+
+```julia
+seed = [[3300, 0.85]]
+```
+
+where the `3300` is the thickness in nanometers and `0.85` is the porosity for some effective medium approximation model.
+
+**Notice that the thickness is always defined first**. The reason for wrapping into a double array is because lets for a better way to input the parameters of the layers, and also to the module to understand which of the layers are actually to be fit. Consider a two-layer system to be fit:
+
+```julia
+seed = [[300.0, 0.7],
+        vcat(250.0, [1.0, 0.23, 1.0, 6e-3, 2e-2, 1e-2])]
+```
+
+where the first elements of `seed` are the parameters of the first layer and the second of the second and so on. This way, you can have different parameters for different models in the layer of interest. Again, the initial guess for the thickness is in the first element of each layer, `300.0` and `250.0`.
+
+### LightSource type
+
+`beam::PlaneWave` can be constructed using the PlaneWave subtype of LightSource. It usually wraps the wavelength range and the angles of incidence. As a difference from the way used in [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl), here you have to define the optional parameter `p` for the polarisation, which defaults to `0.5`. The reason is that the optimisation is carried out over a single modelled spectrum which is basically calculated as a polarisation averaged using `p` as weight. For more details see [PlaneWave](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure) structure inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-structures).
+
+For example:
+
+```julia
+λ = 200:1000
+θ = [0.] # normal incidence
+pol = 1.0 # p/TM spectrum
+beam = PlaneWave(λ, θ; p=pol)
+```
 
 
