@@ -7,7 +7,7 @@ The package provides tools for the design and characterisation of thin films wri
 This package is not yet registered. It can be installed in Julia with the following ([see further](https://docs.julialang.org/en/v1/stdlib/Pkg/index.html#Adding-unregistered-packages-1)):
 ```julia
 julia> ]
-(v1.1) pkg> add https://github.com/lnacquaroli/ThinFilmsTools.jl
+pkg> add https://github.com/lnacquaroli/ThinFilmsTools.jl
 ```
 
 ThinFilmsTools.jl is compatible with Julia version 1.1 or later.
