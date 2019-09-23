@@ -6,13 +6,13 @@ This small function is exported by the module to calculate the theoretical refle
 X = TheoreticalSpectrum(specType, beam, incidentRI, emergentRI)
 ```
 
-Returns the polarisation averaged theoretical spectrum calculated with the transfer matrix method. It considers light hitting the first medium (incidentRI).
+Returns the polarisation averaged theoretical spectrum calculated with the transfer matrix method. It considers light hitting the first medium (`incidentRI`).
 
 ## Input parameters
 
 ### Type of spectrum to fit
 
-`specType::FitProcedure`, defines the type of spectrum to fit, taking values Reflectance() or Transmittance(). This indicates as well the input spectrum to compare to.
+`specType::FitProcedure`, defines the type of spectrum to fit, taking values `Reflectance()` or `Transmittance()`. This indicates as well the input spectrum to compare to.
 
 ### LightSource type
 
