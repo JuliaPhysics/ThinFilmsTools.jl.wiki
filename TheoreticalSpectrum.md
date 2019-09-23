@@ -18,10 +18,12 @@ Returns the polarisation averaged theoretical spectrum calculated with the trans
 
 `beam` can be constructed using the PlaneWave subtype of LightSource. It usually wraps the wavelength range, the angles of incidence and the polarisation. For example:
 
+```julia
 λ = 200:1000
 θ = [0.] # normal incidence
 pol = 0.4 # 40% p/TM polarisation + 60% s/TE polarisation
 beam = PlaneWave(λ, θ; p=pol)
+```
 
 ### Incident and emergent media
 
