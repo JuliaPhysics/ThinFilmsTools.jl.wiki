@@ -22,4 +22,4 @@ R = NormalizeReflectance(λ, Rexp, Rthe, Rref)
 
 ## Output argument
 
-`R::Array{Float64,1}`: the output has the same scale as the theoretical reflectance with the same length as λ.
+`R::Array{Float64,1}`: absolute reflectance spectrum. The output has the same scale as the theoretical reflectance with the same length as λ.
