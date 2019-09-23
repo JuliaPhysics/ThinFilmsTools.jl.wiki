@@ -23,10 +23,10 @@ This sets the window over which to explore the solution space using the `Boundar
 `b::BoundariesFit`: lower and upper boundaries for the two parameters to explore, for instance
 
 ```julia
-b = BoundariesFit(odlo, odup, plo, pup; Nod=20, Np=20)
+b = BoundariesFit(x1i, x1f, x2i, x2f; Nx1=20, Nx2=20)
 ```
 
-where `odlo` and `odup` are the lower and upper boundaries of the first parameter, respectively, and `plo` and `pup` are the lower and upper boundaries of the second parameter, respectively. Nod and Np indicate the number of points to search in the solution space for each parameter.
+where `x1i` and `x1f` are the lower and upper boundaries of the first parameter, respectively, and `x2i` and `x2f` are the lower and upper boundaries of the second parameter, respectively. `Nx1` and `Nx2` indicate the number of points to search in the solution space for each parameter.
 
 ### LightSource type
 
