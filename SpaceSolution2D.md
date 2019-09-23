@@ -2,7 +2,7 @@
 
 This function computes the solution space for a window range of two parameters, for instance, the optical thickness and porosity. It only works with two parameters and for a single layer between incident and emergent media. It is a brute force search over a window of parameters and it could be useful to give an idea of where the minimum could be.
 
-It uses the mean(abs.(Xexp - X)) as objective function, where Xexp and X are the experimental and modelled spectra.
+It uses the `mean(abs2.(Xexp .- X))` as objective function, where `Xexp` and `X` are the experimental and modelled spectra.
 
 ## Usage
 
