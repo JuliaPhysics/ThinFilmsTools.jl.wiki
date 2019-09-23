@@ -2,7 +2,7 @@ This function is used in the fitting procedure and others. The fitting procedure
 
 The theory behind it is the same as the one developed for [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl), as it uses the same functions. The idea of the package is to help with the construction of the system of interest and perform the optimisation of the thickness and the parameters of the index of refraction model. The models used here available within the [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) module.
 
-It uses the `mean(abs2.(Xexp .- X)./σ) as objective function, where `Xexp` and `X` are the experimental and modelled spectra, and `σ` is the standard deviation of the spectrum for each wavelength.
+It uses the `mean(abs2.(Xexp .- X)./σ)` as objective function, where `Xexp` and `X` are the experimental and modelled spectra, and `σ` is the standard deviation of the spectrum for each wavelength.
 
 ## Main structures
 
