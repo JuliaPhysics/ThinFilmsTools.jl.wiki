@@ -4,7 +4,7 @@ The theory behind it is the same as the one developed for [TMMO1DIsotropic.jl](h
 
 ## Main structures
 
-The structures used here are very much the same as in the TMMO1DIsotropic.jl to construct the system, and are described in [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
+The structures used here are very much the same as those in the TMMO1DIsotropic.jl to construct the system and are described in [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
 
 ## Examples
 
