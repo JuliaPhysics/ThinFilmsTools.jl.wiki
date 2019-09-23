@@ -2,6 +2,8 @@ This function is used in the fitting procedure and others. The fitting procedure
 
 The theory behind it is the same as the one developed for [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl), as it uses the same functions. The idea of the package is to help with the construction of the system of interest and perform the optimisation of the thickness and the parameters of the index of refraction model. The models used here available within the [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) module.
 
+It uses the `mean(abs2.(Xexp .- X)./σ) as objective function, where `Xexp` and `X` are the experimental and modelled spectra, and `σ` is the standard deviation of the spectrum for each wavelength.
+
 ## Main structures
 
 The structures used here are very much the same as those in the TMMO1DIsotropic.jl to construct the system and are described in [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
@@ -70,7 +72,7 @@ pol = 1.0 # p/TM spectrum
 beam = PlaneWave(λ, θ; p=pol)
 ```
 
-### Experimental spectrum (target)
+### Absolute experimental spectrum (target)
 
 `Xexp::Array{Float64,1}`, is the targeted spectrum to fit. Every iteration will compare the theoretical spectrum built up with the index of refraction model and thickness to `Xexp`.
 
@@ -78,6 +80,25 @@ If you are fitting a `specType = Reflectance()` then the input `Xexp` should be 
 
 This array has as many elements as `beam.λ`, i.e., the spectrum ranges the whole input wavelength.
 
+### Information of the layers
 
+The `layers::Array{Any,1}` parameter has the information of the layers involved in the thin-film system. It is columnwise array mixing `LayerTMMO1DIso` and `ModelFit` structures. Since the modelling is carried out for semi-infinite media, the first (incident) and last (emergent) layers are built with `LayerTMMO1DIso`.
 
+The ModelFit structure will tell the function to fit the parameters of the model. You can have different `ModelFit` layers indicating the index of refraction model to use in each one. **By default the thickness of each layer is fitted**.
+
+## Optional arguments
+
+### Standard deviation of the spectrum
+
+`σ::Array{Float64,1}` contains the standard deviation of the spectrum for each wavelength. This is used in the objective function. It uses the `mean(abs2.(Xexp .- X)./σ)` as objective function, where `Xexp` and `X` are the experimental and modelled spectra. It defaults to a vector of ones when nothing is input.
+
+### Optim.jl options
+
+The `options = Optim.Options()` are used to tweak the optimisation process using Optim.jl. By default uses the Optim.jl default. You can pass whatever parameters are accepted within the algorithms used for the optimisation, for instance,
+
+```julia
+options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=true);
+```
+
+Check [here](https://julianlsolvers.github.io/Optim.jl/stable/#user/config/) for more information.
 
