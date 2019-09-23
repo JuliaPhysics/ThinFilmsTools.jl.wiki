@@ -6,7 +6,7 @@ This small function is exported by the module to calculate the theoretical refle
 X = TheoreticalSpectrum(specType, beam, incidentRI, emergentRI)
 ```
 
-Returns the polarisation averaged theoretical spectrum calculated with the transfer matrix method. It considers light hitting the first medium (`incidentRI`).
+Returns the polarisation averaged theoretical spectrum calculated with the transfer matrix method of [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl). It considers light hitting the first medium (`incidentRI`).
 
 ## Input parameters
 
@@ -43,4 +43,4 @@ emergentRI = RIdb.silicon(beam.λ)
 
 ## Output argument
 
-`X::Array{Float64,1` is the polarisation averaged spectrum weighted by the `beam.p` parameter.
+`X::Array{Float64,1` is the polarisation averaged spectrum weighted by the `beam.p` parameter, calculated as `beam.p*Xp + (1.0 - beam.p)*Xs`, where `Xp` and `Xs` are the reflectance or transmittance spectrum for p/TM and s/TE, respectively, output from TMMO1DIsotropic.jl.
