@@ -76,7 +76,8 @@ seed = [3300, 0.85]
 options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5,
                         store_trace=true, show_trace=false)
 solOptim = FitTMMO1DIsotropic(stype, [seed], beam, Rexp_norm, layers;
-                              alg=SAMIN(), options=options, lb=[0.5.*seed], ub=[1.5.*seed])
+                              options=options, alg=SAMIN(),
+                              lb=[0.5.*seed], ub=[1.5.*seed])
 ```
 
 We could have just written 
