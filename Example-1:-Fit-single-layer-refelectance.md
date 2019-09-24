@@ -4,4 +4,31 @@ In this example, we would attempt to fit the reflectance spectrum of a porous si
 
 So we are interested in retrieving the thickness and the porosity parameter of a layer 1 from its reflectance spectrum.
 
+### Import the modules
+
+```julia
+using Optim
+using Plots
+pyplot(reuse=false, size=(640, 480), grid=false)
+closeall()
+using ThinFilmsTools
+```
+
+### Type of spectrum
+
+Since we have a reflectance spectrum we define a parameter `stype` to use it several times:
+```julia
+stype = Reflectance()
+```
+
+### Beam definition
+
+We use the `PlaneWave` structure to build up the light source:
+
+```julia
+λ = 250:900 # Wavelength range [nm]
+θ = [5.] # Angle of incidence [degrees]
+pol = 0.5 # Polarisation (1.0 = p, 0.0 = s, between 0.0 and 1.0 = average)
+beam = PlaneWave(λ, θ; p=pol)
+```
 
