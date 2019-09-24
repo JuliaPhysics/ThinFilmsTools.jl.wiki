@@ -1,6 +1,13 @@
 This module contains a bunch of functions and recipes for convenience to plot results from [TMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic), [FitTMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMO1DIsotropic) and [ThreeOmegaMethod](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod).
 
-This is an optional module that exports functions for convenience, otherwise, you can use your own. All the functions and recipes are based on [Plots.jl](https://github.com/JuliaPlots/Plots.jl) so you need to load the package when invoking them. Plots.jl let you use different backends for plotting. One of those backends is [PyPlot.jl](https://github.com/JuliaPy/PyPlot.jl) which uses the [Matplotlib](https://matplotlib.org/) library. You can install it by typing:
+This is an optional module that exports functions for convenience, otherwise, you can use your own. All the functions and recipes are based on [Plots.jl](https://github.com/JuliaPlots/Plots.jl) so you need to load Plots when invoking the PlottingTools.jl recipes and functions. To install `Plots`, type:
+
+```julia
+julia> ]
+pkg> add Plots
+```
+
+Plots.jl has different backends for plotting. One of them is [PyPlot.jl](https://github.com/JuliaPy/PyPlot.jl) which is a wrapper around [Matplotlib](https://matplotlib.org/) library. You can install it by typing:
 
 ```julia
 julia> ]
