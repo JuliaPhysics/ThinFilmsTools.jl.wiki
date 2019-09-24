@@ -38,7 +38,7 @@ where `FitTMMO1DIsotropic` is the main function to fit the optical constants.
 
 ### Initial parameters
 
-To optimise the parameters, you need to input and initial estimation of them. This is not a minor matter, as it is always better to know your system before performing the optimisation and input the best initial guess as possible. This indeed will help to a faster optimisation process and also to a better physical meaning of the parameters. You can always try to simulate your system first with [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl) have an idea of where you are standing at. 
+To optimise the parameters, you need to input and initial estimation of them. This is not a minor matter, as it is always better to know your system before performing the optimisation and input the best initial guess as possible. This indeed will help to a faster optimisation process and also to a better physical meaning of the parameters. You can always try to simulate your system first with [TMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic) have an idea of where you are standing at. 
 
 The `seed::Array{Array{Float64,1},1}` is constructed in a special way to cope with the quirks of the package. For instance, for a single layer on a substrate, we could do:
 
