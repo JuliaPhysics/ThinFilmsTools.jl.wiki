@@ -12,6 +12,8 @@ The structures used here are very much the same as those in the TMMO1DIsotropic.
 
 Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
 
+  * [Example 1: Fit single layer reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-1:-Fit-single-layer-refelectance)
+
 ## Usage and description
 
 The typical calling structure is as follow (check out the examples as well):
