@@ -66,7 +66,7 @@ The `ModelFit` structure will tell the function to fit the parameters of the mod
 
 `x1`: whole range of the first parameter explored
 
-`x2`: range of porosities explored
+`x2`: whole range of the second parameter explored
 
 `beam`: information of the light used
 
