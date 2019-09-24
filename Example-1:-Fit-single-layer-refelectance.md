@@ -69,7 +69,7 @@ The module `SpectraDB` is exported by `ThinFilmsTools` and contains a bunch of s
 
 ### Optimisation
 
-We proceed now with the optimisation process, setting first the `seed` as the initial guess for the algorithm, then the options, and finally run the optimisation.
+We proceed now with the optimisation process, setting first the `seed` as the initial guess for the algorithm, then the options, and finally run the optimisation with the simulated annealing algorithm with bounds.
 
 ```julia
 seed = [3300, 0.85]
@@ -78,6 +78,14 @@ options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5,
 solOptim = FitTMMO1DIsotropic(stype, [seed], beam, Rexp_norm, layers;
                               alg=SAMIN(), options=options, lb=[0.5.*seed], ub=[1.5.*seed])
 ```
+
+We could have just written 
+```julia
+solOptim = FitTMMO1DIsotropic(stype, [seed], beam, Rexp_norm, layers;
+                              options)
+```
+
+since the `alg=SAMIN(), lb=[0.5.*seed], ub=[1.5.*seed]` are the default argument's values.
 
 ### Results
 
@@ -91,6 +99,8 @@ julia> solOptim.optParams
 1-element Array{Array{Float64,1},1}:
  [3318.4038798880383, 0.8551086023617244]
 ```
+
+The first element of `solOptim.optParams` is the thickness in nanometers, and the second element is the porosity parameter as determined from the fitting procedure.
 
 ### Plot results
 
