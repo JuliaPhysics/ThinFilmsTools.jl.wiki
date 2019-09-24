@@ -90,12 +90,14 @@ since the `alg=SAMIN(), lb=[0.5.*seed], ub=[1.5.*seed]` are the default argument
 
 ### Results
 
-To visualize the results we can type:
+To visualize the results we can type the following:
 
 ```julia
+# The objective function value
 julia> solOptim.objfunMin
 9.525392931417567e-5
 
+# The optimal parameters
 julia> solOptim.optParams
 1-element Array{Array{Float64,1},1}:
  [3318.4038798880383, 0.8551086023617244]
