@@ -23,7 +23,7 @@ pkg> add GR
 
 If you don't feel like using the PlottingTools.jl, you can load the plotting library you desire, and use it instead. Check the visualization ecosystem available in Julia [here](https://julialang.org/#tab-viz).
 
-## Plotting options
+## PlottingTools.jl options
 
 ### TMMO1DIsotropic
 
