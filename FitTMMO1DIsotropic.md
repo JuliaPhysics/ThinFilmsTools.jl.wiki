@@ -119,5 +119,16 @@ Every specific option as defined in Optim.jl for the chosen algorithm can be pas
 
 `arrange::FitProcedure` sets the type of fitting procedure. Usually, the parameters of the layers to fit are defined with the `ModelFit` structure inside the `layers`, with `arrange = Generic()` as default. This way the package fits those layers with `ModelFit` type.
 
-The reason for `arrange` to exists lies in two other custom options to fit a thin film structure: Distributed Bragg Reflectors, with `arrange = DBR()` and Fabry-Perot (microcavities), with `arrange = MC()`. For these two options, the module allows creating, using only two `ModelFit` layers, a multilayer binary system (with two indices of refraction) with DBR or MC configuration. Check the examples for more details on how to do this.
+The reason for `arrange` to exists lies in two other custom options to fit a thin film structure: Distributed Bragg Reflectors, with `arrange = DBR()` and Fabry-Perot (microcavities), with `arrange = MC1d()`. For these two options, the module allows creating, using only two `ModelFit` layers, a multilayer binary system (with two indices of refraction) with DBR or MC configuration. Check the examples for more details on how to do this. The MC configuration only works with a single defect splitting the whole DBR into two.
 
+There are two more options when fitting a DBR or a FP microcavity, that allows the thickness to slightly decrease over the entire multilayer structure. Sometimes, the fabrication processes, especially, the top-down ones, tend to produce thineer layers as one digs deep enough into the substrate or bulk material. This way, the thickness of each layer as you go inside the substrate usually decreases. There is an extra option to fit a parameter `α` that will squeeze the thicknesses of each layer with a linear decay. When using this option, you need to specify either `arrange = DBRAlpha()` or `arrange = MC1dAlpha()`. If you use any of this, you need to provide a `seed` with another element, that will be the `α`. Check the example [Photonic crystal Alpha](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Photonic-crystal-Alpha) and [Fabry-Perot Microcavity Alpha](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Microcavity-Alpha) to see how it works.
+
+### Periods of the multilayer configuration
+
+The `arrange` parameter serves to tell the program which type of multilayer configuration you want to fit. The are two options as mentioned above, that basically alternates two different indices of refraction to form a DBR or a FP microcavity.
+
+When `arrange = DBR()` or `DBRAlpha()` you need to set the period of the photonic crystal, i.e., how many times the two indices of refraction repeats throughout the structure. This is done by setting the optional argument `L`. If the photonic crystal is composed by repeating 5 times the two indices, then `L = [5]`. You need to wrapped it as an array.
+
+The same thing works when seeting `arrange = MC1d()` or `MC1dAlpha()`. Here, bsesides the `L` parameter, you need to set the size of the defect, i.e., the number of times the layer that separates the DBR is repeated. This is done by setting the optional argument `Ld`. For instance, if you have a Fabry-Perot microcavity, which alternates 10 times the two layers, and they are split with a layer with a defect of size 5, then you set: `L = [10], Ld = [5]`.
+
+Remember that you do not count the incident and emergent media.
