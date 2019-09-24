@@ -32,3 +32,18 @@ pol = 0.5 # Polarisation (1.0 = p, 0.0 = s, between 0.0 and 1.0 = average)
 beam = PlaneWave(λ, θ; p=pol)
 ```
 
+### Define the system
+
+Here we define the system of layers using the `LayerTMMO1dIso` structure and the indices of refraction database `RIdb`:
+
+```julia
+incident = RIdb.air(beam.λ)
+emergent = RIdb.silicon(beam.λ)
+layer1 = ModelFit(:looyengaspheresbin; N=(incident, emergent))
+layers = [ LayerTMMO1DIso(incident),
+           ,layer1,
+           LayerTMMO1DIso(emergent) ]
+```
+
+We model the layer 1 with the binary Looyenga-Landau-Lifshitz effective medium approximation using air for the porosity and silicon as a host matrix, indicated with the optional parameter `N`.
+
