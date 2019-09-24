@@ -1,6 +1,6 @@
-This module contains a bunch of functions and recipes for convenience to plot results from [TMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic.jl), [FitTMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMO1DIsotropic.jl) and [ThreeOmegaMethod.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod.jl).
+This module contains a bunch of functions and recipes for convenience to plot results from [TMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic), [FitTMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMO1DIsotropic) and [ThreeOmegaMethod](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod).
 
-All the functions and recipes are based on [RecipesBase.jl](https://github.com/JuliaPlots/RecipesBase.jl) so you need to use [Plots.jl](https://github.com/JuliaPlots/Plots.jl) when invoking them. Thus, ThinFilmsTools.jl does not depends directly on Plots.jl, but on RecipesBase.jl.
+All the functions and recipes are based on [Plots.jl](https://github.com/JuliaPlots/Plots.jl) so you need to load the package when invoking them.
 
 This is an optional module that exports functions for convenience, otherwise, you can use your own.
 
