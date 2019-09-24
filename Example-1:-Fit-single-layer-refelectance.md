@@ -94,10 +94,11 @@ julia> solOptim.optParams
 
 ### Plot results
 
-Once the process finishes, we plot the results comparing the model reflectance to the experimental one.
+Once the process finishes, we plot the results comparing the model reflectance to the data of the experimental one.
 
 ```julia
-plot(PlotFitSpectrum(), solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit, tickfont=font(12), legendfont=font(10))
+plot(PlotFitSpectrum(),
+     solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
 gui() # If you are in Atom editor
 ```
 
