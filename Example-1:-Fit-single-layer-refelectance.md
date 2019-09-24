@@ -41,9 +41,62 @@ incident = RIdb.air(beam.λ)
 emergent = RIdb.silicon(beam.λ)
 layer1 = ModelFit(:looyengaspheresbin; N=(incident, emergent))
 layers = [ LayerTMMO1DIso(incident),
-           ,layer1,
+           layer1,
            LayerTMMO1DIso(emergent) ]
 ```
 
 We model the layer 1 with the binary Looyenga-Landau-Lifshitz effective medium approximation using air for the porosity and silicon as a host matrix, indicated with the optional parameter `N`.
 
+### Obtaining the absolute reflectance spectrum
+
+Since we have the information about the raw spectrum and the reference spectrum of reflection, we need to extraxt the absolute reflectance to fit. We proceed as follow:
+
+```julia
+# Raw measured spectrum stored in Utils
+Rexp = SpectraDB.SL1ExpSpectrum(beam.λ)
+
+# Reference measured spectrum stored in Utils
+Rref = SpectraDB.SL1RefSpectrum(beam.λ)
+
+# Theoretical reflectance spectrum for the reference
+Rthe = TheoreticalSpectrum(stype, beam, incident, emergent)
+
+# Calculate the absolute normalised measured spectra to fit 
+Rexp_norm = NormalizeReflectance(beam.λ, [beam.λ Rexp], [beam.λ Rthe], [beam.λ Rref])
+```
+
+The module `SpectraDB` is exported by `ThinFilmsTools` and contains a bunch of spectra to load directly. 
+
+### Optimisation
+
+We proceed now with the optimisation process, setting first the `seed` as the initial guess for the algorithm, then the options, and finally run the optimisation.
+
+```julia
+seed = [3300, 0.85]
+options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, store_trace=true, show_trace=true)
+solOptim = FitTMMO1DIsotropic(ftype, [seed], beam, Rexp_norm, layers; alg=SAMIN(), options=options, lb=[0.5.*seed], ub=[1.5.*seed])
+```
+
+### Results
+
+To visualize the results we can type:
+
+```julia
+julia> solOptim.objfunMin
+9.525392931417567e-5
+
+julia> solOptim.optParams
+1-element Array{Array{Float64,1},1}:
+ [3318.4038798880383, 0.8551086023617244]
+```
+
+### Plot results
+
+Once the process finishes, we plot the results comparing the model reflectance to the experimental one.
+
+```julia
+plot(PlotFitSpectrum(), solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit, tickfont=font(12), legendfont=font(10))
+gui() # If you are in Atom editor
+```
+
+![Fit Single Layer Results](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyengaOptim.png?raw=true "Fit Single Layer Results")
