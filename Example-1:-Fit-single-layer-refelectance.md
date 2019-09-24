@@ -2,4 +2,6 @@ In this example, we would attempt to fit the reflectance spectrum of a porous si
 
 ![Fit Single Layer](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/FitLayerLooyenga.png?raw=true "Fit Single Layer")
 
+So we are interested in retrieving the thickness and the porosity parameter of a layer 1 from its reflectance spectrum.
+
 
