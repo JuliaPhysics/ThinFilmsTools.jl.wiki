@@ -73,8 +73,10 @@ We proceed now with the optimisation process, setting first the `seed` as the in
 
 ```julia
 seed = [3300, 0.85]
-options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, store_trace=true, show_trace=true)
-solOptim = FitTMMO1DIsotropic(ftype, [seed], beam, Rexp_norm, layers; alg=SAMIN(), options=options, lb=[0.5.*seed], ub=[1.5.*seed])
+options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5,
+                        store_trace=true, show_trace=false)
+solOptim = FitTMMO1DIsotropic(stype, [seed], beam, Rexp_norm, layers;
+                              alg=SAMIN(), options=options, lb=[0.5.*seed], ub=[1.5.*seed])
 ```
 
 ### Results
@@ -99,4 +101,4 @@ plot(PlotFitSpectrum(), solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectru
 gui() # If you are in Atom editor
 ```
 
-![Fit Single Layer Results](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyengaOptim.png?raw=true "Fit Single Layer Results")
+![Fit Single Layer Results](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyengaOptim.png?raw=true "Fit Single Layer Results")
