@@ -53,7 +53,9 @@ solOptim = FitTMMO1DIsotropic(Transmittance(),
                               options=options, alg=SAMIN(),
                               lb=0.1.*seed, ub=2.0.*seed)
 
-plot(PlotFitSpectrum(), solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit, xaxis=("Wavelength [nm]"), yaxis=("Transmittance"))
+plot(PlotFitSpectrum(),
+     solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit,
+     xaxis=("Wavelength [nm]"), yaxis=("Transmittance"))
 gui()
 ```
 
