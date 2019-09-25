@@ -85,7 +85,7 @@ gui()
 
 ![Comparison solution space](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyengaComparisonSolSpace.png "Comparison solution space")
 
-### Optimization using `Optim`
+### Optimisation using `Optim`
 
 The results from solution space are not optimal, but serve as a good initial guess for the optimisation algorithm.
 
