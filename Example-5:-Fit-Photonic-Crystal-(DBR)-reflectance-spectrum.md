@@ -49,7 +49,8 @@ Rexp = SpectraDB.BraggSpectrum(beam.λ)
 ### Optimisation
 
 ```julia
-options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=true);
+options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5,
+                        show_trace=true, store_trace=true);
 
 seed = [[69, 0.54], [119.0, 0.77]]
 solOptim = FitTMMO1DIsotropic(Reflectance(),
