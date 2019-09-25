@@ -1,13 +1,13 @@
+This function computes the solution space for a window range of two parameters, the optical thickness and the porosity. It only works with these two parameters and for a single layer between the incident and emergent media. It is a brute force search over a window of parameters and it could be useful to give an idea of where the minimum could be.
 
-
-This function computes the solution space for a window range of two parameters, for instance, the optical thickness and porosity. It only works with two parameters and for a single layer between incident and emergent media. It is a brute force search over a window of parameters and it could be useful to give an idea of where the minimum could be.
+The optical thickness is calculated multiplying the index of refraction times the thickness of the layer. Using the optical thickness instead of the geometrical thickness gives better results, especially for visualisation, check the [Example 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-2:-Fit-single-layer-reflectance-spectrum-with-SolutionSpaceEMA).
 
 It uses the `mean(abs2.(Xexp .- X))` as objective function, where `Xexp` and `X` are the experimental and modelled spectra.
 
 ## Usage
 
 ```julia
-sol = SpaceSolution2D(specType, b, beam, Xexp, layers)
+sol = SpaceSolutionEMA(specType, b, beam, Xexp, layers)
 ```
 
 ## Input arguments
@@ -23,10 +23,10 @@ This sets the window over which to explore the solution space using the `Boundar
 `b::BoundariesFit`: lower and upper boundaries for the two parameters to explore, for instance
 
 ```julia
-b = BoundariesFit(x1i, x1f, x2i, x2f; Nx1=20, Nx2=20)
+b = BoundariesFit(odi, odf, pi, pf; Nod=20, Np=20)
 ```
 
-where `x1i` and `x1f` are the lower and upper boundaries of the first parameter, respectively, and `x2i` and `x2f` are the lower and upper boundaries of the second parameter, respectively. `Nx1` and `Nx2` indicate the number of points to search in the solution space for each parameter.
+where `odi` and `odf` are the lower and upper boundaries of the first parameter, respectively, and `pi` and `pf` are the lower and upper boundaries of the optical thickness and the porosity, respectively. `Nod` and `Np` indicate the number of points to search in the solution space for each parameter.
 
 ### LightSource type
 
@@ -42,13 +42,13 @@ This array has as many elements as `beam.λ`, i.e., the spectrum ranges the whol
 
 ### Information of the layers 
 
-The `layers` parameter has the information of the layers involved in the thin-film system. It is columnwise array of three layers. For the SpaceSolution2D function, the system must be single layered only: `length(vec(layers)) = 3`. The `typeof` first and third are `LayerTMMO1DIso` while the `typeof` of the second layer is `ModelFit`.
+The `layers` parameter has the information of the layers involved in the thin-film system. It is columnwise array of three layers. For the SpaceSolutionEMA function, the system must be single layered only: `length(vec(layers)) = 3`. The `typeof` first and third are `LayerTMMO1DIso` while the `typeof` of the second layer is `ModelFit`.
 
 The `ModelFit` structure will tell the function to fit the parameters of the model for the second layer and not the others.
 
 ### Output arguments
 
-`sol::SpaceSolution2D` structure with the following fields:
+`sol::SpaceSolutionEMA` structure with the following fields:
 
 * `solSpace`: matrix with objective function values for the whole space
 
@@ -64,9 +64,9 @@ The `ModelFit` structure will tell the function to fit the parameters of the mod
 
 * `spectrumExp`: experimental spectrum
 
-* `x1`: whole range of the first parameter explored
+* `od`: whole range of optical thickness explored
 
-* `x2`: whole range of the second parameter explored
+* `p`: whole range of porosities explored
 
 * `beam`: information of the light used
 
