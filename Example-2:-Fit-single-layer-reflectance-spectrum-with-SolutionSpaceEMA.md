@@ -80,9 +80,6 @@ plot(PlotFitSpectrum(),
      xaxis=("Wavelength [nm]"), yaxis=("Reflectance"))
 gui()
 ```
-[//]: # <img src="https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyenga2DSolSpace.png" align="center" width="450" alt="Solution space">
-
-[//]: # <img src="https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyengaComparisonSolSpace.png" align="center" width="450" alt="Comparison solution space">
 
 ![Solution space](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyenga2DSolSpace.png "Solution space")
 
