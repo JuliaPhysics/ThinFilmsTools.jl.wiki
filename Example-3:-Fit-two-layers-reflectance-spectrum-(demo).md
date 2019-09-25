@@ -76,3 +76,17 @@ gui()
 ```
 
 ![Fit results](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayersSellmeierLooyenga.png "Fit results")
+
+The results we got are:
+```julia
+julia> solOptim.
+OptimSolverInfo beam             objfunMin        optParams        spectrumExp      spectrumFit
+
+julia> solOptim.objfunMin
+6.158481787202754e-9
+
+julia> solOptim.optParams
+2-element Array{Array{Float64,1},1}:
+ [299.688596366821, 0.7000206437221619]
+ [249.54056092622545, 0.626152750665722, 0.11815261899269534, 0.5184304810189039, 0.008015953858193134, 0.010645912702937665, 0.011978284930304835]
+```
