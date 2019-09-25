@@ -93,7 +93,8 @@ The results from solution space are not optimal, but serve as a good initial gue
 # Take the seed as the output from the 2D search
 seed = vcat(sol.optThickness, sol.optParams)
 
-options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, store_trace=true, show_trace=true)
+options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5,
+                        store_trace=true, show_trace=true)
 
 solOptim = FitTMMO1DIsotropic(ftype, [seed], beam, Rexp_norm, layers;
                               options=options, alg=SAMIN(), 
