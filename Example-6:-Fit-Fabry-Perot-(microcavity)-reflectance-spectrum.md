@@ -84,11 +84,13 @@ The fitting function allows using an optional input argument to tell the optimis
 Notice that the `seed2` now has another element, the third, which has the initial guess for the `α` parameter.
 
 ```julia
-seed2 = [[69, 0.54], [119.0, 0.77], [0.995]]
+seed2 = [[120, 0.8], [83.0, 0.5], [0.995]]
+
 solOptim2 = FitTMMO1DIsotropic(Reflectance(),
                                seed2, beam, Rexp, layers;
-                               options=options, arrange=DBRAlpha(), L=[9],
+                               options=options, arrange=MC1dAlpha(), L=[4, 4], Ld=[2],
                                alg=SAMIN(), lb=0.5.*seed2, ub=1.5.*seed2)
+
 plot(PlotFitSpectrum(),
      solOptim2.beam.λ, solOptim2.spectrumExp, solOptim2.spectrumFit)
 gui()
