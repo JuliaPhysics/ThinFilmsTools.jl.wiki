@@ -81,9 +81,9 @@ plot(PlotFitSpectrum(),
 gui()
 ```
 
-![Solution space](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyenga2DSolSpace.png?raw=true "Solution space"&s=400)
+![Solution space](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyenga2DSolSpace.png? "Solution space")
 
-![Comparison solution space](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyengaComparisonSolSpace.png?raw=true "Comparison solution space")
+![Comparison solution space](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyengaComparisonSolSpace.png? "Comparison solution space")
 
 ### Optimization using `Optim`
 
