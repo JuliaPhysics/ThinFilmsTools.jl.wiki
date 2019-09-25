@@ -50,23 +50,23 @@ The `ModelFit` structure will tell the function to fit the parameters of the mod
 
 `sol::SpaceSolution2D` structure with the following fields:
 
-`solSpace`: matrix with objective function values for the whole space
+* `solSpace`: matrix with objective function values for the whole space
 
-`objfunMin`: minimum value of the objective function found
+* `objfunMin`: minimum value of the objective function found
 
-`optOD`: optimum value of optical thickness
+* `optOD`: optimum value of optical thickness
 
-`optParams`: optimum value of the other parameter
+* `optParams`: optimum value of the other parameter
 
-`optThickness`: optimum value of thickness
+* `optThickness`: optimum value of thickness
 
-`spectrumFit`: optimum spectrum obtained with the optimal parameters
+* `spectrumFit`: optimum spectrum obtained with the optimal parameters
 
-`spectrumExp`: experimental spectrum
+* `spectrumExp`: experimental spectrum
 
-`x1`: whole range of the first parameter explored
+* `x1`: whole range of the first parameter explored
 
-`x2`: whole range of the second parameter explored
+* `x2`: whole range of the second parameter explored
 
-`beam`: information of the light used
+* `beam`: information of the light used
 
