@@ -30,7 +30,7 @@ where `odi` and `odf` are the lower and upper boundaries of the first parameter,
 
 ### LightSource type
 
-`beam::PlaneWave` can be constructed using the PlaneWave subtype of LightSource. It usually wraps the wavelength range, the angles of incidence and the polarisation. The main difference from the way used in TMMO1DIsotropic.jl is that you have to define the optional parameter p for the polarisation, which defaults to 0.5. The reason is that the optimisation is carried out over a single modelled spectrum which is basically calculated as a polarisation averaged using p as weight. For more details see [PlaneWave](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure) structure inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
+`beam::PlaneWave` can be constructed using the PlaneWave subtype of LightSource. It usually wraps the wavelength range, the angles of incidence and the polarisation. The main difference from the way used in TMMO1DIsotropic.jl is that you have to define the optional parameter p for the polarisation, which defaults to 0.5. The reason is that the optimisation is carried out over a single modelled spectrum which is basically calculated as a polarisation averaged using `beam.p` as weight. For more details see [PlaneWave](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure) structure inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
 
 ### Absolute experimental spectrum
 
