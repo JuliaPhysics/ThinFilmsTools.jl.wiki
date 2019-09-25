@@ -41,7 +41,7 @@ Get the transmittance spectrum from the spectra database.
 Texp = SpectraDB.ScandiaSpectrum(beam.λ)
 ```
 
-### Optimsation
+### Optimisation
 
 ```julia
 options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5,
