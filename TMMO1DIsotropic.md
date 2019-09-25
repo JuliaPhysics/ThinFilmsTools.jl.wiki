@@ -109,9 +109,9 @@ By default, the code assigns to the reference wavelength the average of the wave
 
 `solution.Field` contains information on the electromagnetic field distribution calculated, with the following fields:
 
-* `emfp::Array{Float64}(length(beam.λ), length(beam.θ), length(results.Misc.ℓ))`: p-TM wave electric field distribution.
+* `emfp::Array{Float64}(length(beam.λ), length(beam.θ), length(solution.Misc.ℓ))`: p-TM wave electric field distribution.
 
-* `emfs::Array{Float64}(length(beam.λ), length(beam.θ), length(results.Misc.ℓ))`: s-TE wave electric field distribution.
+* `emfs::Array{Float64}(length(beam.λ), length(beam.θ), length(solution.Misc.ℓ))`: s-TE wave electric field distribution.
 
 ### Bloch subtype of output
 
@@ -131,7 +131,7 @@ By default, the code assigns to the reference wavelength the average of the wave
 
 * `d::Array{Float64}(size(layers,2))`: geometrical (physical) thickness of each layer as ordered by `n` [nm].
 
-* `ℓ::Array{Float64}((size(layers,2)-2)*h)`: geometrical (physical) thickness of each layer, where each layer is divided into `h` sub-layers [nm].
+* `ℓ::Array{Float64}((size(layers,2)-2)*h)`: geometrical (physical) thickness of each layer, where each layer is divided into `h` sub-layers [nm], disregarding the incident and emergent media.
 
 * `nλ0::Array{Float64}(size(layers,2))`: profile of index of refraction profile computed at the wavelength reference `λ0`.
 
