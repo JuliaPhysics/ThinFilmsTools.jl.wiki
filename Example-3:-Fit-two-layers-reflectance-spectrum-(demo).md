@@ -79,9 +79,6 @@ gui()
 
 The results we got are:
 ```julia
-julia> solOptim.
-OptimSolverInfo beam             objfunMin        optParams        spectrumExp      spectrumFit
-
 julia> solOptim.objfunMin
 6.158481787202754e-9
 
