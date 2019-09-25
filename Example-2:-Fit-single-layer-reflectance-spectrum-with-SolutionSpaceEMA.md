@@ -80,7 +80,7 @@ gui()
 
 ![Comparison solution space](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyengaComparisonSolSpace.png)
 
-## Optimization using `Optim`
+### Optimization using `Optim`
 
 The results from solution space are not optimal, but serve as a good initial guess for the optimisation algorithm.
 
@@ -90,9 +90,12 @@ seed = vcat(sol.optThickness, sol.optParams)
 
 options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, store_trace=true, show_trace=true)
 
-solOptim = FitTMMO1DIsotropic(ftype, [seed], beam, Rexp_norm, layers; alg=SAMIN(), options=options, lb=[0.8.*seed], ub=[1.2.*seed])
+solOptim = FitTMMO1DIsotropic(ftype, [seed], beam, Rexp_norm, layers;
+                              options=options, alg=SAMIN(), 
+                              lb=[0.8.*seed], ub=[1.2.*seed])
 
-plot(PlotFitSpectrum(), solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
+plot(PlotFitSpectrum(),
+     solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
 gui()
 ```
 
