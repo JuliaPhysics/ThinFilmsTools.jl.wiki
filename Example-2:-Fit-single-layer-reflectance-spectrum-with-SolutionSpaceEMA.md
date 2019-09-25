@@ -81,7 +81,7 @@ plot(PlotFitSpectrum(),
 gui()
 ```
 
-<img src="https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyenga2DSolSpace.png" alt="Solution space" width="250"/>
+<img src="https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyenga2DSolSpace.png" alt="Solution space" width="400" align="center"/>
 
 ![Solution space](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerLooyenga2DSolSpace.png?raw=true "Solution space")
 
