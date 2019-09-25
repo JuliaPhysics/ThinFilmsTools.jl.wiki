@@ -134,3 +134,15 @@ When `arrange = DBR()` or `DBRAlpha()` you need to set the period of the photoni
 The same thing works when seeting `arrange = MC1d()` or `MC1dAlpha()`. Here, bsesides the `L` parameter, you need to set the size of the defect, i.e., the number of times the layer that separates the DBR is repeated. This is done by setting the optional argument `Ld`. For instance, if you have a Fabry-Perot microcavity, which alternates 10 times the two layers, and they are split with a layer with a defect of size 5, then you set: `L = [10], Ld = [5]`.
 
 Remember that you do not count the incident and emergent media.
+
+## Output argument
+
+The `solution` has a structure with the following fields:
+
+   `OptimSolverInfo`: Status info from the Optim solver
+   `spectrumFit`: Spectrum obtained with the model and the optimal parameters
+   `spectrumExp`: Input experimental spectrum
+   `optParams`: Array of arrays with optimal parameters
+   `objfunMin`: Optimum value of objective function MSE
+   `beam`: Structure of the light used
+   `fitOptions`: NamedTuple with information about the fitting procedure
