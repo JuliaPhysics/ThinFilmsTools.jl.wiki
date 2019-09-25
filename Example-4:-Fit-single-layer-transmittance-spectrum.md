@@ -22,14 +22,14 @@ beam = PlaneWave(λ, θ; p=pol)
 
 ### System of layers
 
-We define the layers as the incident medium to be air and the substrate is fused silica, with the indices of refraction from the database. We model the layer with the modified Forouhi-Bloomer model.
+We define the layers as the incident medium to be air and the substrate is fused silica, with the indices of refraction from the database. We model the layer with the Forouhi-Bloomer model.
 
 ```julia
 incident = RIdb.air(beam.λ)
 emergent = RIdb.fusedsilicauv2(beam.λ)
 
 layers = [ LayerTMMO1DIso(incident),
-           ModelFit(:forouhibloomermodified),
+           ModelFit(:forouhibloomer),
            LayerTMMO1DIso(emergent) ]
 ```
 
@@ -57,4 +57,4 @@ plot(PlotFitSpectrum(), solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectru
 gui()
 ```
 
-![Fit results](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerHfO2_ForouhiBloomerModified.png "Fit results")
+![Fit results](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerHfO2_ForouhiBloomer.png "Fit results")
