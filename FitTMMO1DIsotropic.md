@@ -139,10 +139,16 @@ Remember that you do not count the incident and emergent media.
 
 The `solution` has a structure with the following fields:
 
-   `OptimSolverInfo`: Status info from the Optim solver
-   `spectrumFit`: Spectrum obtained with the model and the optimal parameters
-   `spectrumExp`: Input experimental spectrum
-   `optParams`: Array of arrays with optimal parameters
-   `objfunMin`: Optimum value of objective function MSE
-   `beam`: Structure of the light used
-   `fitOptions`: NamedTuple with information about the fitting procedure
+ * `OptimSolverInfo`: Status info from the Optim solver
+
+ * `spectrumFit`: Spectrum obtained with the model and the optimal parameters
+
+ * `spectrumExp`: Input experimental spectrum
+
+ * `optParams`: Array of arrays with optimal parameters
+
+ * `objfunMin`: Optimum value of objective function MSE
+
+ * `beam`: Structure of the light used
+
+ * `fitOptions`: NamedTuple with information about the fitting procedure
