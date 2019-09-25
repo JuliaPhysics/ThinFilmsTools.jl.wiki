@@ -146,3 +146,12 @@ By default, the code assigns to the reference wavelength the average of the wave
 * `ηs::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(layers,2)))`: s-TE wave admittance of the structure.
 
 * `δ::Array{ComplexF64}(length(beam.λ), length(beam.θ), length(size(layers,2)))`: phase shift (thickness) of the structure.
+
+### Beam
+
+`solution.Beam`: wraps the information of the input beam with `PlaneWave` structure.
+
+### Information about layers
+
+`solution.Layers`: wraps the information of the input layers.
+
