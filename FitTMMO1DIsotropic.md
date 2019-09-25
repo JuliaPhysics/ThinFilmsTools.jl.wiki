@@ -16,8 +16,8 @@ Examples are posted in the following pages, and the full code for them can be ob
   * [Example 2: Fit single layer reflectance spectrum with SolutionSpace2D](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-2:-Fit-single-layer-reflectance-spectrum-with-SolutionSpaceEMA)
   * [Example 3: Fit two layers reflectance spectrum (demo)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-3:-Fit-two-layers-reflectance-spectrum-(demo))
   * [Example 4: Fit single layer transmittance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-4:-Fit-single-layer-transmittance-spectrum)
-  * [Example 5: Fit Fabry-Perot (microcavity) reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-5:-Fit-Fabry-Perot-(microcavity)-reflectance-spectrum)
-  * [Example 6: Fit Photonic-Crystal (DBR) reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-6:-Fit-Photonic-Crystal-(DBR)-reflectance-spectrum)
+  * [Example 5: Fit Photonic-Crystal (DBR) reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-5:-Fit-Photonic-Crystal-(DBR)-reflectance-spectrum)
+  * [Example 6: Fit Fabry-Perot (microcavity) reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-6:-Fit-Fabry-Perot-(microcavity)-reflectance-spectrum)
 
 ## Usage and description
 
