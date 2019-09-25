@@ -5,7 +5,7 @@
 * [FitTMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMO1DIsotropic)
 * [NormalizeReflectance](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/NormalizeReflectance)
 * [TheoreticalSpectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TheoreticalSpectrum)
-* [SpaceSolution2D](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/SpaceSolution2D)
+* [SpaceSolutionEMA](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/SpaceSolutionEMA)
 * [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl)
 * [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl)
 * [PlottingTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlottingTools.jl)
