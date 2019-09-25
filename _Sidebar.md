@@ -1,5 +1,6 @@
 * [Home](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki)
 * [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures)
+* [ThreeOmegaMethod](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod)
 * [TMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic)
 * [FitTMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMO1DIsotropic)
 * [NormalizeReflectance](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/NormalizeReflectance)
@@ -7,5 +8,4 @@
 * [SpaceSolution2D](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/SpaceSolution2D)
 * [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl)
 * [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl)
-* [ThreeOmegaMethod](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod)
 * [PlottingTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlottingTools.jl)
