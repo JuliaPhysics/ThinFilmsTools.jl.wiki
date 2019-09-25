@@ -2,7 +2,7 @@ Welcome to the [ThinFilmsTools.jl](https://github.com/lnacquaroli/ThinFilmsTools
 
 The package provides tools for the design and characterisation of thin films written in Julia.
 
-So far, comprehends thin films optics using a matrix method and thermal properties through the 3-omega technique.
+So far, includes options for thin films optics using a matrix method and thermal properties through the 3-omega technique.
 
 ### Installation
 
