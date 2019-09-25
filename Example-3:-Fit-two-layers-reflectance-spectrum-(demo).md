@@ -87,3 +87,5 @@ julia> solOptim.optParams
  [299.688596366821, 0.7000206437221619]
  [249.54056092622545, 0.626152750665722, 0.11815261899269534, 0.5184304810189039, 0.008015953858193134, 0.010645912702937665, 0.011978284930304835]
 ```
+
+Where the first element of `solOptim.optParams` are the thickness and porosity of the Looyenga model for the porous layer, respectively, and the second element corresponds to the thickness and Sellmeier parameters for the glass layer, respectively.
