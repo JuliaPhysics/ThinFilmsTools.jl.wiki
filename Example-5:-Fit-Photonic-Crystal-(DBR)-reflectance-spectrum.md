@@ -1,0 +1,1 @@
+In this example, we will fit the optional input arguments of the fitting function to optimise the thicknesses and porosities of a porous silicon photonic crystal or Distributed Bragg Reflector (DBR). The DBR is composed by alternating two layers with different indices of refraction and thicknesses.
