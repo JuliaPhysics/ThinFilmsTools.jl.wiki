@@ -2,7 +2,7 @@ This module provides a collection of experimental spectra of reflection and tran
 
 ## Usage
 
-To check them out type:
+To check them out, you can type:
 ```julia
 julia> using ThinFilmsTools
 julia> SpectraDB.Info()
