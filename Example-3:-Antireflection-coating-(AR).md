@@ -1,5 +1,6 @@
-Let's calculate an AR spectra defining three different layers plus the incident and emergent media. The parameters for each layer are taken from [Solar Energy Materials & Solar Cells 95, 3069 (2011)](https://dx.doi.org/10.1016/j.solmat.2011.06.036).
+Let's calculate an AR spectrum defining three different layers plus the incident and emergent media. The parameters for each layer are taken from [Solar Energy Materials & Solar Cells 95, 3069 (2011)](https://dx.doi.org/10.1016/j.solmat.2011.06.036).
 
+The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/0.6.8/examples/arCoating.jl).
 
 ### Load modules
 We will use the `Plots` and `LaTeXStrings` packages for plotting and then load the modules for the calculations. The `RIdb.jl` and `RefractiveIndicesModels.jl` are not part of `ThinFilmsTools.jl` itself, as they are database for index of refraction and mixing rules.
