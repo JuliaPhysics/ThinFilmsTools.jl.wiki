@@ -1,5 +1,7 @@
 We will compute the temperature rise `2ω` of a simple heater made of gold on a crystalline substrate system. Here, the substrate acts as a semi-infinite medium, and we SI units are used.
 
+The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/heaterOnSubstrate.jl).
+
 ### Load modules
 
 ```julia
