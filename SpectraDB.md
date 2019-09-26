@@ -26,7 +26,9 @@ You can check the information on each function by typing, for instance:
 ```julia
 julia> ?
 help?> SpectraDB.FPSpectrum
- Absolute experimental reflectance spectrum of a porous silicon thin film Fabry-Perot (MicroCavity stack) on a glass substrate. Interpolates for a valid input wavelength range.
+ Absolute experimental reflectance spectrum of a porous silicon
+thin film Fabry-Perot (MicroCavity stack) on a glass substrate.
+Interpolates for a valid input wavelength range.
   
   	R = FPSpectrum(λ)
   
