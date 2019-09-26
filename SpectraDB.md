@@ -34,4 +34,15 @@ Interpolates for a valid input wavelength range.
   
   		λ: wavelength range (nm), ∈ [200, 1125]
   		R: reflectance
+
+help?> SpectraDB.HafniaSpectrum
+  Absolute experimental transmitance spectrum of a hafnium oxide
+thin film on a fused silica UV substrate. Interpolates for a valid
+input wavelength range.
+  
+  	T = HafniaSpectrum(λ)
+  
+  		λ: wavelength range (nm), ∈ [190, 1100]
+  		T: transmitance
+
 ```
