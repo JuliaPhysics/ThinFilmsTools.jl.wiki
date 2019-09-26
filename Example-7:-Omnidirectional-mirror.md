@@ -52,11 +52,12 @@ sol = TMMO1DIsotropic(beam, layers; λ0=λ0, pbgflag=true)
 
 ### Optional examples to plot results
 
-Let's first plot the spectra for the selected angles of incidence:
+Let's first plot the spectra for 0, 45 and 80 degrees:
 
 ```julia
 t45 = findmin(abs.(sol.Beam.θ .- 45.0))[2][1]
 t80 = findmin(abs.(sol.Beam.θ .- 80.0))[2][1]
+
 p1 = plot(TMMOplotSpectra1D(),
           sol.Beam.λ, [sol.Spectra.Rp[:,1,:], sol.Spectra.Rs[:,1,:]],
           label=["p-wave" "s-wave"], yaxis=("Reflectance", (0., 1.)),
