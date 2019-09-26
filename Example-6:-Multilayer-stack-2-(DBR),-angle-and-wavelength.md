@@ -1,6 +1,6 @@
 Now let's see another example of a DBR (same as [Example 5](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-5:-Multilayer-stack-(Distributed-Bragg-Reflector,-DBR)) in fact) when the properties change with the wavelength and the angle of incidence.
 
-The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/0.6.8/examples/braggStack_2D.jl).
+The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/braggStack_2D.jl).
 
 ### Load modules
 
