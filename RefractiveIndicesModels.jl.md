@@ -55,3 +55,5 @@ For using these functions combined with the indices of refraction from the [Refr
 ```julia
 n = RI.looyengaspheresbin(0.86, RIdb.air(beam.λ), RIdb.silicon(beam.λ))
 ```
+
+So far, only models included inside the ThinFilmsTools.jl module are supported. In case you need another, we can work out the inclusion as requested, just open an issue or submit a PR.
