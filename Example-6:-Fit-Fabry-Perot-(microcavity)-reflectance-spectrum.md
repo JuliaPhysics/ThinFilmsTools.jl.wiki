@@ -6,6 +6,8 @@ Here we will retrieve the thicknesses and the porosities of the porous silicon M
 
 By default, the defect layer is the same as that making up layer 1, i.e., the one interfacing the incident medium.
 
+The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitFabryPerotExp.jl).
+
 ### Load modules
 ```julia
 using Optim
