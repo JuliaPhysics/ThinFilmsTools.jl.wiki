@@ -30,4 +30,15 @@ help?> Utils.averagePolarisation
           Xp: p/TM polarisation quantity (e.g. Rp)
           Xs: s/TE polarisation quantity (e.g. Rs)
           Xavg: unpolarized quantity = pol*Rp + (1.0 - pol)*Rs
+
+help?> Utils.bbRadiation
+  Returns the spectral radiance (W·sr^-1·m^-3), given the wavelength (m) and the absolute temperature (K).
+  
+  	B = bbRadiation(λ, T)
+  
+  		λ: range of wavelengths [m]
+  		T: range of temperatures [K]
+  		B: spectral radiance [W·sr^-1·m^-3]
+  
+  Source: https://en.wikipedia.org/wiki/Planck%27s_law
 ```
