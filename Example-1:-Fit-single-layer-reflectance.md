@@ -4,6 +4,8 @@ In this example, we would attempt to fit the reflectance spectrum of a porous si
 
 The incident and emergent media are considered as semi-infinite, thus, only the indices of refraction are considered for the modelling aspects. So we are interested in retrieving the thickness and the porosity parameter of layer 1 from its reflectance spectrum.
 
+The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitLayerLooyenga.jl).
+
 ### Import the modules
 
 ```julia
