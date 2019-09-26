@@ -2,7 +2,7 @@ Brewster's angle is the angle of incidence at which light, with a particular pol
 
 Here we calculate the reflectance spectra for both polarizations and compare how they behave for the different angles of incidence. Example took from [here](https://www.rp-photonics.com/brewsters_angle.html).
 
-The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/0.6.8/examples/brewsterAngleAirSiO2.jl).
+The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/brewsterAngleAirSiO2.jl).
 
 ### Load modules
 
