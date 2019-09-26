@@ -1,0 +1,33 @@
+This module wraps some functions used inside the ThinFilmsTools.jl module and that sometimes are useful to have at hand.
+
+## Usage
+
+To see the available functions, type:
+```julia
+julia> Utils.Info()
+
+ Available functions from Utils module:
+ 
+     build_interpolation(X)
+     multipleReflections(n)
+     bbRadiation(λ, T)
+     wavelength2RGB(λ)
+     movingAverage(x, w)
+     flattenArrays(x)
+     arrayArrays(x, y)
+     averagePolarisation(pol, Xp, Xs)
+```
+
+Also, you can check the information per functions:
+```julia
+julia> ?
+help?> Utils.averagePolarisation
+  Return the polarisation averaged spectrum.
+  
+      X = averagePolarisation(pol, Xp, Xs)
+  
+          pol: indicates the polarisation (1.0 = p, 0.0 = s, between 0.0 and 1.0 = average)
+          Xp: p/TM polarisation quantity (e.g. Rp)
+          Xs: s/TE polarisation quantity (e.g. Rs)
+          Xavg: unpolarized quantity = pol*Rp + (1.0 - pol)*Rs
+```
