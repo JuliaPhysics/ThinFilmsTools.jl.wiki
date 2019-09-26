@@ -2,6 +2,8 @@ Here we will demonstrate the capabilities of the fit function to perform over ev
 
 As usual, the light hits the air medium first, goes through the porous layer, then the glass layer and reflect off on the substrate.
 
+The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitLayersSellmeierLooyenga.jl).
+
 ### Load modules
 ```julia
 using Plots
