@@ -7,7 +7,7 @@ To check them out type:
 julia> using ThinFilmsTools
 julia> SpectraDB.Info()
 
-Available functions from this module:
+Available functions from SpectraDB module:
 
 	SL1ExpSpectrum(λ)
 	SL1RefSpectrum(λ)
