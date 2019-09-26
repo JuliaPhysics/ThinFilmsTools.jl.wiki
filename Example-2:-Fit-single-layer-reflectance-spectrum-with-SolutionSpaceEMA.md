@@ -2,6 +2,8 @@ Here we have a similar system as in [Example 1](https://github.com/lnacquaroli/T
 
 We will use the brute force search to explore the solution space in order to check the objective function minima.
 
+The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitLayersLooyengaSolSpaceOptim.jl).
+
 ### Load modules
 
 ```julia
