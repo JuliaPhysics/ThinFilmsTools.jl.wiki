@@ -113,7 +113,7 @@ plot(PlotFitSpectrum(), solution.beam.λ, solution.spectrumExp, solution.spectru
 gui()
 ```
 
-If you used the [`SpaceSolutionEMA`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/SpaceSolutionEMA) you can also get the map of the objective function as follow:
+If you used the [`SpaceSolutionEMA`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/SpaceSolutionEMA) function you can also get the map of the objective function as follow:
 ```julia
 plot(SpaceSolutionOFplot(),
      solution.od, solution.p, solution.solSpace,
