@@ -1,5 +1,7 @@
 Let's take another example defining two AR systems with two layers plus the incident and emergent media. The parameters for each layer are taken from Macleod, Thin Film Optical Filters (2018) Fig. 4.15.
 
+The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/0.6.8/examples/arCoatingMacleod2018Fig4_15.jl).
+
 ### Load modules
 
 ```julia
