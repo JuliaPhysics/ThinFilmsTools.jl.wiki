@@ -1,7 +1,5 @@
 This is a small database compiled with several indices of refraction of different materials. The module information is exported by ThinFilmsTools.jl under the name of `RIdb`. All the functions exported are to be used as a function of the wavelength, and in some cases other parameters, such as temperature.
 
-You can build up your own function of the index of refraction if you need and use it in the module. Just make sure you make the index of refraction a complex type and make it for a valid range of wavelengths.
-
 ## Usage
 
 To see the available indices, type:
@@ -63,4 +61,14 @@ Notice that `silicontemperature` works for scalar temperature input only, e.g.:
 
 ```julia
 n = RIdb.silicontemperature(300:800, 25)
+```
+
+You can build up your own function of the index of refraction if you need and use it in the module. Just make sure you make the index of refraction a complex type and make it for a valid range of wavelengths. For instance, as in the [Omnidirectional mirror](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-7:-Omnidirectional-mirror) example, we built the index of refraction of a sodium chloride substrate as follow:
+```julia
+# x is the wavelength range input in nanometers
+function nacl(x)
+    x /= 1000 # we use nm and the equation is defined for μm
+    n=@. sqrt(complex.(1+0.00055+0.19800./(1.0-(0.050./x).^2)+0.48398./(1.0-(0.100./x).^2)+0.38696./(1.0-(0.128./x).^2)+0.25998./(1.0-(0.158./x).^2)+0.08796./(1.0-(40.50./x).^2)+3.17064./(1.0-(60.98./x).^2)+0.30038./(1.0-(120.34./x).^2)))
+    return real.(n)
+end
 ```
