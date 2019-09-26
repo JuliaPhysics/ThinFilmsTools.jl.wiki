@@ -6,6 +6,8 @@
 * [NormalizeReflectance](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/NormalizeReflectance)
 * [TheoreticalSpectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TheoreticalSpectrum)
 * [SpaceSolutionEMA](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/SpaceSolutionEMA)
+* [SpectraDB](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/SpectraDB)
+* [Utils](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Utils)
 * [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl)
 * [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl)
 * [PlottingTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlottingTools.jl)
