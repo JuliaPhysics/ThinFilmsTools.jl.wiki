@@ -21,7 +21,7 @@ end
 ### Define beam
 ```julia
 λi = 4900 # intial wavelength [nm]
-λf = 15000 # final wavelength [nm]
+λf = 25000 # final wavelength [nm]
 λ = LinRange(λi, λf, 2000) # wavelength range [nm]
 θi = 0
 θf = 80
