@@ -1,4 +1,6 @@
-We explore a design of multilayer stack that permits omnidirectional reflectivity for all polarizations of incident light over a wide selectable range of frequencies was used in fabricating an all-dielectric omnidirectional reflector. This example was taken from [Science 282, 1679 (1998)](https://science.sciencemag.org/content/282/5394/1679).
+We explore a design of multilayer stack that permits omnidirectional reflectivity for all polarisations of incident light over a wide selectable range of frequencies was used in fabricating an all-dielectric omnidirectional reflector. This example was taken from [Science 282, 1679 (1998)](https://science.sciencemag.org/content/282/5394/1679).
+
+The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/omnidirectionalReflector.jl).
 
 ### Load modules
 
@@ -8,7 +10,7 @@ pyplot(reuse=false, grid=false)
 using ThinFilmsTools
 ```
 
-We define a function for the index of refraction of the substrate, taken the data from [here](https://refractiveindex.info/?shelf=main&book=NaCl&page=Li). It may differ from that of the article.
+We define a function for the index of refraction of the substrate, taking the data from [here](https://refractiveindex.info/?shelf=main&book=NaCl&page=Li). It may differ from that of the article.
 
 ```julia
 function nacl(x::Float64)
