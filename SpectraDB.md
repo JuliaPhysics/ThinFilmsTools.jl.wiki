@@ -1,0 +1,35 @@
+This module provides a collection of experimental spectra of reflection and transmission used in the examples.
+
+## Usage
+
+To check them out type:
+```julia
+julia> using ThinFilmsTools
+julia> SpectraDB.Info()
+
+Available functions from this module:
+
+	SL1ExpSpectrum(λ)
+	SL1RefSpectrum(λ)
+	SL2ExpSpectrum(λ)
+	SL2RefSpectrum(λ)
+	BraggSpectrum(λ)
+	FPSpectrum(λ)
+	HafniaSpectrum(λ)
+	ScandiaSpectrum(λ)
+	ScandiaSpectrum_2(λ)
+
+	To use any of these functions type: SpectraDB.function(args).
+```
+
+You can check the information on each function by typing, for instance:
+```julia
+julia> ?
+help?> SpectraDB.FPSpectrum
+ Absolute experimental reflectance spectrum of a porous silicon thin film Fabry-Perot (MicroCavity stack) on a glass substrate. Interpolates for a valid input wavelength range.
+  
+  	R = FPSpectrum(λ)
+  
+  		λ: wavelength range (nm), ∈ [200, 1125]
+  		R: reflectance
+```
