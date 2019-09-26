@@ -1,6 +1,8 @@
 This is a small database compiled with several indices of refraction of different materials. The module information is exported by ThinFilmsTools.jl under the name of `RIdb`. All the functions exported are to be used as a function of the wavelength, and in some cases other parameters, such as temperature.
 
-### Usage
+You can build up your own function of the index of refraction if you need and use it in the module. Just make sure you make the index of refraction a complex type and make it for a valid range of wavelengths.
+
+## Usage
 
 To see the available indices, type:
 
