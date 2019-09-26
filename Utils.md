@@ -32,7 +32,8 @@ help?> Utils.averagePolarisation
           Xavg: unpolarized quantity = pol*Rp + (1.0 - pol)*Rs
 
 help?> Utils.bbRadiation
-  Returns the spectral radiance (W·sr^-1·m^-3), given the wavelength (m) and the absolute temperature (K).
+  Returns the spectral radiance (W·sr^-1·m^-3), given the
+wavelength (m) and the absolute temperature (K).
   
   	B = bbRadiation(λ, T)
   
