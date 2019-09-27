@@ -31,6 +31,7 @@ Check out the examples also inside each module on the main menu.
 The module depends on the following non in Base packages:
 
  * [Plots.jl](https://github.com/JuliaPlots/Plots.jl)
+   * Plots.jl needs a backend to work, usually [GR.jl](https://github.com/jheinen/GR.jl) or [PyPlot.jl](https://github.com/JuliaPy/PyPlot.jl) work just fine.
  * [LaTeXStrings.jl](https://github.com/stevengj/LaTeXStrings.jl)
  * [Optim.jl](https://github.com/JuliaNLSolvers/Optim.jl/)
  * [QuadGK.jl](https://github.com/JuliaMath/QuadGK.jl)
