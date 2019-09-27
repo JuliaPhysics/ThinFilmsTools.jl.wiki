@@ -26,9 +26,9 @@ A bunch of functions and recipes are included ([PlottingTools.jl](https://github
 
 Check out the examples also inside each module on the main menu.
 
-## Dependencies
+### Dependencies
 
-The module depends on the following non in Base packages:
+ThinFilmsTools.jl depends on the following (non-in-Base) packages:
 
  * [Plots.jl](https://github.com/JuliaPlots/Plots.jl)
    * Plots.jl needs a backend to work, usually [GR.jl](https://github.com/jheinen/GR.jl) or [PyPlot.jl](https://github.com/JuliaPy/PyPlot.jl) work just fine.
