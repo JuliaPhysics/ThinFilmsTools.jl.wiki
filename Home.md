@@ -25,3 +25,13 @@ For the simulation of index of refraction mixtures, there is also available a da
 A bunch of functions and recipes are included ([PlottingTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlottingTools.jl)) for convenience to plot results from FitTMMO1DIsotropic, TMMO1DIsotropic and ThreeOmegaMethod.
 
 Check out the examples also inside each module on the main menu.
+
+## Dependencies
+
+The module depends on the following non in Base packages:
+
+ * [Plots.jl](https://github.com/JuliaPlots/Plots.jl)
+ * [LaTeXStrings.jl](https://github.com/stevengj/LaTeXStrings.jl)
+ * [Optim.jl](https://github.com/JuliaNLSolvers/Optim.jl/)
+ * [QuadGK.jl](https://github.com/JuliaMath/QuadGK.jl)
+ * [Interpolations.jl](https://github.com/JuliaMath/Interpolations.jl)
