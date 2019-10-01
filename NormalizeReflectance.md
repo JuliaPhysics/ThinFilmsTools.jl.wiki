@@ -23,3 +23,34 @@ R = NormalizeReflectance(λ, Rexp, Rthe, Rref)
 ## Output argument
 
 `R::Array{Float64,1}`: absolute reflectance spectrum. The output has the same scale as the theoretical reflectance with the same length as λ.
+
+## Example
+
+To see the difference between all the spectra above, consider the following example, using the reflectance spectra stored in `SpectraDB`:
+```julia
+beam = PlaneWave(250:900, [5.0])
+
+# Indices of refraction of incident and emergent media
+incident = RIdb.air(beam.λ)
+emergent = RIdb.silicon(beam.λ)
+
+# Raw measured spectra of reflection
+Rexp = SpectraDB.SL2ExpSpectrum(beam.λ)
+# Reference measured spectra of reflection
+Rref = SpectraDB.SL2RefSpectrum(beam.λ)
+# Theoretical reflectance spectra of the reference
+Rthe = TheoreticalSpectrum(ftype, beam, incident, emergent)
+# Calculate the normalised measured spectra (absolute R)
+Rabs = NormalizeReflectance(beam.λ, [beam.λ Rexp], [beam.λ Rthe], [beam.λ Rref])
+
+# Plot results
+plot(λ, Rexp./100, label="Raw")
+plot!(λ, Rref./100, label="Reference")
+plot!(λ, Rthe, label="Theoretical")
+plot!(λ, Rexp_norm, label="Absolute")
+yaxis!("Reflectance")
+xaxis!("Wavelength [nm]")
+gui()
+```
+
+![Comparison Reflectance](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/NormalizeReflectance.png "Comparison Reflectance")
