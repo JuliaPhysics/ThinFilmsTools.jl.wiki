@@ -10,8 +10,8 @@ In order to use this module we can invoke as follow:
 
 ```julia
 solution = FitCurveModel(model, x_data, y_data, seed;
-                         options=options, alg=SAMIN(), lb=-2.0.*seed, ub=2.0.*seed,
-                         σ::Array{T1,1}=ones(length(ydata)), options=Optim.Options())
+                         options=Optim.Options(), alg=SAMIN(), lb=-2.0.*seed, ub=2.0.*seed,
+                         σ::Array{T1,1}=ones(length(ydata)))
 ```
 
 ## Input arguments
@@ -46,4 +46,22 @@ seed = [[1.0], # offset of the curve
 This way of input allows determining how many peaks you want to fit. **Remember that the first element of `seed` is the offset**.
 
 The parameters allowed in each model can be found in the [Utils](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Utils) module.
+
+## Optional input arguments
+
+### Options
+
+`options` is a `Optim.options()` structure from the [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/#user/config/#general-options) package. You can set here the options to run the algorithm, for instance, the number of iterations.
+
+### Algorithm
+
+`alg = SAMIN()`, is the optimisation algorithm to use. By default, and it is suggested not to change it, it uses the simulated annealing with bounds. The reason not to change this is that this algorithm allows input bounds. It is an optional parameter in case you want to pass specific arguments to it. Check [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable).
+
+### Bounds
+
+`lb` and `ub` are the lower and upper bounds that define the region where the algorithm will search the optimum. You need to be careful to pass bounds that include the seed, otherwise, you will be prompted an error. By default, these parameters take about `lb=-2.0.*seed` and `ub=2.0.*seed`. Both have the same type as the `seed` parameter, `Array{Array{Float64,1},1}`.
+
+###  Standard deviation
+
+`σ::Array{Float64,1}` sets the standard deviation of the experimental `ydata` to use in the optimisation process.
 
