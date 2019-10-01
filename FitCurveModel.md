@@ -2,7 +2,13 @@ This module is intended for the fitting of [spectral bell-shaped curves](https:/
 
 Inside the [Utils](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Utils) module are available different bell-shaped curves such as [Gaussian](https://en.wikipedia.org/wiki/Normal_distribution), [Lorentzian](https://en.wikipedia.org/wiki/Cauchy_distribution) or [Voigt](https://en.wikipedia.org/wiki/Voigt_profile) profile to modelling different phenomena.
 
-Here, we provide a small method to use those models and fit them in order to obtain useful information about the underlying processes.
+Here, we provide a small method to use those models and fit them in order to obtain useful information about the underlying processes. It uses the `mean(abs2.(ydata .- ŷ)./σ)` as the objective function, where `ydata` and `ŷ` are the experimental and modelled spectra, and `σ` is the standard deviation of each element of `ydata`.
+
+## Examples
+
+Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
+
+*[]()
 
 ## Usage
 
