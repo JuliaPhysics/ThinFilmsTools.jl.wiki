@@ -85,7 +85,7 @@ The parameters allowed in each model can be found in the [Utils](https://github.
   * `seed`: Initial guess input in the optimisation process
   * `lb`: lower bounds input
   * `ub`: uper bounds input
-  * `ymodel`: Reproduction of the total line shape curve
+  * `ymodel`: Reproduction of the total line shape curve (`ŷ`)
   * `optParams`: Optimimal parameters found by the optimiser
 
 
