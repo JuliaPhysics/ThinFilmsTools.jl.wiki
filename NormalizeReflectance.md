@@ -39,7 +39,7 @@ Rexp = SpectraDB.SL2ExpSpectrum(beam.λ)
 # Reference measured spectra of reflection
 Rref = SpectraDB.SL2RefSpectrum(beam.λ)
 # Theoretical reflectance spectra of the reference
-Rthe = TheoreticalSpectrum(ftype, beam, incident, emergent)
+Rthe = TheoreticalSpectrum(Reflectance(), beam, incident, emergent)
 # Calculate the normalised measured spectra (absolute R)
 Rabs = NormalizeReflectance(beam.λ, [beam.λ Rexp], [beam.λ Rthe], [beam.λ Rref])
 
@@ -53,4 +53,4 @@ xaxis!("Wavelength [nm]")
 gui()
 ```
 
-![Comparison Reflectance](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/NormalizeReflectance.png "Comparison Reflectance")
+![Comparison of reflectance spectra](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/NormalizeReflectance.png "Comparison of reflectance spectra")
