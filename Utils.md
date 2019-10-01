@@ -46,4 +46,20 @@ wavelength (m) and the absolute temperature (K).
   		B: spectral radiance [W·sr^-1·m^-3]
   
   Source: https://en.wikipedia.org/wiki/Planck%27s_law
+
+help?> Utils.Gaussian
+  Multipeak Gaussian PDF curve.
+  
+    modelg = Gaussian(x, p)
+  
+        x = vector with data of the x-axis
+        p = [[p0], [A1, μ1, σ1], [A2, μ2, σ2],...]
+            p0: offset of the total curve
+            Ai: amplitude of peak i
+            μi: position of peak i (mean or expectation of the distribution)
+            σi: standard deviation of peak i
+            i = 1,...,n
+  
+  Source: https://en.wikipedia.org/wiki/Normal_distribution
 ```
+
