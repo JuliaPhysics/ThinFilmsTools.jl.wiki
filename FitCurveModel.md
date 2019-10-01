@@ -17,7 +17,7 @@ Examples are posted in the following pages, and the full code for them can be ob
 In order to use this module we can invoke as follow:
 
 ```julia
-solution = FitCurveModel(model, x_data, y_data, seed;
+solFC = FitCurveModel(model, x_data, y_data, seed;
                          options=Optim.Options(), alg=SAMIN(),
                          lb=-2.0.*seed, ub=2.0.*seed,
                          σ::Array{T1,1}=ones(length(ydata)))
@@ -74,9 +74,9 @@ The parameters allowed in each model can be found in the [Utils](https://github.
 
 `σ::Array{Float64,1}` sets the standard deviation of the experimental `ydata` to use in the optimisation process.
 
-## Ouput argument
+## Output argument
 
-`solution::FitCurveModel` is a structure returned from the fitting process with the following fields:
+`solFC::FitCurveModel` is a structure returned from the fitting process with the following fields:
 
   * `solution`: Status info from the Optim solver
   * `model`: Symbol with the model used to fit
@@ -84,8 +84,8 @@ The parameters allowed in each model can be found in the [Utils](https://github.
   * `ydata`: y-axis experimental data input
   * `seed`: Initial guess input in the optimisation process
   * `lb`: lower bounds input
-  * `ub`: uper bounds input
+  * `ub`: upper bounds input
   * `ymodel`: Reproduction of the total line shape curve (`ŷ`)
-  * `optParams`: Optimimal parameters found by the optimiser
-
+  * `optParams`: Optimal parameters found by the optimiser
+  * `sigma`: Standard deviation used in the objective function
 
