@@ -60,7 +60,7 @@ The parameters allowed in each model can be found in the [Utils](https://github.
 
 ### Options
 
-`options` is a `Optim.options()` structure from the [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/#user/config/#general-options) package. You can set here the options to run the algorithm, for instance, the number of iterations.
+`options` is an `Optim.options()` structure from the [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/#user/config/#general-options) package. You can set here the options to run the algorithm, for instance, the number of iterations.
 
 ### Algorithm
 
