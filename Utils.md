@@ -10,6 +10,7 @@ julia> Utils.Info()
  
      build_interpolation(X)
      multipleReflections(n)
+     findClosest(x, x0)
      bbRadiation(λ, T)
      wavelength2RGB(λ)
      movingAverage(x, w)
