@@ -1,5 +1,7 @@
 The example here will use a custom-built Gaussian shape line with one and two modes and fit them using the FitCurveModel tool.
 
+The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitBellShapes.jl).
+
 ### Load modules
 ```julia
 using Plots, LaTeXStrings
@@ -22,7 +24,7 @@ seed1 = [[0.0], [15.0, 0.0, sqrt(0.2)]]
 
 ### Generate data
 
-We generate some data using the Gaussian model. For, this we use the same function to model, with some parameters:
+We generate some data using the Gaussian model. For this, we use the same function to model, with some parameters:
 ```julia
 y_data = Utils.Gaussian(x, seed1) .+ randn(len_x)
 ```
@@ -35,6 +37,8 @@ sol = FitCurveModel(:Gaussian, x, y_data, seed1)
 plot(PlotFitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
+
+[]()
 
 ### Gaussian: 2 peaks
 
