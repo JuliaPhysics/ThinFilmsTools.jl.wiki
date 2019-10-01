@@ -74,3 +74,18 @@ The parameters allowed in each model can be found in the [Utils](https://github.
 
 `σ::Array{Float64,1}` sets the standard deviation of the experimental `ydata` to use in the optimisation process.
 
+## Ouput argument
+
+`solution::FitCurveModel` is a structure returned from the fitting process with the following fields:
+
+  * `solution`: Status info from the Optim solver
+  * `model`: Symbol with the model used to fit
+  * `xdata`: x-axis experimental data input
+  * `ydata`: y-axis experimental data input
+  * `seed`: Initial guess input in the optimisation process
+  * `lb`: lower bounds input
+  * `ub`: uper bounds input
+  * `ymodel`: Reproduction of the total line shape curve
+  * `optParams`: Optimimal parameters found by the optimiser
+
+
