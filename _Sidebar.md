@@ -8,6 +8,7 @@
 * [SpaceSolutionEMA](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/SpaceSolutionEMA)
 * [SpectraDB](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/SpectraDB)
 * [Utils](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Utils)
+* [FitCurveModel](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitCurveModel)
 * [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl)
 * [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl)
 * [PlottingTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlottingTools.jl)
