@@ -2,7 +2,7 @@ The example here will use a custom-built [Voigtian](https://en.wikipedia.org/wik
 
 The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitBellShapes.jl).
 
-The fitting procedure with the Voigt profile is considerably heavier, in terms of computation, since involves the evaluation of the [Fadeeva's function](https://en.wikipedia.org/wiki/Faddeeva_function) at each iteration.
+The fitting procedure with the Voigt profile is considerably heavier, in terms of computation, since involves the evaluation of the [Faddeeva's function](https://en.wikipedia.org/wiki/Faddeeva_function) at each iteration.
 
 ### Load modules
 ```julia
