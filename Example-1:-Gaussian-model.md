@@ -15,3 +15,35 @@ x = -10:0.01:10
 len_x = length(x)
 ```
 
+### Gaussian: 1 peak
+```julia
+seed1 = [[0.0], [15.0, 0.0, sqrt(0.2)]]
+```
+
+### Generate data
+
+We generate some data using the Gaussian model. For, this we use the same function to model, with some parameters:
+```julia
+y_data = Utils.Gaussian(x, seed1) .+ randn(len_x)
+```
+
+### Optimise
+
+We run the optimiser and plot the results:
+```julia
+sol = FitCurveModel(:Gaussian, x, y_data, seed1)
+plot(PlotFitSpectrum(), x, y_data, sol.ymodel)
+gui()
+```
+
+### Gaussian: 2 peaks
+
+Now let's try the same thing, but with one more peak:
+```julia
+seed2 = [[1.0], [15.0, -1.0, sqrt(0.2)], [10.0, 1.5, sqrt(0.1)]]
+y_data = Utils.Gaussian(x, seed2) .+ randn(len_x)
+sol = FitCurveModel(:Gaussian, x, y_data, seed2)
+plot(PlotFitSpectrum(), x, y_data, sol.ymodel)
+gui()
+```
+
