@@ -25,7 +25,7 @@ seed1 = [[0.0], # offset
 
 ### Generate data
 
-We generate some data using the Gaussian model. For this, we use the same function to model, with some parameters:
+We generate some data using the Lorentzian model. For this, we use the same function to model, with some parameters:
 ```julia
 y_data = Utils.Lorentzian(x, seed1) .+ randn(len_x)
 ```
