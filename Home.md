@@ -20,11 +20,13 @@ The package includes modules for the calculation of parameters of thin films: [T
 
 The package also contains a number of indices of refraction for different materials in a database [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl) ready to use.
 
+The [FitCurveModel](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitCurveModel) allows fitting the spectral line shapes of different processes using a simple function. It supports three models for an arbitrary number of peaks: Gaussian, Lorentzian and Voigtian.
+
 For the simulation of the index of refraction mixtures, there is also available a database [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) that contains several mixing rules for this.
 
 A bunch of functions and recipes are included ([PlottingTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlottingTools.jl)) for convenience to plot results from FitTMMO1DIsotropic, TMMO1DIsotropic and ThreeOmegaMethod.
 
-Check out the examples also inside each module on the main menu.
+Examples are added inside each of the main functions to describe their functionality.
 
 ### Dependencies
 
