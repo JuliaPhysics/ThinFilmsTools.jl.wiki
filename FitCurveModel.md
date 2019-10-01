@@ -28,4 +28,19 @@ solution = FitCurveModel(model, x_data, y_data, seed;
 
 Be sure that `length(xdata) == length(ydata)`.
 
+### Initial guess
 
+`seed::Array{Array{Float64,1},1}` are the initial guess of the parameters to optimise. Th way to construct this input parameter depends on the number of peaks to fit. For instance, to fit one Gaussian peak we can have:
+```julia
+seed = [[0.0], # offset of the curve
+        [15.0, 0.0, sqrt(0.2)]] # parameters of the Gaussian peak
+```
+
+Now, say you what to fit two Voigtian peaks, you can write:
+```julia
+seed = [[1.0], # offset of the curve
+        [10.0, -1.6, 0.0, 1.53], # parameters of the first Voigtian peak
+        [24.0, 5.0, 0.0, 1.53]]  # parameters of the second Voigtian peak
+```
+
+This way of input allows to determine how many peaks you want to fit. **Remember that the first element of `seed` is the offset**.
