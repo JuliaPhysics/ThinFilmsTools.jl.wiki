@@ -14,3 +14,18 @@ solution = FitCurveModel(model, x_data, y_data, seed;
                          σ::Array{T1,1}=ones(length(ydata)), options=Optim.Options())
 ```
 
+## Input arguments
+
+### Model
+
+`model::Symbol` tells the function which type of model to use for the fitting. There are three models so far that you can check in the Utils module: `:Gaussian`, `:Lorentzian` and `:Voigtian`. Depending on the model you need to pass the right `seed`.
+
+### Data
+
+`x_data::Array{Float64,1}` is the x-axis data of the spectrum. Normally, here you have the wavelength, the frequency or energy, depending on the measurement.
+
+`y_data::Array{Float64,1}` is the y-axis data of the spectrum. It has the same length as `x_data`.
+
+Be sure that `length(xdata) == length(ydata)`.
+
+
