@@ -43,4 +43,7 @@ seed = [[1.0], # offset of the curve
         [24.0, 5.0, 0.0, 1.53]]  # parameters of the second Voigtian peak
 ```
 
-This way of input allows to determine how many peaks you want to fit. **Remember that the first element of `seed` is the offset**.
+This way of input allows determining how many peaks you want to fit. **Remember that the first element of `seed` is the offset**.
+
+The parameters allowed in each model can be found in the [Utils](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Utils) module.
+
