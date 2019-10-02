@@ -1,8 +1,8 @@
-This function computes the solution space for a window range of two parameters, the optical thickness and the porosity. It only works with these two parameters and for a single layer between the incident and emergent media. It is a brute force search over a window of parameters and it could be useful to give an idea of where the minimum could be.
+This function computes the solution space for a window range of two parameters, the optical thickness, and the porosity. It only works with these two parameters and for a single layer between the incident and emergent media. It is a brute force search over a window of parameters and it could be useful to give an idea of where the minimum could be.
 
 The optical thickness is calculated multiplying the index of refraction times the thickness of the layer. Using the optical thickness instead of the geometrical thickness gives better results, especially for visualisation, check the [Example 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-2:-Fit-single-layer-reflectance-spectrum-with-SolutionSpaceEMA).
 
-It uses the `mean(abs2.(Xexp .- X))` as objective function, where `Xexp` and `X` are the experimental and modelled spectra.
+It uses the `mean(abs2.(Xexp .- X))` as the objective function, where `Xexp` and `X` are the experimental and modelled spectra.
 
 ## Usage
 
@@ -34,7 +34,7 @@ where `odi` and `odf` are the lower and upper boundaries of the first parameter,
 
 ### Absolute experimental spectrum
 
-`Xexp:Array{Float64,1}` is the targeted spectrum to fit. Every iteration will compare the theoretical spectrum built up with the index of refraction model and thickness to Xexp.
+`Xexp:Array{Float64,1}` is the targeted spectrum to fit. Every iteration will compare the theoretical spectrum built up with the index of refraction model and thickness to `Xexp`.
 
 If you are fitting a `specType = Reflectance()` then the input Xexp should be a reflectance spectrum, and if it is `specType = Transmittance()`, then the input should be a transmittance spectrum.
 
@@ -42,25 +42,25 @@ This array has as many elements as `beam.λ`, i.e., the spectrum ranges the whol
 
 ### Information of the layers 
 
-The `layers` parameter has the information of the layers involved in the thin-film system. It is columnwise array of three layers. For the SpaceSolutionEMA function, the system must be single layered only: `length(vec(layers)) = 3`. The `typeof` first and third are `LayerTMMO1DIso` while the `typeof` of the second layer is `ModelFit`.
+The `layers` parameter has the information of the layers involved in the thin-film system. It is a column-wise array of three layers. For the SpaceSolutionEMA function, the system must be single-layered only: `length(vec(layers)) = 3`. The `typeof` first and third are `LayerTMMO1DIso` while the `typeof` of the second layer is `ModelFit`.
 
 The `ModelFit` structure will tell the function to fit the parameters of the model for the second layer and not the others.
 
 ### Output arguments
 
-`sol::SpaceSolutionEMA` structure with the following fields:
+`sol::SpaceSolutionEMA` is the solution structure with the following fields:
 
-* `solSpace`: matrix with objective function values for the whole space
+* `solSpace`: The matrix with objective function values for the whole space
 
-* `objfunMin`: minimum value of the objective function found
+* `objfunMin`: The minimum value of the objective function found
 
-* `optOD`: optimum value of optical thickness
+* `optOD`: The optimum value of optical thickness
 
-* `optParams`: optimum value of the other parameter
+* `optParams`: The optimum value of the other parameter
 
-* `optThickness`: optimum value of thickness
+* `optThickness`: The optimum value of the thickness
 
-* `spectrumFit`: optimum spectrum obtained with the optimal parameters
+* `spectrumFit`: The optimum spectrum obtained with the optimal parameters
 
 * `spectrumExp`: experimental spectrum
 
