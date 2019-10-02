@@ -1,4 +1,4 @@
-Simulation of the temperature rise response to the sinusoidal heating excitation through a metallic heater atop a system of thin films multilayer using a matrix formalism. The thermal response is given for a range of frequency which is determined by the electrical current excitation source. We consider a heater placed at the top of the system and a semi-infinite boundary condition on the substrate. For further details see [https://arxiv.org/abs/1811.00571](https://arxiv.org/abs/1811.00571).
+Simulation of the temperature rise response to the sinusoidal heating excitation through a metallic heater atop a system of thin-film multilayer using a matrix formalism. The thermal response is given for a range of frequency which is determined by the electrical current excitation source. We consider a heater placed at the top of the system and a semi-infinite boundary condition on the substrate. For further details see [https://arxiv.org/abs/1811.00571](https://arxiv.org/abs/1811.00571).
 
 ## Main structures
 
@@ -62,13 +62,13 @@ source = Source(p, f)
 
 ### Interface resistances
 
-The method implemented here allows to input the resistances given by the interfaces between layers. `thresistances::Array{Float64,1}` sets the resistance for each interface in units of Kelvin*meter/Watt. The parameter is an `Array` where `length(thresistances) == size(layers,2) - 1`.
+The method implemented here allows us to input the resistances given by the interfaces between layers. `thresistances::Array{Float64,1}` sets the resistance for each interface in units of Kelvin*meter/Watt. The parameter is an `Array` where `length(thresistances) == size(layers,2) - 1`.
 
 ## Optional input argument
 
 ### Integration limit
 
-`int_limit::Float64` sets the upper integration limit for the numerical integration with `QuadGK` package. This is an optional parameter with default value of `1.0e6`.
+`int_limit::Float64` sets the upper integration limit for the numerical integration with `QuadGK` package. This is an optional parameter with a default value of `1.0e6`.
 
 ## Output arguments
 
