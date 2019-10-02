@@ -2,7 +2,7 @@ Welcome to the [ThinFilmsTools.jl](https://github.com/lnacquaroli/ThinFilmsTools
 
 The package provides tools for the design and characterisation of thin films written in Julia.
 
-So far, includes options for thin films optics using a matrix method and thermal properties through the 3-omega technique.
+So far, it includes options for thin-film optics using a matrix method and thermal properties through the 3-omega technique.
 
 ## Installation
 
@@ -22,7 +22,7 @@ The package also contains a number of indices of refraction for different materi
 
 For the simulation of the index of refraction mixtures, there is also available a database [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) that contains several mixing rules for this.
 
-The [FitCurveModel](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitCurveModel) allows fitting the spectral line shapes of different processes using a simple function. It supports three models for an arbitrary number of peaks: Gaussian, Lorentzian and Voigtian.
+The [FitCurveModel](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitCurveModel) allows fitting the spectral line shapes of different processes using a simple function. It supports three models for an arbitrary number of peaks: Gaussian, Lorentzian, and Voigtian.
 
 A bunch of functions and recipes are included ([PlottingTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlottingTools.jl)) for convenience to plot results from FitTMMO1DIsotropic, TMMO1DIsotropic and ThreeOmegaMethod.
 
@@ -39,7 +39,7 @@ ThinFilmsTools.jl depends on the following (non-in-Base) packages:
  * [QuadGK.jl](https://github.com/JuliaMath/QuadGK.jl)
  * [Interpolations.jl](https://github.com/JuliaMath/Interpolations.jl)
 
-## Other projects I like
+## Other great projects
 
  * [ChemometricsTools.jl](https://github.com/caseykneale/ChemometricsTools.jl)
  * [GPlot.jl](https://github.com/tlienart/GPlot.jl)
