@@ -1,4 +1,4 @@
-This module provides a collection of experimental spectra of reflection and transmission used in the examples.
+This module provides a collection of experimental reflection and transmission spectra used in the examples.
 
 ## Usage
 
@@ -36,8 +36,8 @@ Interpolates for a valid input wavelength range.
   		R: reflectance
 
 help?> SpectraDB.HafniaSpectrum
-  Absolute experimental transmitance spectrum of a hafnium oxide
-thin film on a fused silica UV substrate. Interpolates for a valid
+  Absolute experimental transmittance spectrum of hafnium oxide
+thin-film on a fused silica UV substrate. Interpolates for a valid
 input wavelength range.
   
   	T = HafniaSpectrum(λ)
