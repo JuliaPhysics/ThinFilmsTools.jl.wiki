@@ -1,4 +1,4 @@
-This small function is exported by the module to calculate the theoretical reflectance or transmittance **of an interface between two media**, given the indices of refraction of the incident and emergent media.
+This small function is exported by the module to calculate the theoretical reflectance or transmittance spectrum **of an interface between two media**, given the indices of refraction of the incident and emergent media.
 
 ## Usage
 
