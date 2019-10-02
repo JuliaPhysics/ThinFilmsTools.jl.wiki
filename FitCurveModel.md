@@ -39,7 +39,7 @@ Be sure that `length(xdata) == length(ydata)`.
 
 ### Initial guess
 
-`seed::Array{Array{Float64,1},1}` are the initial guess of the parameters to optimise. Th way to construct this input parameter depends on the number of peaks to fit. For instance, to fit one Gaussian peak we can have:
+`seed::Array{Array{Float64,1},1}` are the initial guess of the parameters to optimise. The way to construct this input parameter depends on the number of peaks to fit. For instance, to fit one Gaussian peak we can have:
 ```julia
 seed = [[0.0], # offset of the curve
         [15.0, 0.0, sqrt(0.2)]] # parameters of the Gaussian peak
@@ -74,18 +74,18 @@ The parameters allowed in each model can be found in the [Utils](https://github.
 
 `σ::Array{Float64,1}` sets the standard deviation of the experimental `ydata` to use in the optimisation process.
 
-## Output argument
+## Output arguments
 
 `solFC::FitCurveModel` is a structure returned from the fitting process with the following fields:
 
-  * `solution`: Status info from the Optim solver
-  * `model`: Symbol with the model used to fit
+  * `solution`: The status info from the Optim solver
+  * `model`: Symbol with the model used in the fitting procedure
   * `xdata`: x-axis experimental data input
   * `ydata`: y-axis experimental data input
   * `seed`: Initial guess input in the optimisation process
-  * `lb`: lower bounds input
-  * `ub`: upper bounds input
-  * `ymodel`: Reproduction of the total line shape curve (`ymodel`)
-  * `optParams`: Optimal parameters found by the optimiser
-  * `sigma`: Standard deviation used in the objective function
+  * `lb`: The lower bounds input
+  * `ub`: The upper bounds input
+  * `ymodel`: The final reproduction of the total line shape curve (`ymodel`)
+  * `optParams`: The optimal parameters found by the optimiser
+  * `sigma`: The standard deviation used in the objective function
 
