@@ -1,4 +1,4 @@
-This module contains a bunch of functions and recipes for convenience to plot results from [TMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic), [FitTMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMO1DIsotropic) and [ThreeOmegaMethod](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod).
+This module contains a bunch of functions and recipes for convenience to plot results from [TMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic), [FitTMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMO1DIsotropic) and [ThreeOmegaMethod](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod). It can also serve for solutions from [FitCurveModel](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitCurveModel).
 
 This is an optional module that exports functions for convenience, otherwise, you can use your own. All the functions and recipes are based on [Plots.jl](https://github.com/JuliaPlots/Plots.jl) so you need to load Plots when invoking the PlottingTools.jl recipes and functions. To install `Plots`, type:
 
@@ -27,7 +27,7 @@ If you don't feel like using the PlottingTools.jl, you can load the plotting lib
 
 ### TMMO1DIsotropic
 
-The options to plot the results from `TMMO1DIsotropic` are more numerous given the amount of results obtained from running this method.
+The options to plot the results from `TMMO1DIsotropic` are more numerous given the number of results obtained from running this method.
 
 #### Plot spectra 1D for wavelengths
 
@@ -53,7 +53,7 @@ where `θ` is the array of angles of incidence, and `S` is the array of spectra.
 
 #### Plot spectra 2D for wavelengths and angles of incidence
 
-When you calculate the spectra for both parameters, you can use this recipe to plot the spectra (reflectance, transmittance and absorbance) for λ and θ.
+When you calculate the spectra for both parameters, you can use this recipe to plot the spectra (reflectance, transmittance, and absorbance) for λ and θ.
 
 ```julia
 plot(TMMOplotSpectra2D(), λ, θ, S; num_levels=80, s=(640,480))
@@ -102,7 +102,7 @@ Plots the photonic dispersion of a binary perfect photonic crystal, using the in
 TMMOplotdispersion(solution; s=(640,480))
 ```
 
-This plot also draw the light line and the range to midrange ratio as described [here](https://science.sciencemag.org/content/282/5394/1679).
+This plot also draws the light line and the range to mid-range ratio as described [here](https://science.sciencemag.org/content/282/5394/1679).
 
 ### FitTMMO1DIsotropic
 
