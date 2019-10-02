@@ -1,4 +1,4 @@
-This module wraps some functions used inside the ThinFilmsTools.jl module and that sometimes are useful to have at hand.
+This module wraps some useful functions used inside the ThinFilmsTools.jl module.
 
 ## Usage
 
@@ -49,7 +49,7 @@ wavelength (m) and the absolute temperature (K).
   Source: https://en.wikipedia.org/wiki/Planck%27s_law
 
 help?> Utils.Gaussian
-  Multipeak Gaussian PDF curve.
+  Multi peak Gaussian PDF curve.
   
     modelg = Gaussian(x, p)
   
@@ -57,7 +57,7 @@ help?> Utils.Gaussian
         p = [[p0], [A1, μ1, σ1], [A2, μ2, σ2],...]
             p0: offset of the total curve
             Ai: amplitude of peak i
-            μi: position of peak i (mean or expectation of the distribution)
+            μi: the position of peak i (mean or expectation of the distribution)
             σi: standard deviation of peak i
             i = 1,...,n
   
