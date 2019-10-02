@@ -29,7 +29,7 @@ And to see the details, write:
 ```julia
 help?> RIdb.aluminum
 
-  Returns the index of refraction of aluminum in complex format
+  Returns the index of refraction of aluminum in the complex format
   for a given range of wavelengths in nm.
       N = aluminum(λ)
   Input args:
