@@ -71,15 +71,15 @@ By default, the code assigns to the reference wavelength the average of the wave
 
 ### Number of layers division for EMF calculation
 
-`h::Int64` set the number of sub-layers the script will use to divide each layer defined in `layers` to calculate the EMF. If you set `emfflag=true`, then you might want to set this to, say `10`, to better visualise the field distribution. You can think as to have more resolution when increasing `h`. The default value is `10`. If `emfflag=false`, then `h` is neglected. Increasing the value of `h` comes with a higher computing cost.
+`h::Int64` set the number of sub-layers the script will use to divide each layer defined in `layers` to calculate the EMF. If you set `emfflag=true`, then you might want to set this to, say `10`, to better visualize the field distribution. The default value is `10`. If `emfflag=false`, then `h` is neglected. Increasing the value of `h` comes with a higher computing cost.
 
 ### Photonic bandgap flag
 
-`pbgflag::Bool` indicates whether to calculate or not the photonic dispersion. It is only useful when computing photonic crystals whithout defects, i.e., when computing binary periodic systems that alternate two different refractive indexes. By default `pbgflag=false`. Notice that when `λ0 ∉ λ` the `pbgflag` is set to `false`.
+`pbgflag::Bool` indicates whether to calculate or not the photonic dispersion. It is only useful when computing photonic crystals without defects, i.e., when computing binary periodic systems that alternate two different refractive indexes. By default `pbgflag=false`. Notice that when `λ0 ∉ λ` the `pbgflag` is set to `false`.
 
 ## Output arguments
 
-`solution` contains all the information regarding the calculations of the desired parameters. The reflectance and transmittance spectra are calculated by default since is the base of what `TMMO1DIsotropic` does. The other parameters, except the photonic dispersion. Maybe in the future we can add this flag as well, to only compute the photonic dispersion instead of the whole spectra as well.
+`solution` contains all the information regarding the calculations of the desired parameters. The reflectance and transmittance spectra are calculated by default since is the base of what `TMMO1DIsotropic` does. The other parameters, except the photonic dispersion. Maybe in the future, we can add this flag as well, to only compute the photonic dispersion instead of the whole spectra as well.
 
 ### `solution` in details
 
