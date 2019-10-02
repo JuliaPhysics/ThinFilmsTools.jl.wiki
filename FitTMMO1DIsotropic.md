@@ -1,4 +1,4 @@
-This function is used in the fitting procedure and others. The fitting procedure fits a reflection or transmission spectrum of a thin film system using the [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/) package. The idea is to fit an input spectrum (usually an experimental spectrum) to a theoretical one based on an index of refraction model.
+This function is used in the fitting procedure, to fit a reflection or transmission spectrum of a thin-film system using the [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/) package. The idea is to fit an input spectrum (usually an experimental spectrum) to a theoretical one based on an index of refraction model.
 
 The theory behind it is the same as the one developed for [TMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic), as it uses the same functions. The idea of the package is to help with the construction of the system of interest and perform the optimisation of the thickness and the parameters of the index of refraction model. The models used here available within the [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) module.
 
@@ -99,7 +99,7 @@ The ModelFit structure will tell the function to fit the parameters of the model
 
 ### Standard deviation of the spectrum
 
-`σ::Array{Float64,1}` contains the standard deviation of the spectrum for each wavelength. This is used in the objective function. It uses the `mean(abs2.(Xexp .- X)./σ)` as objective function, where `Xexp` and `X` are the experimental and modelled spectra. It defaults to a vector of ones when nothing is input.
+`σ::Array{Float64,1}` contains the standard deviation of the spectrum for each wavelength. This is used in the objective function. It uses the `mean(abs2.(Xexp .- X)./σ)` as an objective function, where `Xexp` and `X` are the experimental and modelled spectra. It defaults to a vector of ones when nothing is input.
 
 ### Optim.jl options
 
@@ -114,9 +114,9 @@ Check [here](https://julianlsolvers.github.io/Optim.jl/stable/#user/config/) for
 
 ### Optimisation algorithm
 
-Since the optimisation of the thin film systems is different each time and for each system, using a gradient algorithm is more complicated to use. You can use the gradient using the numerical differentiation by it will take a long time. Another option is to calculate the gradient using [Zygote.jl](https://github.com/FluxML/Zygote.jl), but for now we will stick to gradient-free options.
+Since the optimisation of the thin film systems is different each time and for each system, using a gradient algorithm is more complicated to use. You can use the gradient using the numerical differentiation by it will take a long time. Another option is to calculate the gradient using [Zygote.jl](https://github.com/FluxML/Zygote.jl), but for now, we will stick to gradient-free options.
 
-`alg` contains the optimisation algorithm as defined by Optim.jl. By default uses `alg = SAMIN()`, which is the simulated annealing algorithm with bounds. More information (here)[https://julianlsolvers.github.io/Optim.jl/stable/#algo/samin/]. The other optimsation algorithm supported by the fitting procedure is the `alg = NelderMead()`, also avaible in Optim.jl. More information [here](https://julianlsolvers.github.io/Optim.jl/stable/#algo/nelder_mead/).
+`alg` contains the optimisation algorithm as defined by Optim.jl. By default uses `alg = SAMIN()`, which is the simulated annealing algorithm with bounds. More information (here)[https://julianlsolvers.github.io/Optim.jl/stable/#algo/samin/]. The other optimsation algorithm supported by the fitting procedure is the `alg = NelderMead()`, also available in Optim.jl. More information [here](https://julianlsolvers.github.io/Optim.jl/stable/#algo/nelder_mead/).
 
 Every specific option as defined in Optim.jl for the chosen algorithm can be passed as well. For example, `alg = SAMIN(rt = 0.1)`.
 
@@ -130,15 +130,15 @@ Every specific option as defined in Optim.jl for the chosen algorithm can be pas
 
 The reason for `arrange` to exists lies in two other custom options to fit a thin film structure: Distributed Bragg Reflectors, with `arrange = DBR()` and Fabry-Perot (microcavities), with `arrange = MC1d()`. For these two options, the module allows creating, using only two `ModelFit` layers, a multilayer binary system (with two indices of refraction) with DBR or MC configuration. Check the examples for more details on how to do this. The MC configuration only works with a single defect splitting the whole DBR into two.
 
-There are two more options when fitting a DBR or a FP microcavity, that allows the thickness to slightly decrease over the entire multilayer structure. Sometimes, the fabrication processes, especially, the top-down ones, tend to produce thineer layers as one digs deep enough into the substrate or bulk material. This way, the thickness of each layer as you go inside the substrate usually decreases. There is an extra option to fit a parameter `α` that will squeeze the thicknesses of each layer with a linear decay. When using this option, you need to specify either `arrange = DBRAlpha()` or `arrange = MC1dAlpha()`. If you use any of this, you need to provide a `seed` with another element, that will be the `α`. Check the example [Photonic crystal Alpha](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Photonic-crystal-Alpha) and [Fabry-Perot Microcavity Alpha](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Microcavity-Alpha) to see how it works.
+There are two more options when fitting a DBR or an FP microcavity, that allows the thickness to slightly decreasing over the entire multilayer structure. Sometimes, the fabrication processes, especially, the top-down ones, tend to produce thinner layers as one digs deep enough into the substrate or bulk material. This way, the thickness of each layer as you go inside the substrate usually decreases. There is an extra option to fit a parameter `α` that will squeeze the thicknesses of each layer with a linear decay. When using this option, you need to specify either `arrange = DBRAlpha()` or `arrange = MC1dAlpha()`. If you use any of this, you need to provide a `seed` with another element, that will be the `α`. Check the example [Photonic crystal Alpha](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Photonic-crystal-Alpha) and [Fabry-Perot Microcavity Alpha](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Microcavity-Alpha) to see how it works.
 
 ### Periods of the multilayer configuration
 
-The `arrange` parameter serves to tell the program which type of multilayer configuration you want to fit. The are two options as mentioned above, that basically alternates two different indices of refraction to form a DBR or a FP microcavity.
+The `arrange` parameter serves to tell the program which type of multilayer configuration you want to fit. There are two options as mentioned above, that basically alternates two different indices of refraction to form a DBR or an FP microcavity.
 
-When `arrange = DBR()` or `DBRAlpha()` you need to set the period of the photonic crystal, i.e., how many times the two indices of refraction repeats throughout the structure. This is done by setting the optional argument `L`. If the photonic crystal is composed by repeating 5 times the two indices, then `L = [5]`. You need to wrapped it as an array.
+When `arrange = DBR()` or `DBRAlpha()` you need to set the period of the photonic crystal, i.e., how many times the two indices of refraction repeats throughout the structure. This is done by setting the optional argument `L`. If the photonic crystal is composed by repeating 5 times the two indices, then `L = [5]`. You need to wrap it as an array.
 
-The same thing works when seeting `arrange = MC1d()` or `MC1dAlpha()`. Here, bsesides the `L` parameter, you need to set the size of the defect, i.e., the number of times the layer that separates the DBR is repeated. This is done by setting the optional argument `Ld`. For instance, if you have a Fabry-Perot microcavity, which alternates 10 times the two layers, and they are split with a layer with a defect of size 5, then you set: `L = [10], Ld = [5]`.
+The same thing works when setting `arrange = MC1d()` or `MC1dAlpha()`. Here, besides the `L` parameter, you need to set the size of the defect, i.e., the number of times the layer that separates the DBR is repeated. This is done by setting the optional argument `Ld`. For instance, if you have a Fabry-Perot microcavity, which alternates 10 times the two layers, and they are split with a layer with a defect of size 5, then you set: `L = [10], Ld = [5]`.
 
 Remember that you do not count the incident and emergent media.
 
