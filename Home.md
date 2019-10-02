@@ -38,3 +38,9 @@ ThinFilmsTools.jl depends on the following (non-in-Base) packages:
  * [Optim.jl](https://github.com/JuliaNLSolvers/Optim.jl/)
  * [QuadGK.jl](https://github.com/JuliaMath/QuadGK.jl)
  * [Interpolations.jl](https://github.com/JuliaMath/Interpolations.jl)
+
+## Other projects I like
+
+ * [ChemometricsTools.jl](https://github.com/caseykneale/ChemometricsTools.jl)
+ * [GPlot.jl](https://github.com/tlienart/GPlot.jl)
+ * [ABCDBeamTrace.jl](https://github.com/ngedwin98/ABCDBeamTrace.jl)
