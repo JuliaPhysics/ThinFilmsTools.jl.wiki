@@ -102,7 +102,8 @@ gui()
 The refractive index profile
 
 ```julia
-TMMOplotNprofile(sol)
+plot(TMMOplotNprofile(), sol)
+gui()
 ```
 
 ![Example 7: OM](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/omnidirectionalMirror-jl/Nprofile.png "Example 7: OM, Nprofile")
@@ -110,7 +111,8 @@ TMMOplotNprofile(sol)
 And the photonic dispersion
 
 ```julia
-TMMOplotdispersion(sol)
+plot(TMMOPlotDispersion2Dalt(), sol.Bloch)
+gui()
 ```
 
-![Example 7: OM](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/omnidirectionalMirror-jl/Bloch.png "Example 7: OM, Dispersion")
+![Example 7: OM](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/omnidirectionalMirror-jl/Dispersion2d_alt.png "Example 7: OM, Dispersion")
