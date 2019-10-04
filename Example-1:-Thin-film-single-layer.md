@@ -12,7 +12,7 @@ using ThinFilmsTools
 ```
 
 ### Define the parameters of the beam
-The first thing to do is to define the parameters for the beam or the incident light to the structure, by setting the wavelength range (nanometers) and the angle of incidence. The `λ0` parameter is the reference wavelength. Note that the angle of incidence must be wrapped into a vector. We set it to normal incidence.
+The first thing to do is to define the parameters for the beam (the incident light to the structure), by setting the wavelength range (nanometers) and the angle of incidence. The `λ0` parameter is the reference wavelength. Note that the angle of incidence must be wrapped into a vector. We set it to normal incidence.
 
 ```julia
 λi = 400 # intial wavelength [nm]
@@ -37,7 +37,7 @@ layers = [LayerTMMO1DIso(RIdb.air(beam.λ)),
 λ0 = 700.
 ```
 
-### Call main script
+### Call the main script
 After defining the parameters we call the main function for it `TMMO1DIsotropic` and store the results in `sol`:
 
 ```julia
@@ -60,8 +60,9 @@ gui()
 And to plot the profile of indexes of refraction inside the structure:
 
 ```julia
-TMMOplotNprofile(sol;)
+plot(TMMOplotNprofile(), sol)
+gui()
 ```
 ![Example 1: Single layer](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/singleLayer-jl/Nprofile.png "Example 1: Single layer, Index of refraction profile")
 
-This last plot is useful to see the indexes of refraction, at the reference wavelength, across the structure. The light strike the system from the left to the right, being the incident medium the leftmost one and the substrate the rightmost one.
+This last plot is useful to see the indexes of refraction, at the reference wavelength, across the structure. The light strikes the system from the left to the right, being the incident medium the leftmost one and the substrate the rightmost one.
