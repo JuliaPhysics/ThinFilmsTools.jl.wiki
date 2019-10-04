@@ -1,4 +1,4 @@
-We will compute the spectral behavior of a periodic binary thin-film multilayer with a defect placed in the middle. The defect is defined as a layer with certain index of refraction, equal to one of the two layers, with different thickness. This type of structure is called Fabry-Perot interferometer (FPI) or also microcavities (MC). The example was taken from [Sensors and Actuators B 149 (2010) 189-193](https://www.sciencedirect.com/science/article/pii/S0925400510004739).
+We will compute the spectral behavior of a periodic binary thin-film multilayer with a defect placed in the middle. The defect is defined as a layer with certain index of refraction, equal to one of the two layers, with different thicknesses. This type of structure is called Fabry-Perot interferometer (FPI) or also microcavities (MC). The example was taken from [Sensors and Actuators B 149 (2010) 189-193](https://www.sciencedirect.com/science/article/pii/S0925400510004739).
 
 The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fabryPerot.jl).
 
@@ -22,7 +22,7 @@ beam = PlaneWave(λ, θ)
 
 ### Build up the layers
 
-The way is constructed, the defect has to be written one by one. Here, we define a defect layer with ten times the optical thickness of the layer 1. To do this, we write down `l1` ten times by concatenating the left-side mirror with the defect using `repeat([l1], 1, 10)` and the right-side mirror. The `repeat([l1], 1, 10)` conveniently allows to repeat the `l1` the number of times we want.
+The way is constructed, the defect has to be written one by one. Here, we define a defect layer with ten times the optical thickness of layer 1. To do this, we write down `l1` ten times by concatenating the left-side mirror with the defect using `repeat([l1], 1, 10)` and the right-side mirror. The `repeat([l1], 1, 10)` conveniently allows repeating the `l1` the number of times we want.
 
 ```julia
 l0 = LayerTMMO1DIso(RIdb.air(beam.λ))
@@ -53,10 +53,12 @@ plot(TMMOplotSpectra1D(),
      yaxis=("Transmittance", (0.,1.0)));
 gui()
 
-plot(TMMOplotEMF2D(), sol.Beam.λ, sol.Misc.ℓ, sol.Field.emfp[:,1,:])
+plot(TMMOplotEMF2D(),
+     sol.Beam.λ, sol.Misc.ℓ, sol.Field.emfp[:,1,:])
 gui()
 
-TMMOplotNprofile(sol)
+plot(TMMOPlotNprofile(), sol)
+gui()
 ```
 
 ![Example 8: FPI](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fabryPerot-jl/Spectra.png "Example 3: FPI, Spectra")
