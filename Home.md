@@ -40,7 +40,7 @@ ThinFilmsTools.jl depends on the following (non-in-Base) packages:
  * [QuadGK.jl](https://github.com/JuliaMath/QuadGK.jl)
  * [Interpolations.jl](https://github.com/JuliaMath/Interpolations.jl)
 
-## Other great projects
+## Other interesting projects
 
  * [ChemometricsTools.jl](https://github.com/caseykneale/ChemometricsTools.jl)
  * [GPlot.jl](https://github.com/tlienart/GPlot.jl)
