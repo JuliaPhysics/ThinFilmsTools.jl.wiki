@@ -31,7 +31,7 @@ Here, we notice that `λ` is outside the range, but instead of specifying the `n
 ```julia
 layers = [ LayerTMMO1DIso(RIdb.dummy(beam.λ, 1., 0.)),
            LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.5, 0.); d=10.),
-           LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.5, 0.)) ]
+           LayerTMMOor1DIso(RIdb.dummy(beam.λ, 1.5, 0.)) ]
 ```
 
 ### Reference wavelength
@@ -40,12 +40,12 @@ layers = [ LayerTMMO1DIso(RIdb.dummy(beam.λ, 1., 0.)),
 λ0 = 510.0
 ```
 
-### Call main script
+### Call the main script
 
 After defining the parameters we call the main function for it `TMMO1DIsotropic` and store the results in sol:
 
 ```julia
-sol = TMMO1DIsotropic(beam, layers; λ0=λ0)
+sol = TMMO1DIsotropic(beam, layers; λ0=λ0)the
 ```
 
 ### Optional examples to plot results
@@ -68,9 +68,10 @@ gui()
 And we plot the refractive index profile
 
 ```julia
-TMMOplotNprofile(sol)
+plot(TMMOplotNprofile(), sol)
+gui()
 ```
 
 ![Example 2: Brewster](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/brewsterAngle-jl/Nprofile.png "Example 2: Brewster's angle, Nprofile")
 
-Where we can see the last two layers having the same index of refraction, but different thicknesses, since the last one is the substrate, treated as semi-infinite medium.
+Where we can see the last two layers having the same index of refraction, but different thicknesses, since the last one is the substrate, treated as a semi-infinite medium.
