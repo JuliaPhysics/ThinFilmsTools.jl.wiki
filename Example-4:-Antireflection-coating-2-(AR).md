@@ -22,7 +22,7 @@ beam = PlaneWave(λ, θ)
 
 ### Build up the layers
 
-We have two different systems of AR with active layers being tantalum oxide and  yttrium oxide , respectively. Here we explicitly defined the thicknesses as quarter and half-wavelength.
+We have two different systems of AR with active layers being tantalum oxide and yttrium oxide, respectively. Here we explicitly defined the thicknesses as quarter and half-wavelength.
 
 ```julia
 layers1 = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
@@ -44,7 +44,7 @@ We set the reference wavelength to be 509.8 nm, so the thickness is calculated a
 λ0 = 509.8
 ```
 
-### Call main script
+### Call the main script
 
 We solve for the two systems:
 
@@ -72,10 +72,15 @@ gui()
 And the indices profiles as well, for tantala and yttria, respectively:
 
 ```julia
-TMMOplotNprofile(sol1;)
-TMMOplotNprofile(sol2;)
+plot(TMMOplotNprofile(), sol1)
+gui()
 ```
 
 ![Example 4: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoatingMacleod-jl/Nprofile_1.png "Example 4: AR Coating, Nprofile 1")
+
+```julia
+plot(TMMOplotNprofile(), sol2)
+gui()
+```
 
 ![Example 4: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoatingMacleod-jl/Nprofile_2.png "Example 4: AR Coating, Nprofile 2")
