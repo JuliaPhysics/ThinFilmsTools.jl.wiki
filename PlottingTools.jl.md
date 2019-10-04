@@ -1,6 +1,6 @@
 This module contains a bunch of functions and recipes for convenience to plot results from [TMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic), [FitTMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMO1DIsotropic) and [ThreeOmegaMethod](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod). It can also serve for solutions from [FitCurveModel](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitCurveModel).
 
-This is an optional module that exports functions for convenience, otherwise, you can use your own. All the recipes are based on [RecipesBase.jl](https://github.com/JuliaPlots/RecipesBase.jl) so you need to load `Plots` when using any of the functions as below. To install `Plots`, type:
+This is an optional module that exports functions for convenience, otherwise, you can use your own. All the recipes are based on [RecipesBase.jl](https://github.com/JuliaPlots/RecipesBase.jl) so you need to load [Plots.jl]((https://github.com/JuliaPlots/Plots.jl)) when using any of the functions as below. To install `Plots`, type:
 
 ```julia
 julia> ]
