@@ -32,7 +32,8 @@ Examples are added inside each of the main functions to describe their functiona
 
 ThinFilmsTools.jl depends on the following (non-in-Base) packages:
 
- * [Plots.jl](https://github.com/JuliaPlots/Plots.jl)
+ * [RecipesBase.jl](https://github.com/JuliaPlots/RecipesBase.jl)
+ * [Plots.jl](https://github.com/JuliaPlots/Plots.jl) - This is not a direct dependency, but if you plan to use the recipes from PlottingTools.jl you will have to install Plots.jl as well.
    * Plots.jl needs a backend to work, usually [GR.jl](https://github.com/jheinen/GR.jl) or [PyPlot.jl](https://github.com/JuliaPy/PyPlot.jl) work just fine.
  * [LaTeXStrings.jl](https://github.com/stevengj/LaTeXStrings.jl)
  * [Optim.jl](https://github.com/JuliaNLSolvers/Optim.jl/)
