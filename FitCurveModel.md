@@ -18,9 +18,9 @@ In order to use this module we can invoke as follow:
 
 ```julia
 solFC = FitCurveModel(model, x_data, y_data, seed;
-                         options=Optim.Options(), alg=SAMIN(),
-                         lb=-2.0.*seed, ub=2.0.*seed,
-                         σ::Array{T1,1}=ones(length(ydata)))
+                      options=Optim.Options(), alg=SAMIN(),
+                      lb=-2.0.*seed, ub=2.0.*seed,
+                      σ::Array{T1,1}=ones(length(ydata)))
 ```
 
 ## Input arguments
