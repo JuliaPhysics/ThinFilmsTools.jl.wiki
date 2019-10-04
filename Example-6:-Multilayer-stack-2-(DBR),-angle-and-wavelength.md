@@ -93,7 +93,8 @@ gui()
 Plot the refractive index profile
 
 ```julia
-TMMOplotNprofile(sol)
+plot(TMMOPlotNprofile(), sol; plotemf=true)
+gui()
 ```
 
 ![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/Nprofile.png "Example 6: DBR 2, Nprofile")
@@ -104,7 +105,18 @@ TMMOplotNprofile(sol)
 And at last the photonic dispersion:
 
 ```julia
-TMMOplotdispersion(sol)
+plot(TMMOPlotDispersion2D(), sol.Bloch; wave=:p)
+gui()
+
+plot(TMMOPlotDispersion2D(), sol.Bloch; wave=:s)
+gui()
+
+plot(TMMOPlotDispersion2Dalt(), sol.Bloch)
+gui()
 ```
 
-![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/Dispersion.png "Example 6: DBR 2, Dispersion")
+![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/Dispersion_2d.png "Example 6: DBR 2, Dispersion p")
+
+![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/Dispersion_2d_s.png "Example 6: DBR 2, Dispersion s")
+
+![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/Dispersion_2d_alt.png "Example 6: DBR 2, Dispersion both")
