@@ -7,7 +7,7 @@ The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTo
 ```julia
 using ThinFilmsTools
 using Plots
-pyplot(reuse=false, grid=true, size=(640,480))
+pyplot()
 ```
 
 ### Input data
@@ -50,7 +50,7 @@ sol = ThreeOmegaMethod(layers, hgeometry, source, thresistances)
 ### Plot results
 
 ```julia
-plot(TOMplot(), sol)
+plot(TOMPlot(), sol)
 gui()
 ```
 
