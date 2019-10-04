@@ -69,8 +69,9 @@ And to plot the profile of indexes of refraction inside the structure:
 
 
 ```julia
-TMMOplotNprofile(sol;)
+plot(TMMOplotNprofile(), sol)
+gui()
 ```
 ![Example 3: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoating-jl/Nprofile.png "Example 3: AR Coating, Index of refraction profile")
 
-The light strike the system from the left to the right, being the incident medium the leftmost one and the substrate the rightmost one.
+The light strikes the system from the left to the right, being the incident medium the leftmost one and the substrate the rightmost one.
