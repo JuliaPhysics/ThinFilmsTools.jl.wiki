@@ -1,6 +1,6 @@
 This module contains a bunch of functions and recipes for convenience to plot results from [TMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1DIsotropic), [FitTMMO1DIsotropic](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMO1DIsotropic) and [ThreeOmegaMethod](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmegaMethod). It can also serve for solutions from [FitCurveModel](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitCurveModel).
 
-This is an optional module that exports functions for convenience, otherwise, you can use your own. All the functions and recipes are based on [Plots.jl](https://github.com/JuliaPlots/Plots.jl) so you need to load Plots when invoking the PlottingTools.jl recipes and functions. To install `Plots`, type:
+This is an optional module that exports functions for convenience, otherwise, you can use your own. All the recipes are based on [RecipesBase.jl](https://github.com/JuliaPlots/RecipesBase.jl) so you need to load `Plots` when using any of the functions as below. To install `Plots`, type:
 
 ```julia
 julia> ]
@@ -87,22 +87,46 @@ gui()
 Plot the indices of refraction at certain wavelength (default to λ0) and angle of incidence (default to θ[1]) of a multilayer structure computed from `TMMO1DIsotropic`.
 
 ```julia
-TMMOplotNprofile(solution;
-                 wave=:b, λ=solution.Beam.λ0, θ=solution.Beam.θ[1],
-                 s=(640,480))
+plot(TMMOPlotNprofile(), solution;
+     plotemf=false, wave=:b, λ=[solution.Misc.λ0],
+     θ=[solution.Beam.θ[1]], s=(640,480))
+gui()
 ```
 
-If the EMF was also calculated, `emfflag=true`, then a second plot shows the EMF overlapping the profile of indices of refraction across the multilayer. This is useful to see the field distribution inside the structure. Here, you can pass the optional parameter `wave=:p` for p/TM-wave, or `wave=:s` for the s/TE-wave of the EMF to overlap. By default `wave=:b`, plots both types of polarisation.
+If the EMF was also calculated, you can pass `plotemf=true`, then a second plot shows the EMF overlapping the profile of indices of refraction across the multilayer. This is useful to see the field distribution inside the structure. Here, you can pass the optional parameter `wave=:p` for p/TM-wave, or `wave=:s` for the s/TE-wave of the EMF to overlap. By default `wave=:b`, plots both types of polarisation.
 
 #### Photonic dispersion
 
-Plots the photonic dispersion of a binary perfect photonic crystal, using the indices of refraction and the thicknesses of the two different layers of the structure.
+Plots the photonic dispersion of a binary perfect photonic crystal, using the indices of refraction and the thicknesses of the two different layers of the structure. For this type of plot there exist several recipes depending on the dimension of the Bloch wavevector.
+
+**1D option**
+
+This is used when you computed the photonic dispersion using a range of wavelengths and one angle of incidence.
 
 ```julia
-TMMOplotdispersion(solution; s=(640,480))
+plot(TMMOPlotDispersion1D(), solution.Bloch; kpart=:real, wave=:p, s=(640,480))
+gui()
+
+plot(TMMOPlotDispersion1Dimre(), solution.Bloch; wave=:p, s=(640,480))
+gui()
+
+plot(TMMOPlotDispersion1Dalt(), solution.Bloch; kpart=:real, s=(640,480))
+gui()
 ```
 
-This plot also draws the light line and the range to mid-range ratio as described [here](https://science.sciencemag.org/content/282/5394/1679).
+**2D option**
+
+This is used when you computed the photonic dispersion using a range of wavelengths and a range of angles of incidence.
+
+```julia
+plot(TMMOPlotDispersion2D(), solution.Bloch; wave=:p, s=(640,480), num_levels=90)
+gui()
+
+plot(TMMOPlotDispersion2Dalt(), solution.Bloch; s=(640,480), num_levels=90)
+gui()
+```
+
+These plots also draw the light line and the range to mid-range ratio as described [here](https://science.sciencemag.org/content/282/5394/1679).
 
 ### FitTMMO1DIsotropic
 
@@ -126,7 +150,7 @@ gui()
 The results from `ThreeOmegaMethod` are quite simple and the recipe to plot them can be invoked as follow:
 
 ```julia
-plot(TOMplot(), solution; s=(640,480))
+plot(TOMPlot(), solution; s=(640,480))
 gui()
 ```
 
