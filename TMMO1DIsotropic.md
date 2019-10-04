@@ -125,7 +125,7 @@ By default, the code assigns to the reference wavelength the average of the wave
 
 * `Λ::Float64`: Period of a periodic structure. Adds two different thicknesses in a binary periodic multilayer, without considering the incident and emergent media.
 
-* `ωl::Float64` and `ωh::Float64`: Mid-range frequencies in a binary periodic photonic crystal.
+* `ωl::Float64` and `ωh::Float64`: Range to mid-range ratios as described [here]( https://science.sciencemag.org/content/282/5394/1679) for a binary periodic photonic crystal.
 
 * `qz::Array{Float64}`: Parallel wavevector use to plot the photonic dispersion in 2D.
 
