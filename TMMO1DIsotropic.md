@@ -125,6 +125,10 @@ By default, the code assigns to the reference wavelength the average of the wave
 
 * `Λ::Float64`: Period of a periodic structure. Adds two different thicknesses in a binary periodic multilayer, without considering the incident and emergent media.
 
+* `ωl::Float64` and `ωh::Float64`: Mid-range frequencies in a binary periodic photonic crystal.
+
+* `qz::Array{Float64}`: Parallel wavevector use to plot the photonic dispersion in 2D.
+
 ### Misc subtype of output
 
 `solution.Misc` gives information about the geometrical (physical) thicknesses in nanometers (even if you input the optical thickness information, the output returns the physical one), the geometrical thickness taking into account the `h` number defined above, and the index of refraction of each layer defined in `layers` at the wavelength of reference `λ0`. The fields are as follow:
