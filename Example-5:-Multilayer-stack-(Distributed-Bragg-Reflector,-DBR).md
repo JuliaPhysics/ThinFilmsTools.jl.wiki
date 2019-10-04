@@ -42,7 +42,7 @@ sol = TMMO1DIsotropic(beam, layers; λ0=λ0, emfflag=true, h=10, pbgflag=true)
 
 ### Optional examples to plot results
 
-We plot the spectra, the distribution of electric field inside the stack in `log` for a better visualisation, the indices profile and the dispersion.
+We plot the spectra, the distribution of electric field inside the stack in `log` for better visualisation, the indices profile and the dispersion.
 
 ```julia
 plot(TMMOplotSpectra1D(), 
@@ -58,9 +58,17 @@ plot(TMMOplotEMF2D(),
      title=("Log of EMF intensity"))
 gui()
 
-TMMOplotNprofile(sol;)
+plot(TMMOplotNprofile(), sol; plotemf=true)
+gui()
 
-TMMOplotdispersion(sol)
+plot(TMMOPlotDispersion1D(), sol.Bloch)
+gui()
+
+plot(TMMOPlotDispersion1Dalt(), sol.Bloch)
+gui()
+
+plot(TMMOPlotDispersion1Dimre(), sol.Bloch)
+gui()
 ```
 
 And we get:
@@ -73,7 +81,11 @@ And we get:
 
 ![Example 5: DBR](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack1D-jl/NprofileEMF.png "Example 5: DBR, NprofileEMF")
 
-![Example 5: DBR](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack1D-jl/Dispersion_3.png "Example 5: DBR, Dispersion")
+![Example 5: DBR](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack1D-jl/Dispersion_1d.png "Example 5: DBR, Dispersion")
 
-Notice that there are two plots of indices profile, where the second one overlap the electric field across the multilayer for both polarizations, at the default wavelength and angle of incidence. This plot appears only when the EMF is calculated. Also, notice that the EMF plot overlapping the indices profile is not in `log` but the as calculated.
+![Example 5: DBR IMRE](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack1D-jl/Dispersion_1d_imre.png "Example 5: DBR, Dispersion IMRE")
+
+![Example 5: DBR Alt](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack1D-jl/Dispersion_1d_alt.png "Example 5: DBR, Dispersion Alt")
+
+Notice that there are two plots of indices profile, where the second one overlaps the electric field across the multilayer for both polarisations, at the default wavelength and angle of incidence. This plot appears only when the EMF is calculated. Also, notice that the EMF plot overlapping the indices profile is not in `log` but the as calculated.
 
