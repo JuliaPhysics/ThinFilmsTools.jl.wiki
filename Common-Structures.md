@@ -2,7 +2,7 @@ Here are listed the common structures you can find in the ThinFilmsTools.jl modu
 
   * [PlaneWave structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure)
 
-  * [LayerTMMO1DIso structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO1DIso-structure)
+  * [LayerTMMO structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO-structure)
 
   * [ModelFit structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ModelFit-structure)
 
