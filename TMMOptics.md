@@ -22,11 +22,11 @@ Examples are posted in the following pages, and the full code for them can be ob
 The typical calling structure is as follow (check out the examples as well):
 
 ```julia
-solution = TMMO1DIsotropic(beam, layers;
-                           λ0=mean(beam.λ), emfflag=false, h=10, pbgflag=false)
+solution = TMMOptics(beam, layers;
+                     λ0=mean(beam.λ), emfflag=false, h=10, pbgflag=false)
 ```
 
-Where `TMMO1DIsotropic` is the main function to compute the optical properties using `ThinFilmsTools.jl`.
+Where `TMMOptics` is the main function to compute the optical properties using `ThinFilmsTools.jl`.
 
 ## Input arguments
 
@@ -44,22 +44,22 @@ beam = PlaneWave(λ, θ)
 
 ### Material type
 
-To define each layer in the sequence, the `LayerTMMO1DIso` structure is a `Material` subtype exported to ensure the proper parameters are included. This subtype is thought for isotropic media (index of refraction). For instance, the structure of layers to simulate is set by letting the input `layers` to collect the information defined before. For instance, to define a thin film single layer with a incident (air) and substrate (silicon) media, we can write:
+To define each layer in the sequence, the `LayerTMMO` structure is a `Material` subtype exported to ensure the proper parameters are included. This subtype is thought for isotropic media (index of refraction). For instance, the structure of layers to simulate is set by letting the input `layers` to collect the information defined before. For instance, to define a thin film single layer with a incident (air) and substrate (silicon) media, we can write:
 
 ```julia
-layers = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
-           LayerTMMO1DIso(RIdb.sno2f(beam.λ), d=250.),
-           LayerTMMO1DIso(RIdb.aluminum(beam.λ); type=:OT, d=1/2.),
-           LayerTMMO1DIso(RIdb.silicon(beam.λ)) ]
+layers = [ LayerTMMO(RIdb.air(beam.λ)),
+           LayerTMMO(RIdb.sno2f(beam.λ), d=250.),
+           LayerTMMO(RIdb.aluminum(beam.λ); type=:OT, d=1/2.),
+           LayerTMMO(RIdb.silicon(beam.λ)) ]
 ```
 
-For more details, see [LayerTMMO1DIso structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO1DIso-structure) inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-structures).
+For more details, see [LayerTMMO structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO-structure) inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-structures).
 
 ## Optional input arguments
 
 ### Reference wavelength
 
-The reference wavelength is used when the input of the thickness is given in units of the reference wavelength. If you defined the `type=:OT` inside `LayerTMMO1DIso`, then the geometrical thickness is calculated based on the reference wavelength and the index of refraction at the given wavelength (see [LayerTMMO1DIso structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO1DIso-structure)).
+The reference wavelength is used when the input of the thickness is given in units of the reference wavelength. If you defined the `type=:OT` inside `LayerTMMO`, then the geometrical thickness is calculated based on the reference wavelength and the index of refraction at the given wavelength (see [LayerTMMO structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO-structure)).
 
 The reference wavelength is also used to compute the index of refraction at this wavelength (`nλ0`) used to plot the profile of indices in PlottingTools.jl.
 
@@ -79,13 +79,13 @@ By default, the code assigns to the reference wavelength the average of the wave
 
 ## Output arguments
 
-`solution` contains all the information regarding the calculations of the desired parameters. The reflectance and transmittance spectra are calculated by default since is the base of what `TMMO1DIsotropic` does. The other parameters, except the photonic dispersion. Maybe in the future, we can add this flag as well, to only compute the photonic dispersion instead of the whole spectra as well.
+`solution` contains all the information regarding the calculations of the desired parameters. The reflectance and transmittance spectra are calculated by default since is the base of what `TMMOptics` does. The other parameters, except the photonic dispersion. Maybe in the future, we can add this flag as well, to only compute the photonic dispersion instead of the whole spectra as well.
 
 ### `solution` in details
 
-`solution::TMMO1DIsotropic <: Output` is a structure containing different subtypes of outputs depending on their relation (more or less). There are five subtypes included in the output:
+`solutions::NamedTuple` is a structure containing different subfields of outputs depending on their relation (more or less). There are five subfields included in the output:
 
-### Spectra subtype of output
+### Spectra output
 
 `solution.Spectra` contains information on the reflectance, transmittance and Fresnel coefficients spectra. Inside this subtype there exist the following fields:
 
@@ -105,7 +105,7 @@ By default, the code assigns to the reference wavelength the average of the wave
 
 * `τs::Array{ComplexF64}(length(beam.λ), length(beam.θ))`: s-TE wave complex transmission coefficient.
 
-### Field subtype of output
+### Field output
 
 `solution.Field` contains information on the electromagnetic field distribution calculated, with the following fields:
 
@@ -113,7 +113,7 @@ By default, the code assigns to the reference wavelength the average of the wave
 
 * `emfs::Array{Float64}(length(beam.λ), length(beam.θ), length(solution.Misc.ℓ))`: s-TE wave electric field distribution.
 
-### Bloch subtype of output
+### Bloch output
 
 `solution.Bloch` contains information on the Bloch wavevectors calculated for periodic structures, with the following fields:
 
@@ -129,7 +129,7 @@ By default, the code assigns to the reference wavelength the average of the wave
 
 * `qz::Array{Float64}`: Parallel wavevector use to plot the photonic dispersion in 2D.
 
-### Misc subtype of output
+### Misc output
 
 `solution.Misc` gives information about the geometrical (physical) thicknesses in nanometers (even if you input the optical thickness information, the output returns the physical one), the geometrical thickness taking into account the `h` number defined above, and the index of refraction of each layer defined in `layers` at the wavelength of reference `λ0`. The fields are as follow:
 
@@ -141,7 +141,7 @@ By default, the code assigns to the reference wavelength the average of the wave
 
 * `layers_n::Array{ComplexF64}(length(beam.λ),(size(layers, 2))`: contains the indices of refraction for each wavelength and layer in the structure.
 
-### AdmPhase subtype of output
+### AdmPhase output
 
 `solution.AdmPhase`: wraps the admittance for both polarizations and the phase shift angle (for the thickness) of the whole structure. The fields are as follow:
 
