@@ -1,23 +1,23 @@
-The `LayerTMMO1DIso` structure is a `Material` subtype exported to ensure the proper parameters are included for the calculations. This means, the information of each layer of interest are set here. Then you can combine them to arrange the final structure. This subtype is thought for isotropic media (index of refraction).
+The `LayerTMMO` structure is a `Material` subtype exported to ensure the proper parameters are included for the calculations. This means the information of each layer of interest is set here. Then you can combine them to arrange the final structure. This subtype is thought for isotropic media (index of refraction).
 
-The structure is used to construct information of the modelled system for simulations, with [TMMO1dIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMO1dIsotropic.jl) and for the fitting procedure [FitTMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMO1DIsotropic.jl).
+The structure is used to construct information of the modelled system for simulations, with [TMMOptics.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics.jl) and for the fitting procedure [FitTMMOptics.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMOptics.jl).
 
 For using this subtype, we invoke it as follow
 
 ```julia
-LayerTMMO1DIso(n; type=:GT, d=0.0, nλ0=n(λ0))
+LayerTMMO(n; type=:GT, d=0.0, nλ0=n(λ0))
 ```
 
 ## Index of refraction
 
-The argument `n` is the complex index of refraction of the layer. Usually the index of refraction depends on the wavelength, for which it can be defined as 
+The argument `n` is the complex index of refraction of the layer. Usually, the index of refraction depends on the wavelength, for which it can be defined as 
 
 ```julia
 n = RIdb.air(beam.λ)
-n = RI.bruggemanspheresbin(0.89, RIdb.air(beam.λ), RIdb.silicon(beam.λ))
+n = RI.bruggeman(0.89, [RIdb.air(beam.λ), RIdb.silicon(beam.λ)])
 ```
 
-using the builtin database and models of indices of refraction and exported by ThinFilmsTools.jl, see [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl) and [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl). You can use your own index of refraction as long as it is constructed in the same way, a 1D complex floating array.
+using the built-in database and models of indices of refraction and exported by ThinFilmsTools.jl, see [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl) and [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl). You can use your own index of refraction as long as it is constructed in the same way, a 1D complex floating array.
 
 ## Optional input arguments
 
@@ -32,18 +32,18 @@ It is used to define how to treat the input thickness parameter `d`. `type` take
 Both types can be mixed into a sequence of layers, for instance:
 
 ```julia
-layers = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
-           LayerTMMO1DIso(RI.looyengaspheresbin(0.89, RIdb.air(beam.λ), RIdb.silicon(beam.λ)); d=77.),
-           LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.45, 0.); type=:OT, d=1/4.),
-           LayerTMMO1DIso(RIdb.dummy(beam.λ, 3.45, 0.); type=:OT, d=1/2.) ]
+layers = [ LayerTMMO(RIdb.air(beam.λ)),
+           LayerTMMO(RI.looyenga([0.89 1.0-0.89], [RIdb.air(beam.λ), RIdb.silicon(beam.λ)]); d=77.0),
+           LayerTMMO(RIdb.dummy(beam.λ, 1.45, 0.0); type=:OT, d=1.0/4.0),
+           LayerTMMO(RIdb.dummy(beam.λ, 3.45, 0.0); type=:OT, d=1.0/2.0) ]
 ```
 
 The structure of layers to simulate is set by letting the input `layers` to collect the information defined before. For instance, to define a thin film single layer with a incident (air) and substrate (silicon) media, we can write:
 
 ```julia
-layers = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
-           LayerTMMO1DIso(RIdb.sno2f(beam.λ); d=250.),
-           LayerTMMO1DIso(RIdb.silicon(beam.λ)) ]
+layers = [ LayerTMMO(RIdb.air(beam.λ)),
+           LayerTMMO(RIdb.sno2f(beam.λ); d=250.0),
+           LayerTMMO(RIdb.silicon(beam.λ)) ]
 ```
 
 ### Argument `d`
@@ -52,12 +52,12 @@ The thickness of the layer is defined here. Depending on the `type` chosen, this
 
 ```julia
 d = 250.0 # nm, type=:GT
-d = 1/4. # type=:OT
+d = 1.0/4.0 # type=:OT
 ```
 
 For all cases, the thicknesses of the first and last layers are not taken into account as the calculations are performed for semi-infinite incident/substrate media, so we just put a zero regardless of the subtype.
 
-**Be careful not to set `d = 1/4.` with `type=:GT` (default), because you will get undesired results.**
+**Be careful not to set `d = 1.0/4.0` with `type=:GT` (default), because you will get undesired results.**
 
 ### Argument `nλ0`
 
@@ -66,7 +66,7 @@ The parameter `nλ0` is used to calculate the thickness of the layer when is set
 This parameter is a complex floating number, containing the index of refraction of the reference wavelength. For instance:
 
 ```julia
-nλ0 = RIdb.dummy(beam.λ0, 3.45, 0.))
+nλ0 = RIdb.dummy(beam.λ0, 3.45, 0.0))
 nλ0 = RIdb.air(beam.λ0)
 ```
 
