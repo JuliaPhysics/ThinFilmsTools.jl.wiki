@@ -17,11 +17,11 @@ Examples are posted in the following pages, and the full code for them can be ob
 To call the main program we can do as follow:
 
 ```julia
-ΔT, int_error = ThreeOmegaMethod(layers, hgeometry, source, thresistances;
-                                 int_limit=1.0e6)
+solution = ThreeOmega(layers, hgeometry, source, thresistances;
+                      int_limit=1.0e6)
 ```
 
-Where `ThreeOmegaMethod` is the main function exported from the module [`ThinFilmsTools.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Home).
+Where `ThreeOmega` is the main function exported from the module [`ThinFilmsTools.jl`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Home).
 
 ## Input arguments
 
@@ -32,9 +32,11 @@ The first input `layers` is constructed using the [`LayerTOM`](https://github.co
 For instance:
 
 ```julia
-layers = [ LayerTOM(310.0, 1.0, 0.2e-6, 2.441e6), # heater
-           LayerTOM(0.1, 1.0, 1.0e-6, 2320.0*700.0*0.1), # specimen_1
-           LayerTOM(160.0, 1.0, 525.0e-6, 2320.0*700.0) ] # substrate
+layers = [
+   LayerTOM(310.0, 1.0, 0.2e-6, 2.441e6), # heater
+   LayerTOM(0.1, 1.0, 1.0e-6, 2320.0*700.0*0.1), # specimen_1
+   LayerTOM(160.0, 1.0, 525.0e-6, 2320.0*700.0), # substrate
+]
 ```
 
 **Remember that the first layer must always be the heater.**
@@ -72,6 +74,12 @@ The method implemented here allows us to input the resistances given by the inte
 
 ## Output arguments
 
-`ΔT::Array{ComplexF64,1}` is the temperature rise response calculated in the 2-omega mode.
+`solution::NamedTuple` contains the following fields:
 
-`int_error::Array{Float64,1}` is the error returned from `QuadGK` process at each frequency.
+`solution.f`, with the frequency range input.
+
+`solution.ΔThreal`, with the real part of the temperature rise
+
+`solution.ΔThimag`, with the imaginary part of the temperature rise
+
+`solution.int_error` is the error returned from `QuadGK` process at each frequency.
