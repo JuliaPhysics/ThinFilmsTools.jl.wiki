@@ -1,11 +1,11 @@
-`ModelFit` is a `FitSpectrum` subtype constructor to be used in conjunction with `LayerTMMO1DIso` when building your system for the fitting procedure [FitTMMO1DIsotropic.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMO1DIsotropic.jl).
+`ModelFit` is a `FitSpectrum` subtype constructor to be used in conjunction with `LayerTMMO` when building your system for the fitting procedure [FitTMMOptics.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMOptics.jl).
 
 To call this subtype we can type, for instance
 
 ```julia
 n1 = RIdb.air(beam.λ)
 n2 = RIdb.silicon(beam.λ)
-model1 = :looyengaspheresbin
+model1 = :looyenga
 ModelFit(model1; N=(n1, n2))
 ```
 
@@ -26,3 +26,6 @@ In the second case, `model2 = :sellmeier` sets to fit this layer using [Sellmeie
 
 To see which other models you can use, check out the [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl).
 
+## Optional input arguments
+
+WIP
