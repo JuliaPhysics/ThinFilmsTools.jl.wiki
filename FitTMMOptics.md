@@ -92,9 +92,11 @@ This array has as many elements as `beam.λ`, i.e., the spectrum ranges the whol
 
 ### Information of the layers
 
-The `layers::Array{Any,1}` parameter has the information of the layers involved in the thin-film system. It is columnwise array mixing `LayerTMMO1DIso` and `ModelFit` structures. Since the modelling is carried out for semi-infinite media, the first (incident) and last (emergent) layers are built with `LayerTMMO1DIso`.
+The `layers::Array{Any,1}` parameter has the information of the layers involved in the thin-film system. It is column-wise array mixing `LayerTMMO` and `ModelFit` structures. Since the modelling is carried out for semi-infinite media, the first (incident) and last (emergent) layers are built with `LayerTMMO`.
 
-The ModelFit structure will tell the function to fit the parameters of the model. You can have different `ModelFit` layers indicating the index of refraction model to use in each one. **By default the thickness of each layer is fitted**.
+The `ModelFit` structure will tell the function to fit the parameters of the model. You can have different `ModelFit` layers indicating the index of refraction model to use in each one. **By default the thickness of each layer is fitted**.
+
+When you have multiple `ModelFit` you have to order them as they appear in your structure. The system is built considering the first (incident) medium that light hits and the last one the substrate. Check the examples for more details on how to build this and the information of the `LayerTMMO` and `ModelFit` structures in [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
 
 ## Optional arguments
 
