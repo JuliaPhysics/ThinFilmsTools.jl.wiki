@@ -78,6 +78,8 @@ seed = [
 
 **Notice that the thickness is always defined first**.
 
+The parameters required by each model built inside the package are described in [RefractiveIndicesModels](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels).
+
 ### LightSource type
 
 `beam::PlaneWave` can be constructed using the PlaneWave subtype of LightSource. It usually wraps the wavelength range, the angles of incidence and the polarisation. The main difference from the way used in [TMMOptics.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics.jl) is that you have to define the optional parameter `p` for the polarisation, which defaults to `0.5`. The reason is that the optimisation is carried out over a single modelled spectrum which is basically calculated as a polarisation averaged using `p` as weight. For more details see [PlaneWave](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure) structure inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-structures).
