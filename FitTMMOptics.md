@@ -58,18 +58,33 @@ seed = [[3300, 0.85]]
 
 where the `3300` is the thickness in nanometers and `0.85` is the porosity for some effective medium approximation model.
 
+
+You need to put as many elements in `seed` as `ModelFit` layers are defined. Also, the order matters, so if you defined two `ModelFit` layers, for instance
+```julia
+layers = [
+    LayerTMMO(incident),
+    ModelFit(:looyenga; N=(n1, n2)),
+    ModelFit(:looyenga; N=(n1, n2)),
+    LayerTMMO(emergent),
+]
+```
+
 **Notice that the thickness is always defined first**.
 
 The reason for wrapping into a double array is because is more organised when you have more layers to fit and also to tell the module how many layers will be fitted. Consider a two-layer system:
-
 ```julia
 seed = [
    [300.0, 0.7],
    vcat(250.0, [1.0, 0.23, 1.0, 6e-3, 2e-2, 1e-2]),
 ]
 ```
-
-where the first elements of `seed[1]` are the parameters of the first layer and the second, `seed[2]` of the second and so on. This way, you can have different parameters for different models in the layer of interest. Again, the initial guess for the thickness is in the first element of each layer, `300.0` and `250.0`.
+the seed should be
+```julia
+seed = [
+   [300.0, 0.7],
+   vcat(250.0, [1.0, 0.23, 1.0, 6e-3, 2e-2, 1e-2]),
+]
+```
 
 ### LightSource type
 
