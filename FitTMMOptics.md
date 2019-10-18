@@ -6,7 +6,7 @@ It uses the `mean(abs2.(Xexp .- X)./σ)` as the objective function, where `Xexp`
 
 So far, the `SAMIN()` (default) and `NelderMead()` gradient-free are the supported algorithms from [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/).
 
-**Note**: When using an effective medium approximation to fit a layer keep in mind that only two components can build up that layer, i.e., only two indices of refraction can be set per layer. This is not a restriction from the models (except for the Bruggeman and Monecke) since they accept multi-component input.
+**Note**: When using an effective medium approximation to fit a layer keep in mind that only two components can build up that layer, i.e., only two indices of refraction can be set per layer. This is not a restriction from the models (except for the Bruggeman and Monecke) since they accept multi-component input, but of the design.
 
 ## Main structures
 
