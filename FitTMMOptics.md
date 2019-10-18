@@ -6,6 +6,8 @@ It uses the `mean(abs2.(Xexp .- X)./σ)` as the objective function, where `Xexp`
 
 So far, the `SAMIN()` (default) and `NelderMead()` gradient-free are the supported algorithms from [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/).
 
+**Note**: When using an effective medium approximation to fit a layer keep in mind that only two components can build up that layer, i.e., only two indices of refraction can be set per layer. This is not a restriction from the models (except for the Bruggeman and Monecke) since they accept multi-component input.
+
 ## Main structures
 
 The structures used here are very much the same as those in the `TMMOptics` to construct the system and are described in [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
@@ -120,7 +122,7 @@ Check [here](https://julianlsolvers.github.io/Optim.jl/stable/#user/config/) for
 
 Since the optimisation of the thin film systems is different each time and for each system, using a gradient algorithm is more complicated to use. You can use the gradient using the numerical differentiation by it will take a long time. Another option is to calculate the gradient using [Zygote.jl](https://github.com/FluxML/Zygote.jl), but for now, we will stick to gradient-free options.
 
-`alg` contains the optimisation algorithm as defined by Optim.jl. By default uses `alg = SAMIN()`, which is the simulated annealing algorithm with bounds. More information (here)[https://julianlsolvers.github.io/Optim.jl/stable/#algo/samin/]. The other optimsation algorithm supported by the fitting procedure is the `alg = NelderMead()`, also available in Optim.jl. More information [here](https://julianlsolvers.github.io/Optim.jl/stable/#algo/nelder_mead/).
+`alg` contains the optimisation algorithm as defined by Optim.jl. By default uses `alg = SAMIN()`, which is the simulated annealing algorithm with bounds. More information [here](https://julianlsolvers.github.io/Optim.jl/stable/#algo/samin/). The other optimisation algorithm supported by the fitting procedure is the `alg = NelderMead()`, also available in Optim.jl. More information [here](https://julianlsolvers.github.io/Optim.jl/stable/#algo/nelder_mead/).
 
 Every specific option as defined in Optim.jl for the chosen algorithm can be passed as well. For example, `alg = SAMIN(rt = 0.1)`.
 
