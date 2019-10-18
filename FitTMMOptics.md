@@ -78,7 +78,7 @@ seed = [
 
 **Notice that the thickness is always defined first**.
 
-The parameters required by each model built inside the package are described in [RefractiveIndicesModels](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels).
+The parameters required by each model built inside the package are described in the [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) module.
 
 ### LightSource type
 
