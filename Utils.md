@@ -18,9 +18,9 @@ julia> Utils.Info()
      flattenArrays(x)
      arrayArrays(x, y)
      averagePolarisation(pol, Xp, Xs)
-     gaussian(x, p)"
-     lorentzian(x, p)"
-     voigtian(x, p)"
+     gaussian(x, p)
+     lorentzian(x, p)
+     voigtian(x, p)
      Info
 ```
 
