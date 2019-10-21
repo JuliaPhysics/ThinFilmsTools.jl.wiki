@@ -55,7 +55,6 @@ wavelength (m) and the absolute temperature (K).
   Source: https://en.wikipedia.org/wiki/Planck%27s_law
 
 help?> Utils.gaussian
-  help?> Utils.gaussian
   Multipeak Gaussian PDF curve.
   
     modelg = gaussian(x, p)
