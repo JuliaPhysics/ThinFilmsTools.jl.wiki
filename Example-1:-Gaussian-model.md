@@ -39,7 +39,7 @@ plot(PlotFitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
 
-![Fit Gaussian single peak](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitCurveModelGaussian1.png "Fit Gaussian single peak")
+![Fit Gaussian single peak](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitCurves/fitCurveModelGaussian1.png "Fit Gaussian single peak")
 
 ### Gaussian: 2 peaks
 
