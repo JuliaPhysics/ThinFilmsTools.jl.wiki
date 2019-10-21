@@ -27,14 +27,14 @@ seed1 = [[0.0], # offset
 
 We generate some data using the Lorentzian model. For this, we use the same function to model, with some parameters:
 ```julia
-y_data = Utils.Lorentzian(x, seed1) .+ randn(len_x)
+y_data = Utils.lorentzian(x, seed1) .+ randn(len_x)
 ```
 
 ### Optimise
 
 We run the optimiser and plot the results:
 ```julia
-sol = FitCurveModel(:Lorentzian, x, y_data, seed1)
+sol = FitCurveModel(:lorentzian, x, y_data, seed1)
 plot(PlotFitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
@@ -48,8 +48,8 @@ Now let's try the same thing, but with one more peak:
 seed2 = [[0.0], # offset
          [15.0, -1.0, 0.5], # first peak
          [30.0, 1.0, 0.5]] # second peak
-y_data = Utils.Lorentzian(x, seed2) .+ randn(len_x)
-sol = FitCurveModel(:Lorentzian, x, y_data, seed2)
+y_data = Utils.lorentzian(x, seed2) .+ randn(len_x)
+sol = FitCurveModel(:lorentzian, x, y_data, seed2)
 plot(PlotFitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
