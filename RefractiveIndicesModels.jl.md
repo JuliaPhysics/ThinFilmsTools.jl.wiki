@@ -6,45 +6,63 @@ The exported module is under the name `RI`, including the following functions:
 julia> using ThinFilmsTools
 julia> RI.Info()
 
-   Available indices of refraction models:
+    Available indices of refraction models:" *
+    
+        bruggeman(p, n; df=1/3) -> EMA
+        looyenga(p, n; df=1/3) -> EMA
+        lorentzlorenz(p, n) -> EMA
+        maxwell(p, n; df=1/3) -> EMA
+        monecke(p, n; dfm=:spheres, c=0.0) -> EMA
+        gedf(x, n) -> EMA
+        gem(x, n) -> EMA
+        sellmeier(x, λ)
+        cauchyurbach(x, λ)
+        drudelorentz(x, λ)
+        tauclorentz(x, λ)
+        forouhibloomer(x, λ)
+        forouhibloomermodified(x, λ)
+        lorentzplasmon(x, λ)
+        codylorentz(x, λ; cme=:dipole)
 
-       bruggemanspheresbin(p, n1, n2)
-       looyengacylindersbin(p, n1, n2)
-       looyengaspheresbin(p, n1, n2)
-       lorentzlorenzbin(p, n1, n2)
-       maxwellgarnettspheresbin(p, n1, n2)
-       moneckebin(p, n1, n2)
-       gedfbin([p, β], n1, n2)
-       gembin([ϕ, ϕc, tp], n1, n2)
-       sellmeier([B1, B2, B3, C1, C2, C3], λ)
-       cauchyurbach([A, B, C, D, E, E0], λ)
-       lorentzdispersion([ϵinf, ħωp, ħωt, Γ], λ)
-       tauclorentz([A, E0, C, Eg, ϵinf], λ)
-       forouhibloomer([A, B, C, Egap, Ninf], λ)
-       forouhibloomermodified([ninf, ħω0, Γ, f, Eg], λ)
+        To use any of these functions type: ?RI.function
+	
+	EMA: Effective medium approximation.
 
 ```
 
 To see the information about a particular function, type for example:
 ```julia
-help?> RI.looyengaspheresbin
-
+help?> RI.looyenga
   Calculates the complex refractive index of the porous material using
   Looyenga-Landau-Lifshitz model, for nonmagnetic and isotropic materials.
-  It considers spheres (n1) hosted in another material (n2).
+  (See also Lichtenecker mixing formula: Stenzel, Optical characterization of
+  thin solid films - 2018).
   
-  Usage:
-     neff = looyengaspheresbin(p, n1, n2)
+  Supports arbitrary number of components and the inclusions can be set
+  through the polarisation factor df.
   
-  Input:
-     n1:    refractive index of material 1
-     n2:    refractive index of material 2
-     p:     porosity parameter (real number, 0<p<1), proportion of n1 over total
+     neff = RI.looyenga(p, n; df=1.0/3.0)
   
-  Output:
-     neff:  effective refractive index
+          p: array with proportion parameters (real number, 0<p<1). p[i] is the proportion of
+             material i respect to the total.
+          n: column-array with the complex indices of refraction of the materials in the
+             mixture. The first column. n[:,1] has proportion p[1], n[:,2] proportion p[2]
+             and so on. Each column represents the index of refraction of a material for a
+             range of wavelengths.
+             df: depolarization factors
+                 = 1/3 for spheres (default)
+                 = 1/2 for cylinders 
+                 = 1 for laminar structures with the fields directed parallel to the
+                   direction along which layers alternate (stratification direction) 
+                 = -1 for laminar structures with the fields directed perpendicular to
+                   the direction along which layers alternate (stratification direction)
+             The df entered as single values represent the same factors for all components, i.e.,
+             there is only one geometrical type of inclusions for all of them.
+
+         neff: effective index of refraction
   
-  Source: IEEE TRANSACTIONS ON GEOSCIENCE AND REMOTE SENSING, VOL. 38, NO. 3, MAY 2000.
+  Sources: Physical Review B, Vol 61, No 15, 2000-I, p 10437
+         IEEE Transactions on Geoscience and Remote Sensing, Vol. 38, 2000.
 
 ```
 
@@ -53,7 +71,7 @@ help?> RI.looyengaspheresbin
 For using these functions combined with the indices of refraction from the [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl) you can write for instance:
 
 ```julia
-n = RI.looyengaspheresbin(0.86, RIdb.air(beam.λ), RIdb.silicon(beam.λ))
+n = RI.looyenga([0.86 1-0.86], [RIdb.air(beam.λ) RIdb.silicon(beam.λ)])
 ```
 
 So far, only models included inside the ThinFilmsTools.jl module are supported. In case you need another, we can work out the inclusion as requested, just open an issue or submit a PR.
