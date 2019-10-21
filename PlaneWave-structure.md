@@ -37,7 +37,7 @@ By setting `θ` and `λ` as arrays with more than one element each, the quantiti
 
 The optional parameter `p::Float` is used when the angle of incidence is other than zero, indicating whether the wave to be considered is p/TM type or s/TE type (see [here](https://en.wikipedia.org/wiki/Polarization_(waves)#s_and_p_designations)).
 
-When `p = 1.0` means that the type considered is p/TM, while when `p = 0.0` sets the wave to s/TE. Particular cases when are when you have unpolarised light, in which case you can omit this parameter, taken to be 0.5 by default. In any cases when you choose `p` in between 0 and 1, the spectrum will be polarisation averaged. For instance, if you have a mix of polarisation in the light, say 0.4, the spectrum will be more p/TM polarised.
+When `p = 1.0` means that the type considered is p/TM, while when `p = 0.0` sets the wave to s/TE. Particular cases when are when you have unpolarised light, in which case you can omit this parameter, taken to be 0.5 by default. When you choose `p` in between 0 and 1, the spectrum will be polarisation averaged. For instance, if you have a mix of polarisation in the light, say 0.4, the spectrum will be more p/TM polarised.
 
 Explicitly, the spectrum of reflectance (`R`) or transmittance (`T`), when using [FitTMMOptics.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMOptics.jl), will be calculated as, `p*Xp + (1.0 - p)*Xs`, where `X` is either `R` or `T`. Notice that in the case when you use TMMOptics, both types are calculated and you have to do this by yourself, for instance, using the exported `Utils.averagePolarisation(p, Xp, Xs)` function.
  
