@@ -22,8 +22,10 @@ Examples are posted in the following pages, and the full code for them can be ob
 The typical calling structure is as follow (check out the examples as well):
 
 ```julia
-solution = TMMOptics(beam, layers;
-                     λ0=mean(beam.λ), emfflag=false, h=10, pbgflag=false)
+solution = TMMOptics(
+               beam, layers;
+               λ0=mean(beam.λ), emfflag=false, h=10, pbgflag=false,
+)
 ```
 
 Where `TMMOptics` is the main function to compute the optical properties using `ThinFilmsTools.jl`.
@@ -47,10 +49,12 @@ beam = PlaneWave(λ, θ)
 To define each layer in the sequence, the `LayerTMMO` structure is a `Material` subtype exported to ensure the proper parameters are included. This subtype is thought for isotropic media (index of refraction). For instance, the structure of layers to simulate is set by letting the input `layers` to collect the information defined before. For instance, to define a thin film single layer with a incident (air) and substrate (silicon) media, we can write:
 
 ```julia
-layers = [ LayerTMMO(RIdb.air(beam.λ)),
-           LayerTMMO(RIdb.sno2f(beam.λ), d=250.),
-           LayerTMMO(RIdb.aluminum(beam.λ); type=:OT, d=1/2.),
-           LayerTMMO(RIdb.silicon(beam.λ)) ]
+layers = [
+   LayerTMMO(RIdb.air(beam.λ)),
+   LayerTMMO(RIdb.sno2f(beam.λ), d=250.),
+   LayerTMMO(RIdb.aluminum(beam.λ); type=:OT, d=1/2.),
+   LayerTMMO(RIdb.silicon(beam.λ)),
+]
 ```
 
 For more details, see [LayerTMMO structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/LayerTMMO-structure) inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-structures).
