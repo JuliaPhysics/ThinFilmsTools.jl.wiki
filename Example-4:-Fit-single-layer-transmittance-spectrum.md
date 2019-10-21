@@ -73,3 +73,30 @@ gui()
 ```
 
 ![Fit results](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerSc2O3_ForouhiBloomer.png "Fit results")
+
+#### Two oscillators
+
+Now we will seed with a two-oscillator using the same model:
+
+```julia
+seed2 = [vcat(95.0, # thickness
+              [2.0, # high-frequency index
+               0.2, 11.0, 69.0, 3.0, # osc 1
+               0.2, 11.0, 69.0, 3.0, # osc 2
+              ]
+        ),
+]
+
+solOptim2 = FitTMMOptics(
+    Transmittance(), seed2, beam, Texp, layers;
+    options=options, alg=SAMIN(), lb=0.1.*seed2, ub=2.0.*seed2,
+)
+
+plot(FitSpectrum(),
+    solOptim2.Beam.λ, solOptim2.spectrumExp, solOptim2.spectrumFit,
+    xaxis=("Wavelength [nm]"), yaxis=("Transmittance"),
+)
+gui()
+```
+
+![Fit results](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerSc2O3_ForouhiBloomer_2osc.png "Fit results")
