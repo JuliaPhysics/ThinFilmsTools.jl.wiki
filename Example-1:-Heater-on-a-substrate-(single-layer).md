@@ -34,8 +34,10 @@ thresistances = [0.]
 We construct the system of layers where the heater is at the top and the substrate at the bottom.
 
 ```julia
-layers = [ LayerTOM(310.0, 1.0, 0.2e-6, 2.441e6), # heater
-           LayerTOM(160.0, 1.0, 525.0e-6, 2320*700.) ] # substrate]
+layers = [
+   LayerTOM(310.0, 1.0, 0.2e-6, 2.441e6), # heater
+   LayerTOM(160.0, 1.0, 525.0e-6, 2320*700.), # substrate
+]
 hgeometry = HeaterGeometry(b, l, ρh)
 source = Source(p, f)
 ```
