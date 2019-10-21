@@ -113,7 +113,7 @@ Once the process finishes, we plot the results comparing the model reflectance t
 
 ```julia
 plot(PlotFitSpectrum(),
-     solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
+     solOptim.Beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
 gui() # If you are in Atom editor
 ```
 
