@@ -23,7 +23,7 @@ Examples are posted in the following pages, and the full code for them can be ob
   * [Example 5: Fit Photonic-Crystal (DBR) reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-5:-Fit-Photonic-Crystal-(DBR)-reflectance-spectrum)
   * [Example 6: Fit Fabry-Perot (microcavity) reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-6:-Fit-Fabry-Perot-(microcavity)-reflectance-spectrum)
  * [Example 7: Fit single layer transmittance spectrum (2)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-7:-Fit-single-layer-transmittance-spectrum-(2))
- * [Example 8: Fit two layers with separating layer in between](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-8:-Fit-two-layers-with-separating-layer-in-between)
+ * [Example 8: Fit two layers with separating layer in between (demo)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-8:-Fit-two-layers-with-separating-layer-in-between-(demo))
 
 ## Usage and description
 
