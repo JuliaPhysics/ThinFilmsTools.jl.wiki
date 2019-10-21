@@ -28,13 +28,18 @@ Examples are posted in the following pages, and the full code for them can be ob
 The typical calling structure is as follow (check out the examples as well):
 
 ```julia
-solution = FitTMMOptics(specType, seed, beam, Xexp, layers;
-                        order=1:length(layers),
-                        σ=ones.(length(beam.λ)),
-                        options=Optim.Options(),
-                        alg=SAMIN(),
-                        lb=0.5.*xinit,
-                        ub=1.5.*xinit,
+solution = FitTMMOptics(
+               specType,
+               seed,
+               beam,
+               Xexp, 
+               layers;
+               order=1:length(layers),
+               σ=ones.(length(beam.λ)),
+               options=Optim.Options(),
+               alg=SAMIN(),
+               lb=0.5.*xinit,
+               ub=1.5.*xinit,
 )
 ```
 
