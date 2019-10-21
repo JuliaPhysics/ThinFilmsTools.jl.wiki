@@ -6,8 +6,7 @@ The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTo
 ```julia
 using Optim
 using Plots
-pyplot(reuse=false, size=(640, 480), grid=false)
-closeall()
+pyplot()
 using ThinFilmsTools
 ```
 
@@ -24,15 +23,17 @@ beam = PlaneWave(λ, θ; p=pol)
 
 ### System of layers
 
-We define the layers as the incident medium to be air and the substrate is fused silica, with the indices of refraction from the database. We model the layer with the modified Forouhi-Bloomer model. For the example of using the Forouhi-Bloomer model, check [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitLayerSc2O3_ForouhiBloomer.jl).
+We define the layers as the incident medium to be air and the substrate is fused silica, with the indices of refraction from the database. We model the layer with the modified Forouhi-Bloomer model. For the example of using the Forouhi-Bloomer model, check [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitLayerSc2O3_ForouhiBloomer.jl). This model accepts an arbitrary number of oscillators, so we will show how to fit with one and two, respectively,
 
 ```julia
 incident = RIdb.air(beam.λ)
 emergent = RIdb.fusedsilicauv2(beam.λ)
 
-layers = [ LayerTMMO1DIso(incident),
-           ModelFit(:forouhibloomermodified),
-           LayerTMMO1DIso(emergent) ]
+layers = [
+   LayerTMMO(incident),
+   ModelFit(:forouhibloomermodified),
+   LayerTMMO(emergent),
+]
 ```
 
 ### Measured absolute transmittance
@@ -46,19 +47,29 @@ Texp = SpectraDB.ScandiaSpectrum(beam.λ)
 ### Optimisation
 
 ```julia
-options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5,
-                        show_trace=true, store_trace=true);
+options = Optim.Options(
+   g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=true,
+);
+```
 
-seed = [vcat(95.0, [2.0, 63.0, 15.0, 0.1, 4.0])]
-solOptim = FitTMMO1DIsotropic(Transmittance(),
-                              seed, beam, Texp, layers;
-                              options=options, alg=SAMIN(),
-                              lb=0.1.*seed, ub=2.0.*seed)
+#### One oscillator
+```julia
+seed = [vcat(95.0, # thickness
+              [2.0, # high-frequency index
+               0.2, 11.0, 69.0, 3.0], # osc 1
+        ),
+]
 
-plot(PlotFitSpectrum(),
-     solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit,
-     xaxis=("Wavelength [nm]"), yaxis=("Transmittance"))
+solOptim = FitTMMOptics(
+    Transmittance(), seed, beam, Texp, layers;
+    options=options, alg=SAMIN(), lb=0.2.*seed, ub=2.0.*seed,
+)
+
+plot(FitSpectrum(),
+    solOptim.Beam.λ, solOptim.spectrumExp, solOptim.spectrumFit,
+    xaxis=("Wavelength [nm]"), yaxis=("Transmittance"),
+)
 gui()
 ```
 
-![Fit results](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerSc2O3_ForouhiBloomerModified.png "Fit results")
+![Fit results](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerSc2O3_ForouhiBloomer.png "Fit results")
