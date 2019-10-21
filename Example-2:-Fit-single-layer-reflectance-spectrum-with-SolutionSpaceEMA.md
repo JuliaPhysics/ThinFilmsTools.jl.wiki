@@ -111,7 +111,7 @@ solOptim = FitTMMOptics(
      options=options, alg=SAMIN(), lb=[0.8.*seed], ub=[1.2.*seed],
 )
 
-plot(FitSpectrum(), solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
+plot(FitSpectrum(), solOptim.Beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
 gui()
 ```
 
