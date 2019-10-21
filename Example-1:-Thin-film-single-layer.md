@@ -3,7 +3,7 @@ Here we will calculate the spectra of a single layer of SnO2 deposited onto a si
 The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/singleLayer.jl).
 
 ### Load modules
-We will use the `Plots` and `LaTeXStrings` packages for plotting and then load the modules for the calculations. The [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl) and [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) are part of ThinFilmsTools.jl and export the `RIdb` and `DF` modules, respectively to handle the builtin functions.
+We will use the `Plots` and `LaTeXStrings` packages for plotting and then load the modules for the calculations. The [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl) and [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) are part of ThinFilmsTools.jl and export the `RIdb` and `RI` modules, respectively to handle the builtin functions.
 
 ```julia
 using Plots, LaTeXStrings
@@ -26,9 +26,11 @@ beam = PlaneWave(λ, θ)
 Here we define the information for each layer of interest that will be used in the calculations. For each layer we let type `:GT` (geometrical or physical thickness, taken by default), the index of refraction `n` and the thickness `d`.
 
 ```julia
-layers = [LayerTMMO1DIso(RIdb.air(beam.λ)),
-          LayerTMMO1DIso(RIdb.sno2f(beam.λ); d=150., nλ0=RIdb.sno2f([beam.λ[150]])),
-          LayerTMMO1DIso(RIdb.silicon(beam.λ))]
+layers = [
+   LayerTMMO(RIdb.air(beam.λ)),
+   LayerTMMO(RIdb.sno2f(beam.λ); d=150., nλ0=RIdb.sno2f([beam.λ[150]])),
+   LayerTMMO(RIdb.silicon(beam.λ)),
+]
 ```
 
 ### Reference wavelength
@@ -38,20 +40,21 @@ layers = [LayerTMMO1DIso(RIdb.air(beam.λ)),
 ```
 
 ### Call the main script
-After defining the parameters we call the main function for it `TMMO1DIsotropic` and store the results in `sol`:
+After defining the parameters we call the main function for it `TMMOptics` and store the results in `sol`:
 
 ```julia
-sol = TMMO1DIsotropic(beam, layers; λ0=λ0)
+sol = TMMOptics(beam, layers; λ0=λ0)
 ```
 
 ### Optional examples to plot results
 The results can be plotted using some recipes and functions included in the package. For instance, for plotting the Reflectance, Transmittance and Absorbance spectra, we could do:
 
 ```julia
-plot(TMMOplotSpectra1D(), sol.Beam.λ,
-     [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(sol.Spectra.Rp.+sol.Spectra.Tp)],
+plot(Spectrum1D(),
+     sol.Beam.λ, [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(sol.Spectra.Rp.+sol.Spectra.Tp)],
      label=["Reflectance" "Transmittance" "Absorbance"],
-     line=([:solid :dash :dashdot]), grid=false)
+     line=([:solid :dash :dashdot]),
+)
 gui()
 ```
 
@@ -60,7 +63,7 @@ gui()
 And to plot the profile of indexes of refraction inside the structure:
 
 ```julia
-plot(TMMOplotNprofile(), sol)
+plot(RIprofile(), sol)
 gui()
 ```
 ![Example 1: Single layer](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/singleLayer-jl/Nprofile.png "Example 1: Single layer, Index of refraction profile")
