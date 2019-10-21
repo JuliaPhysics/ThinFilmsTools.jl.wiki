@@ -2,6 +2,8 @@ In this example, we will fit the optional input arguments of the fitting functio
 
 ![MC structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/InterferenceMicrocavity.png "MC structure")
 
+Here we will define only two layers plus the incident and emergent media, and pass to the fitting procedure an optional `order` argument that will tell the configuration of the system we want to calculate using the selected layers.
+
 The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitFabryPerotExp.jl).
 
 ### Load modules
