@@ -2,7 +2,7 @@ In this example, we will fit the optional input arguments of the fitting functio
 
 ![Interference Bragg](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/InterferencePhotonicCrystal.png "DBR")
 
-Here we will retrieve the thicknesses and the porosities of the porous silicon DBR from its experimental reflectance spectrum. We will see that, for a DBR made out of two layers (binary) we can set the optional input parameters `arrange=DBR()`, and `L = [9]` to define a DBR structure with 9 periods.
+Here we will define only two layers plus the incident and emergent media, and pass to the fitting procedure an optional `order` argument that will tell the configuration of the system we want to calculate using the selected layers.
 
 The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitPhotonicCrystalExp.jl).
 
