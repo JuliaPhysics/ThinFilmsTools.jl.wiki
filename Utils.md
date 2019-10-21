@@ -18,9 +18,10 @@ julia> Utils.Info()
      flattenArrays(x)
      arrayArrays(x, y)
      averagePolarisation(pol, Xp, Xs)
-     Gaussian(x, p)
-     Lorentzian(x, p)
-     Voigtian(x, p)
+     gaussian,
+     lorentzian,
+     voigtian,
+     Info
 ```
 
 Also, you can check the information per functions:
@@ -40,7 +41,7 @@ help?> Utils.bbRadiation
   Returns the spectral radiance (W·sr^-1·m^-3), given the
 wavelength (m) and the absolute temperature (K).
   
-  	B = bbRadiation(λ, T)
+  	B = Utils.bbRadiation(λ, T)
   
   		λ: range of wavelengths [m]
   		T: range of temperatures [K]
@@ -51,7 +52,7 @@ wavelength (m) and the absolute temperature (K).
 help?> Utils.Gaussian
   Multi peak Gaussian PDF curve.
   
-    modelg = Gaussian(x, p)
+    modelg = Utils.gaussian(x, p)
   
         x = vector with data of the x-axis
         p = [[p0], [A1, μ1, σ1], [A2, μ2, σ2],...]
