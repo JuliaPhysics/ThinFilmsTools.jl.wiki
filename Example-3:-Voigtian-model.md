@@ -41,7 +41,7 @@ plot(PlotFitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
 
-![Fit Voigtian single peak](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitCurveModelVoigtian1.png "Fit Voigtian single peak")
+![Fit Voigtian single peak](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitCurves/fitCurveModelVoigtian1.png "Fit Voigtian single peak")
 
 ### Voigtian: 2 peaks
 
@@ -56,4 +56,4 @@ plot(PlotFitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
 
-![Fit Voigtian double peak](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitCurveModelVoigtian2.png "Fit Voigtian double peak")
+![Fit Voigtian double peak](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitCurves/fitCurveModelVoigtian2.png "Fit Voigtian double peak")
