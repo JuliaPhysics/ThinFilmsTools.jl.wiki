@@ -30,7 +30,7 @@ where `odi` and `odf` are the lower and upper boundaries of the first parameter,
 
 ### LightSource type
 
-`beam::PlaneWave` can be constructed using the PlaneWave subtype of LightSource. It usually wraps the wavelength range, the angles of incidence and the polarisation. The main difference from the way used in TMMO1DIsotropic.jl is that you have to define the optional parameter p for the polarisation, which defaults to 0.5. The reason is that the optimisation is carried out over a single modelled spectrum which is basically calculated as a polarisation averaged using `beam.p` as weight. For more details see [PlaneWave](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure) structure inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
+`beam::PlaneWave` can be constructed using the PlaneWave subtype of LightSource. It usually wraps the wavelength range, the angles of incidence and the polarisation. The main difference from the way used in TMMOptics.jl is that you have to define the optional parameter p for the polarisation, which defaults to 0.5. The reason is that the optimisation is carried out over a single modelled spectrum which is basically calculated as a polarisation averaged using `beam.p` as weight. For more details see [PlaneWave](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure) structure inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
 
 ### Absolute experimental spectrum
 
@@ -42,19 +42,19 @@ This array has as many elements as `beam.λ`, i.e., the spectrum ranges the whol
 
 ### Information of the layers 
 
-The `layers` parameter has the information of the layers involved in the thin-film system. It is a column-wise array of three layers. For the SpaceSolutionEMA function, the system must be single-layered only: `length(vec(layers)) = 3`. The `typeof` first and third are `LayerTMMO1DIso` while the `typeof` of the second layer is `ModelFit`.
+The `layers` parameter has the information of the layers involved in the thin-film system. It is a column-wise array of three layers. For the SpaceSolutionEMA function, the system must be single-layered only: `length(vec(layers)) = 3`. The `typeof` first and third are `LayerTMMO` while the `typeof` of the second layer is `ModelFit`.
 
 The `ModelFit` structure will tell the function to fit the parameters of the model for the second layer and not the others.
 
 ### Output arguments
 
-`sol::SpaceSolutionEMA` is the solution structure with the following fields:
+`sol::NamedTuple` is the solution structure with the following fields:
 
 * `solSpace`: The matrix with objective function values for the whole space
 
 * `objfunMin`: The minimum value of the objective function found
 
-* `optOD`: The optimum value of optical thickness
+* `optOD`: The optimum value of the optical thickness
 
 * `optParams`: The optimum value of the other parameter
 
