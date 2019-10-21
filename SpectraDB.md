@@ -30,7 +30,7 @@ help?> SpectraDB.FPSpectrum
 thin film Fabry-Perot (MicroCavity stack) on a glass substrate.
 Interpolates for a valid input wavelength range.
   
-  	R = FPSpectrum(λ)
+  	R = SpectraDB.FPSpectrum(λ)
   
   		λ: wavelength range (nm), ∈ [200, 1125]
   		R: reflectance
@@ -40,7 +40,7 @@ help?> SpectraDB.HafniaSpectrum
 thin-film on a fused silica UV substrate. Interpolates for a valid
 input wavelength range.
   
-  	T = HafniaSpectrum(λ)
+  	T = SpectraDB.HafniaSpectrum(λ)
   
   		λ: wavelength range (nm), ∈ [190, 1100]
   		T: transmitance
