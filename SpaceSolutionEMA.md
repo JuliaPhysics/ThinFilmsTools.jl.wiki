@@ -68,5 +68,5 @@ The `ModelFit` structure will tell the function to fit the parameters of the mod
 
 * `p`: whole range of porosities explored
 
-* `beam`: information of the light used
+* `Beam`: information of the light used
 
