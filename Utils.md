@@ -23,7 +23,10 @@ julia> Utils.Info()
      gaussian(x, p)
      lorentzian(x, p)
      voigtian(x, p)
-     Info
+     Info()
+
+     To use any of these functions type: ?Utils.function
+
 ```
 
 Also, you can check the information per functions:
