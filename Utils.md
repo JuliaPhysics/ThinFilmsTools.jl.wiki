@@ -54,19 +54,58 @@ wavelength (m) and the absolute temperature (K).
   
   Source: https://en.wikipedia.org/wiki/Planck%27s_law
 
-help?> Utils.Gaussian
-  Multi peak Gaussian PDF curve.
+help?> Utils.gaussian
+  help?> Utils.gaussian
+  Multipeak Gaussian PDF curve.
   
-    modelg = Utils.gaussian(x, p)
+    modelg = gaussian(x, p)
   
         x = vector with data of the x-axis
-        p = [[p0], [A1, μ1, σ1], [A2, μ2, σ2],...]
+        p = [
+              [p0], # offset
+              [A1, μ1, σ1], # first peak
+              [A2, μ2, σ2], # second peak
+              ..., # so on
+            ]
             p0: offset of the total curve
             Ai: amplitude of peak i
-            μi: the position of peak i (mean or expectation of the distribution)
+            μi: position of peak i (mean or expectation of the distribution)
             σi: standard deviation of peak i
             i = 1,...,n
   
   Source: https://en.wikipedia.org/wiki/Normal_distribution
+
+help?> Utils.savitzkyGolay
+  Implementation of the Savitzky-Golay filter of window half-width M and degree N.
+  
+    y = Utils.savitzkyGolay(m, n, x)
+        m: is the number of points before and after to interpolate, the full width
+           of the window is 2m+1.
+        n: is the polynomial order (must be lower than window size).
+        x: unfiltered data vector.
+        y: filtered data vector.
+  
+    sgf = Utils.savitzkyGolay(m, n)
+            m: is the number of points before and after to interpolate, the full width
+               of the window is 2m+1.
+            n: is the polynomial order (must be lower than window size).
+            sgf: Savitzky-Golay filter object.
+                 Then you can use it as: sgf(x)
+  
+  Adapted from https://gist.github.com/jiahao/b8b5ac328c18b7ae8a17
+
+help?> Utils.savitzkyGolay2
+  Polynomial smoothing with the Savitzky Golay filters.
+  
+    ysmooth = Utils.savitzkyGolay2(m,n,x; deriv=0)
+  
+        x: array of noisy data to smooth
+        m: Window size must be an odd integer
+        n: Polynomial order must me lower than window size
+            deriv: Derivative order to slice out
+  
+        ysmooth: smoothed data
+  
+  Sources: https://github.com/BBN-Q/Qlab.jl/blob/master/src/SavitskyGolay.jl
 ```
 
