@@ -54,4 +54,4 @@ plot(PlotFitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
 
-![Fit Gaussian double peak](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitCurveModelGaussian2.png "Fit Gaussian double peak")
+![Fit Gaussian double peak](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitCurves/fitCurveModelGaussian2.png "Fit Gaussian double peak")
