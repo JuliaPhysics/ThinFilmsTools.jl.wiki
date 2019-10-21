@@ -39,7 +39,7 @@ plot(PlotFitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
 
-![Fit Lorentzian single peak](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitCurveModelLorentzian1.png "Fit Lorentzian single peak")
+![Fit Lorentzian single peak](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitCurves/fitCurveModelLorentzian1.png "Fit Lorentzian single peak")
 
 ### Lorentzian: 2 peaks
 
@@ -54,4 +54,4 @@ plot(PlotFitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
 
-![Fit Lorentzian double peak](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitCurveModelLorentzian2.png "Fit Lorentzian double peak")
+![Fit Lorentzian double peak](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitCurves/fitCurveModelLorentzian2.png "Fit Lorentzian double peak")
