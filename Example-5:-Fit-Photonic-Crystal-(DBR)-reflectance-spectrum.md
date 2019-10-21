@@ -10,8 +10,7 @@ The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTo
 ```julia
 using Optim
 using Plots
-pyplot(reuse=false, size=(640, 480), grid=false)
-closeall()
+pyplot()
 using ThinFilmsTools
 ```
 
@@ -34,15 +33,29 @@ Notice that in the previous examples, the layers to fit were guessed by their `M
 incident = RIdb.air(beam.λ)
 emergent = RIdb.silicon(beam.λ)
 
-layer1 = ModelFit(:looyengaspheresbin; N=(incident, emergent))
-layer2 = ModelFit(:looyengaspheresbin; N=(incident, emergent))
-layers = [ LayerTMMO1DIso(incident),
-           layer1,
-           layer2,
-           LayerTMMO1DIso(emergent) ]
+layer1 = ModelFit(:looyenga; N=(incident, emergent))
+layer2 = ModelFit(:looyenga; N=(incident, emergent))
+layers = [
+   LayerTMMO1DIso(incident),
+   layer1,
+   layer2,
+   LayerTMMO1DIso(emergent),
+]
 ```
 
-### Absolute reflectance spectrum to fit stored in SpectraDB
+### Set the order of the layers (build the system) to fit
+
+We will use the `order` optional argument to tell the program we want to fit a DBR using the layers as defined above. This way we do not need to define the whole bunch of layers.
+
+```julia
+order = [
+    1 # incident medium
+    repeat([2, 3], 9) # DBR
+    4 # substrate
+]
+```
+
+### Absolute reflectance spectrum to fit stored in `SpectraDB`
 
 ```julia
 Rexp = SpectraDB.BraggSpectrum(beam.λ)
@@ -51,17 +64,22 @@ Rexp = SpectraDB.BraggSpectrum(beam.λ)
 ### Optimisation
 
 ```julia
-options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5,
-                        show_trace=true, store_trace=true);
+options = Optim.Options(
+   g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=true,
+);
 
-seed = [[69, 0.54], [119.0, 0.77]]
-solOptim = FitTMMO1DIsotropic(Reflectance(),
-                              seed, beam, Rexp, layers;
-                              options=options, arrange=DBR(), L=[9],
-                              alg=SAMIN(), lb=0.5.*seed, ub=1.5.*seed)
+# Seeds for each ModelFit layer defined above (without alpha)
+seed = [
+    [69, 0.54], # layers[2]
+    [119.0, 0.77], # layers[3]
+]
 
-plot(PlotFitSpectrum(),
-     solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
+solOptim = FitTMMOptics(
+    Reflectance(), seed, beam, Rexp, layers;
+    order=order, options=options, alg=SAMIN(), lb=0.5.*seed, ub=1.5.*seed,
+)
+
+plot(FitSpectrum(), solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
 gui()
 ```
 
@@ -78,20 +96,26 @@ julia> solOptim.objfunMin
 1.3692797234845714e-5
 ```
 
-### Optimisation using the `α` parameter
+### Optimisation using `alpha=true`
 
-The fitting function allows using an optional input argument to tell the optimisation procedure to force the thicknesses of the layers to linearly decrease from the first layer up (interface with incident medium) to the last one (interface with the substrate). For some fabrication processes, this may work, for others not so much.
+The fitting function allows using an optional input argument to tell the optimisation procedure to force the thicknesses of the layers to linearly decrease from the first layer up (interface with the incident medium) to the last one (interface with the substrate). For some fabrication processes, this may work, for others not so much.
 
 Notice that the `seed2` now has another element, the third, which has the initial guess for the `α` parameter.
 
 ```julia
-seed2 = [[69, 0.54], [119.0, 0.77], [0.995]]
-solOptim2 = FitTMMO1DIsotropic(Reflectance(),
-                               seed2, beam, Rexp, layers;
-                               options=options, arrange=DBRAlpha(), L=[9],
-                               alg=SAMIN(), lb=0.5.*seed2, ub=1.5.*seed2)
-plot(PlotFitSpectrum(),
-     solOptim2.beam.λ, solOptim2.spectrumExp, solOptim2.spectrumFit)
+# Seeds for each ModelFit layer defined above plus the alpha (with alpha)
+seed2 = [
+    [69, 0.54], # layers[2]
+    [119.0, 0.77], # layers[3]
+    [0.995], # alpha
+]
+
+solOptim2 = FitTMMOptics(
+    Reflectance(), seed2, beam, Rexp, layers;
+    order=order, options=options, alg=SAMIN(), lb=0.5.*seed2, ub=1.5.*seed2, alpha=true,
+)
+
+plot(FitSpectrum(), solOptim2.Beam.λ, solOptim2.spectrumExp, solOptim2.spectrumFit)
 gui()
 ```
 
