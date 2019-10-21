@@ -8,7 +8,7 @@ The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTo
 
 ```julia
 using Plots
-pyplot(reuse=false, size=(640, 480), grid=false)
+pyplot()
 closeall()
 using Optim
 using ThinFilmsTools
@@ -37,9 +37,11 @@ incident = RIdb.air(beam.λ)
 emergent = RIdb.silicon(beam.λ)
 
 # Define the RI model to use
-layers = [ LayerTMMO1DIso(incident),
-           ModelFit(:looyengaspheresbin; N=(incident, emergent)),
-           LayerTMMO1DIso(emergent) ]
+layers = [
+   LayerTMMO(incident),
+   ModelFit(:looyenga; N=(incident, emergent)),
+   LayerTMMO(emergent),
+]
 ```
 
 ### Normalisation of reflectance spectrum
@@ -72,14 +74,19 @@ b = BoundariesFit(7000.0, 7300.0, 0.5, 0.65)
 # Brute force search
 sol = SolutionSpaceEMA(stype, b, beam, Rexp_norm, layers)
 
-plot(SpaceSolutionOFplot(),
+plot(SpaceSolution(),
      sol.od, sol.p, sol.solSpace,
-     xaxis=("Optical thickness [nm]"), yaxis=("Porosity"); num_levels=50)
+     xaxis=("Optical thickness [nm]"),
+     yaxis=("Porosity");
+     num_levels=50,
+)
 gui()
 
-plot(PlotFitSpectrum(),
+plot(FitSpectrum(),
      sol.beam.λ, sol.spectrumExp, sol.spectrumFit,
-     xaxis=("Wavelength [nm]"), yaxis=("Reflectance"))
+     xaxis=("Wavelength [nm]"),
+     yaxis=("Reflectance"),
+)
 gui()
 ```
 
@@ -89,21 +96,22 @@ gui()
 
 ### Optimisation using `Optim`
 
-The results from solution space are not optimal, but serve as a good initial guess for the optimisation algorithm.
+The results from solution space are not optimal but serve as a good initial guess for the optimisation algorithm.
 
 ```julia
 # Take the seed as the output from the 2D search
 seed = vcat(sol.optThickness, sol.optParams)
 
-options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5,
-                        store_trace=true, show_trace=true)
+options = Optim.Options(
+    g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, store_trace=true, show_trace=true,
+)
 
-solOptim = FitTMMO1DIsotropic(ftype, [seed], beam, Rexp_norm, layers;
-                              options=options, alg=SAMIN(), 
-                              lb=[0.8.*seed], ub=[1.2.*seed])
+solOptim = FitTMMOptics(
+     ftype, [seed], beam, Rexp_norm, layers;
+     options=options, alg=SAMIN(), lb=[0.8.*seed], ub=[1.2.*seed],
+)
 
-plot(PlotFitSpectrum(),
-     solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
+plot(FitSpectrum(), solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
 gui()
 ```
 
