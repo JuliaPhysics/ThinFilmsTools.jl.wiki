@@ -35,7 +35,7 @@ julia> ?
 help?> Utils.averagePolarisation
   Return the polarisation averaged spectrum.
   
-      X = averagePolarisation(pol, Xp, Xs)
+      X = Utils.averagePolarisation(pol, Xp, Xs)
   
           pol: indicates the polarisation (1.0 = p, 0.0 = s, between 0.0 and 1.0 = average)
           Xp: p/TM polarisation quantity (e.g. Rp)
