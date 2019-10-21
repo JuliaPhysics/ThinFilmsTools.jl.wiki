@@ -34,10 +34,12 @@ thresistances = [1.0e-8 1.5e-9 1.0e-12]
 We construct the system of layers where the heater is at the top and the substrate at the bottom.
 
 ```julia
-layers = [ LayerTOM(310.0, 1.0, 0.2e-6, 2.441e6), # heater
-           LayerTOM(1.0, 1.0, 1.0e-6, 2320*700.0), # specimen_1
-           LayerTOM(0.1, 1.0, 1.0e-6, 2320*700*0.1), # specimen_2
-           LayerTOM(160.0, 1.0, 525.0e-6, 2320*700.) ] # substrate
+layers = [
+   LayerTOM(310.0, 1.0, 0.2e-6, 2.441e6), # heater
+   LayerTOM(1.0, 1.0, 1.0e-6, 2320*700.0), # specimen_1
+   LayerTOM(0.1, 1.0, 1.0e-6, 2320*700*0.1), # specimen_2
+   LayerTOM(160.0, 1.0, 525.0e-6, 2320*700.), # substrate
+]
 hgeometry = HeaterGeometry(b, l, ρh)
 source = Source(p, f)
 ```
@@ -45,7 +47,7 @@ source = Source(p, f)
 ### Solve
 
 ```julia
-sol = ThreeOmegaMethod(layers, hgeometry, source, thresistances)
+sol = ThreeOmega(layers, hgeometry, source, thresistances)
 ```
 
 ### Plot results
