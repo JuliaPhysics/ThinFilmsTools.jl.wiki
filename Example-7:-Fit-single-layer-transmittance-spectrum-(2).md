@@ -72,6 +72,8 @@ plot(FitSpectrum(),
 gui()
 ```
 
+![Fit Single Layer TL 1 osc](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerHfO2_TaucLorentz.png "Fit TL One osc")
+
 ### Two oscillators
 
 ```julia
@@ -95,26 +97,4 @@ plot(FitSpectrum(),
 gui()
 ```
 
-### Three oscillators
-
-```julia
-seed3 = [vcat(195.0, # thickness
-              [4.0, # high-frequency permittivity
-               10.0, 7.0, 0.3, 3.0, # osc 1
-               1.5, 0.4, 0.3, 0.5, # osc 2
-               0.5, 0.1, 0.1, 0.1, # osc 3
-              ]
-        ),
-]
-
-solOptim3 = FitTMMOptics(
-    Transmittance(), seed3, beam, Texp, layers;
-    options=options, alg=SAMIN(), lb=0.1.*seed3, ub=10.0.*seed3,
-)
-
-plot(FitSpectrum(),
-    solOptim3.Beam.λ, solOptim3.spectrumExp, solOptim3.spectrumFit,
-    xaxis=("Wavelength [nm]"), yaxis=("Transmittance"),
-)
-gui()
-```
+![Fit Single Layer TL 2 osc](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerHfO2_TaucLorentz_2osc.png "Fit TL Two osc")
