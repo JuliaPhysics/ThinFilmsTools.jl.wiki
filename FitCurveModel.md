@@ -17,17 +17,24 @@ Examples are posted in the following pages, and the full code for them can be ob
 In order to use this module we can invoke as follow:
 
 ```julia
-solFC = FitCurveModel(model, x_data, y_data, seed;
-                      options=Optim.Options(), alg=SAMIN(),
-                      lb=-2.0.*seed, ub=2.0.*seed,
-                      σ::Array{T1,1}=ones(length(ydata)))
+solFC = FitCurveModel(
+          model,
+          x_data,
+          y_data,
+          seed;
+          options=Optim.Options(), 
+          alg=SAMIN(), 
+          lb=-2.0.*seed, 
+          ub=2.0.*seed, 
+          σ::Array{T1,1}=ones(length(ydata)),
+)
 ```
 
 ## Input arguments
 
 ### Model
 
-`model::Symbol` tells the function which type of model to use for the fitting. There are three models so far that you can check in the Utils module: `:Gaussian`, `:Lorentzian` and `:Voigtian`. Depending on the model you need to pass the right `seed`.
+`model::Symbol` tells the function which type of model to use for the fitting. There are three models so far that you can check in the Utils module: `:gaussian`, `:lorentzian` and `:voigtian`. Depending on the model you need to pass the right `seed`.
 
 ### Data
 
@@ -76,7 +83,7 @@ The parameters allowed in each model can be found in the [Utils](https://github.
 
 ## Output arguments
 
-`solFC::FitCurveModel` is a structure returned from the fitting process with the following fields:
+`solFC::NamedTuple` is a structure returned from the fitting process with the following fields:
 
   * `solution`: The status info from the Optim solver
   * `model`: Symbol with the model used in the fitting procedure
