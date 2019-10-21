@@ -6,7 +6,7 @@ The exported module is under the name `RI`, including the following functions:
 julia> using ThinFilmsTools
 julia> RI.Info()
 
-    Available indices of refraction models:" *
+    Available indices of refraction models:
     
         bruggeman(p, n; df=1/3) -> EMA
         looyenga(p, n; df=1/3) -> EMA
