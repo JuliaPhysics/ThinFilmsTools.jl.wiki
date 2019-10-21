@@ -2,18 +2,13 @@ In this example, we will fit the optional input arguments of the fitting functio
 
 ![MC structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/InterferenceMicrocavity.png "MC structure")
 
-Here we will retrieve the thicknesses and the porosities of the porous silicon MC from its experimental reflectance spectrum. We will see that for an MC made out of two layers (binary) we can set the optional input parameters `arrange=MC()`, and `L = [4, 4], Ld = [2]` to define an MC structure that has two DBRs with period size 4, wrapping a defect layer of size 2. The size of the defect layer indicates how many times this layer is repeated.
-
-By default, the defect layer is the same as that making up layer 1, i.e., the one interfacing the incident medium.
-
 The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitFabryPerotExp.jl).
 
 ### Load modules
 ```julia
 using Optim
 using Plots
-pyplot(reuse=false, size=(640, 480), grid=false)
-closeall()
+pyplot()
 using ThinFilmsTools
 ```
 
@@ -37,11 +32,28 @@ n1 = RIdb.air(beam.λ)
 n2 = RIdb.silicon(beam.λ)
 n3 = RIdb.glass(beam.λ)
 
-layers = [ LayerTMMO1DIso(n1),
-           ModelFit(:looyengaspheresbin; N=(n1, n2)),
-           ModelFit(:looyengaspheresbin; N=(n1, n2)),
-           LayerTMMO1DIso(n3) ]
+layers = [
+   LayerTMMO(n1),
+   ModelFit(:looyenga; N=(n1, n2)),
+   ModelFit(:looyenga; N=(n1, n2)),
+   LayerTMMO1DIso(n3),
+]
 ```
+
+### Set the order
+
+Set the order of the layers (build the system) with the layers
+
+```
+order = [1, # incident medium
+         2, 3, 2, 3, 2, 3, 2, 3, # top DBR of the MC
+         2, 2, # defect of the MC
+         3, 2, 3, 2, 3, 2, 3, 2, # bottom DBR of the MC
+         4, # substrate
+]
+```
+
+
 
 ### Absolute reflectance spectrum to fit stored in SpectraDB
 
@@ -52,17 +64,22 @@ Rexp = SpectraDB.FPSpectrum(beam.λ)
 ### Optimisation
 
 ```julia
-options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5,
-                        show_trace=true, store_trace=true);
+options = Optim.Options(
+   g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=true,
+);
 
-seed = [[119.0, 0.8], [76.0, 0.5]]
-solOptim = FitTMMO1DIsotropic(Reflectance(),
-                              seed, beam, Rexp, layers;
-                              options=options, arrange=MC1d(), L=[4, 4], Ld=[2],
-                              alg=SAMIN(), lb=0.5.*seed, ub=1.5.*seed)
+# Seeds for each ModelFit layer defined above (No alpha)
+seed = [
+    [119.0, 0.8], # layers[2]
+    [76.0, 0.5], # layers[3]
+]
 
-plot(PlotFitSpectrum(),
-     solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
+solOptim = FitTMMOptics(
+    Reflectance(), seed, beam, Rexp, layers;
+    order=order, options=options, alg=SAMIN(), lb=0.5.*seed, ub=1.5.*seed,
+)
+
+plot(FitSpectrum(), solOptim.Beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
 gui()
 ```
 
@@ -79,22 +96,26 @@ julia> solOptim.objfunMin
 0.0033145868585552725
 ```
 
-### Optimisation using the `α` parameter
+### Optimisation using `alpha=true`
 
 The fitting function allows using an optional input argument to tell the optimisation procedure to force the thicknesses of the layers to linearly decrease from the first layer up (interface with incident medium) to the last one (interface with the substrate). For some fabrication processes, this may work, for others not so much.
 
-Notice that the `seed2` now has another element, the third, which has the initial guess for the `α` parameter.
+Notice that the `seed2` now has another element, the third, which has the initial guess for the alpha parameter.
 
 ```julia
-seed2 = [[120, 0.8], [83.0, 0.5], [0.995]]
+# Seeds for each ModelFit layer defined above plus the alpha (with alpha)
+seed2 = [
+    [120, 0.8],
+    [83.0, 0.5],
+    [0.995], # alpha
+]
 
-solOptim2 = FitTMMO1DIsotropic(Reflectance(),
-                               seed2, beam, Rexp, layers;
-                               options=options, arrange=MC1dAlpha(), L=[4, 4], Ld=[2],
-                               alg=SAMIN(), lb=0.5.*seed2, ub=1.5.*seed2)
+solOptim2 = FitTMMOptics(
+    Reflectance(), seed2, beam, Rexp, layers;
+    order=order, options=options, alg=SAMIN(), lb=0.5.*seed2, ub=1.5.*seed2, alpha=true,
+)
 
-plot(PlotFitSpectrum(),
-     solOptim2.beam.λ, solOptim2.spectrumExp, solOptim2.spectrumFit)
+plot(FitSpectrum(), solOptim2.Beam.λ, solOptim2.spectrumExp, solOptim2.spectrumFit)
 gui()
 ```
 
