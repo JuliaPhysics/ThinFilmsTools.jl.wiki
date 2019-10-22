@@ -106,7 +106,7 @@ beam = PlaneWave(λ, θ; p=pol)
 
 If you are fitting a `specType = Reflectance()` then the input `Xexp` should be a reflectance spectrum, and if it is `specType = Transmittance()`, then the input should be a transmittance spectrum.
 
-This array has as many elements as `beam.λ`, i.e., the spectrum ranges the whole input wavelength.
+**This array has as many elements as `beam.λ`, i.e., the spectrum ranges the whole input wavelength**.
 
 ### Information of the layers
 
