@@ -74,7 +74,9 @@ options = Optim.Options(
     g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=true,
 );
 
-# Seeds of the ModelFit that appears in layers. The order here matters and the elements in each seed must match the number of elements accepted in the ModelFit layer used
+# Seeds of the ModelFit that appears in layers. The order here matters
+# and the elements in each seed must match the number of elements
+# accepted in the ModelFit layer used
 seed = [
     [100.0, 0.5], # intial guess for :looyenga model, layers[2]
     [100.0, 1.5, 0.23, 1.0, 0.0, 1.0, 1.0], # intial guess for :cauchyurbach model, layers[4]
