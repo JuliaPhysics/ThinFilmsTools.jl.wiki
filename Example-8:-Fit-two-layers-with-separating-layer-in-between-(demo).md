@@ -1,4 +1,4 @@
-Here we show how to fit the parameters of the of two layers separated by another one that is not fitted. We will construct a theoretical transmittance spectrum and fitted using two different models for each layer of interest.
+Here we show how to fit the parameters of the two layers separated by another one that is not fitted. We will construct a theoretical transmittance spectrum and fitted using two different models for each layer of interest.
 
 The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitInterLayersLooyengaCauchyUrbach.jl).
 
