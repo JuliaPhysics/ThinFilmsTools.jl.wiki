@@ -51,7 +51,9 @@ where `FitTMMOptics` is the main function to fit the optical constants.
 
 ### Type of spectrum to fit
 
-`specType::FitProcedure`, defines the type of spectrum to fit, taking values `Reflectance()` or `Transmittance()`. This indicates as well the input spectrum to compare to.
+`specType::FitProcedure`, defines the type of spectrum to fit, taking values `Reflectance()`, `Transmittance()` or `Ellipsometry()`. This indicates as well the input spectrum to compare to.
+
+Notice that for the `Ellipsometry()` option, the input parameters are the `Ψ` and `Δ` parameters in degrees. However, the optimisation will first transform them into the ratio `ρ = tan(Ψ)*exp(im*Δ)`, and then optimise the real and imaginary part of the ratio, as suggested in many textbooks (see, for instance, Handbook of ellipsometry, Tompkins and Irene 2005). This is done in order to avoid complications with the spectra given in degrees from many ellipsometers.
 
 ### Initial parameters
 
