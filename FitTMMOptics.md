@@ -4,7 +4,7 @@ The theory behind it is the same as the one developed for [TMMOptics](https://gi
 
 It uses the `mean(abs2.(Xexp .- X)./σ)` as the objective function, where `Xexp` and `X` are the experimental and modelled spectra, and `σ` is the standard deviation of the spectrum for each wavelength.
 
-So far, the `SAMIN()` (default) and `NelderMead()` gradient-free are the supported algorithms from [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/).
+So far, the `SAMIN()` (default), `LBFGS()` and `NelderMead()` are the supported algorithms from [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/). The `LBFGS()` requires the gradient to perform the optimisation, which can be avoided using the auto-differentiation from Optim.jl. This makes the optimisation computation heavier, but for two or three parameters, `LBFGS()` work well. Otherwise, the `SAMIN()` is the way to go as it supports boundaries to the parameters.
 
 **Note**: When using an effective medium approximation to fit a layer keep in mind that only two components can build up that layer, i.e., only two indices of refraction can be set per layer. This is not a restriction from the models (except for the Bruggeman and Monecke) since they accept multi-component input, but of the design.
 
@@ -136,9 +136,7 @@ Check [here](https://julianlsolvers.github.io/Optim.jl/stable/#user/config/) for
 
 ### Optimisation algorithm
 
-Since the optimisation of the thin film systems is different each time and for each system, using a gradient algorithm is more complicated to use. You can use the gradient using the numerical differentiation by it will take a long time. Another option is to calculate the gradient using [Zygote.jl](https://github.com/FluxML/Zygote.jl), but for now, we will stick to gradient-free options.
-
-`alg` contains the optimisation algorithm as defined by Optim.jl. By default uses `alg = SAMIN()`, which is the simulated annealing algorithm with bounds. More information [here](https://julianlsolvers.github.io/Optim.jl/stable/#algo/samin/). The other optimisation algorithm supported by the fitting procedure is the `alg = NelderMead()`, also available in Optim.jl. More information [here](https://julianlsolvers.github.io/Optim.jl/stable/#algo/nelder_mead/).
+`alg` contains the optimisation algorithm as defined by Optim.jl. By default uses `alg = SAMIN()`, which is the simulated annealing algorithm with bounds. More information [here](https://julianlsolvers.github.io/Optim.jl/stable/#algo/samin/). The other optimisation algorithms supported by the fitting procedure are the `NelderMead()` and `LBFGS()`, also available in Optim.jl. More information [here](https://julianlsolvers.github.io/Optim.jl/stable/).
 
 Every specific option as defined in Optim.jl for the chosen algorithm can be passed as well. For example, `alg = SAMIN(rt = 0.1)`.
 
