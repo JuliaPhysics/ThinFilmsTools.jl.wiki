@@ -2,7 +2,7 @@ This function is used in the fitting procedure, to fit a reflection or transmiss
 
 The theory behind it is the same as the one developed for [TMMOptics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics), as it uses the same functions. The idea of the package is to help with the construction of the system of interest and perform the optimisation of the thickness and the parameters of the index of refraction model. The models used here available within the [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) module.
 
-It uses the `mean(abs2.(Xexp .- X)./σ)` as the objective function, where `Xexp` and `X` are the experimental and modelled spectra, and `σ` is the standard deviation of the spectrum for each wavelength.
+By default uses the `mean(abs2.(Xexp .- X)./σ)` as the objective function, where `Xexp` and `X` are the experimental and modelled spectra, and `σ` is the standard deviation of the spectrum for each wavelength. Other metric options are available as well.
 
 So far, the `SAMIN()` (default), `LBFGS()` and `NelderMead()` are the supported algorithms from [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/). The `LBFGS()` requires the gradient to perform the optimisation, which can be avoided using the auto-differentiation from Optim.jl. This makes the optimisation computation heavier, but for two or three parameters, `LBFGS()` work well. Otherwise, the `SAMIN()` is the way to go as it supports boundaries to the parameters.
 
