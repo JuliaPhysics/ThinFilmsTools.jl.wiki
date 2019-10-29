@@ -39,6 +39,7 @@ ThinFilmsTools.jl depends on the following (non-in-Base) packages:
  * [Optim.jl](https://github.com/JuliaNLSolvers/Optim.jl/)
  * [QuadGK.jl](https://github.com/JuliaMath/QuadGK.jl)
  * [Interpolations.jl](https://github.com/JuliaMath/Interpolations.jl)
+ * [Polynomials.jl](https://github.com/JuliaMath/Polynomials.jl)
 
 ## Other interesting projects
 
