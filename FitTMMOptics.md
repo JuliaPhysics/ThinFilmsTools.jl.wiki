@@ -52,7 +52,7 @@ where `FitTMMOptics` is the main function to fit the optical constants.
 
 `specType::FitProcedure`, defines the type of spectrum to fit, taking values `Reflectance(Xexp)`, `Transmittance(Xexp)` or `Ellipsometry(Xexp)`. This indicates as well the input spectrum to compare to. All of these options are subtypes of `FitProcedure` and accept the experimental spectrum `Xexp` in one column for the `Reflectance(Xexp)` and `Transmittance(Xexp)` cases, and a two columns array for the `Ellipsometry(Xexp)` parameters: `Xexp = [Ψ Δ]`.
 
-Notice that for the `Ellipsometry()` option, the inputs are the `Ψ` and `Δ` parameters in degrees. However, the module will first transform them into the ratio `ρ = tan(Ψ)*exp(im*Δ)`, and then optimise the real and imaginary part of this ratio, as suggested in many textbooks (see, for instance, Handbook of ellipsometry, Tompkins and Irene 2005). This is done in order to avoid complications with the spectra given in degrees from many ellipsometers.
+Notice that for the `Ellipsometry([Ψ Δ])` option, the inputs are the `Ψ` and `Δ` parameters in degrees. However, the module will first transform them into the ratio `ρ = tan(Ψ)*exp(im*Δ)`, and then optimise the real and imaginary part of this ratio, as suggested in many textbooks (see, for instance, Handbook of ellipsometry, Tompkins and Irene 2005). This is done in order to avoid complications with the spectra given in degrees from many ellipsometers.
 
 **Xexp array has as many elements as `beam.λ`, i.e., the spectrum ranges the whole input wavelength**.
 
