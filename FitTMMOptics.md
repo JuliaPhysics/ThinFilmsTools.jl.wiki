@@ -34,7 +34,6 @@ solution = FitTMMOptics(
                specType,
                seed,
                beam,
-               Xexp, 
                layers;
                order=1:length(layers),
                σ=ones.(length(beam.λ)),
@@ -51,13 +50,15 @@ where `FitTMMOptics` is the main function to fit the optical constants.
 
 ### Type of spectrum to fit
 
-`specType::FitProcedure`, defines the type of spectrum to fit, taking values `Reflectance()`, `Transmittance()` or `Ellipsometry()`. This indicates as well the input spectrum to compare to.
+`specType::FitProcedure`, defines the type of spectrum to fit, taking values `Reflectance(Xexp)`, `Transmittance(Xexp)` or `Ellipsometry(Xexp)`. This indicates as well the input spectrum to compare to. All of these options are subtypes of `FitProcedure` and accept the experimental spectrum `Xexp` in one column for the `Reflectance(Xexp)` and `Transmittance(Xexp)` cases, and a two columns array for the `Ellipsometry(Xexp)` parameters: `Xexp = [Ψ Δ]`.
 
-Notice that for the `Ellipsometry()` option, the input are the `Ψ` and `Δ` parameters in degrees. However, the optimisation will first transform them into the ratio `ρ = tan(Ψ)*exp(im*Δ)`, and then optimise the real and imaginary part of the ratio, as suggested in many textbooks (see, for instance, Handbook of ellipsometry, Tompkins and Irene 2005). This is done in order to avoid complications with the spectra given in degrees from many ellipsometers.
+Notice that for the `Ellipsometry()` option, the inputs are the `Ψ` and `Δ` parameters in degrees. However, the module will first transform them into the ratio `ρ = tan(Ψ)*exp(im*Δ)`, and then optimise the real and imaginary part of this ratio, as suggested in many textbooks (see, for instance, Handbook of ellipsometry, Tompkins and Irene 2005). This is done in order to avoid complications with the spectra given in degrees from many ellipsometers.
+
+**Xexp array has as many elements as `beam.λ`, i.e., the spectrum ranges the whole input wavelength**.
 
 ### Initial parameters
 
-To optimise the parameters, you need to input and initial estimation of them. This is not a minor matter, as it is always better to know your system before performing the optimisation and input the best initial guess as possible. This indeed will help to a faster optimisation process and also to a better physical meaning of the parameters. You can always try to simulate your system first with [TMMOptics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics) have an idea of where you are standing at. 
+To optimise the parameters, you need to input and initial estimation of them. This is not a minor matter, as it is always better to know your system before performing the optimisation and input the best initial guess as possible. This indeed will help to a faster optimisation process and also to a better physical meaning of the parameters. You can always try to simulate your system first with [TMMOptics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics) have an idea of where you are standing. 
 
 The `seed::Array{Array{Float64,1},1}` is constructed in a special way to cope with the quirks of the package. For instance, for a single layer on a substrate, we could do:
 
@@ -101,14 +102,6 @@ For example:
 pol = 1.0 # p/TM spectrum
 beam = PlaneWave(λ, θ; p=pol)
 ```
-
-### Absolute experimental spectrum (target)
-
-`Xexp::Array{Float64,1}`, is the targeted spectrum to fit. Every iteration will compare the theoretical spectrum built up with the index of refraction model and thickness to `Xexp`.
-
-If you are fitting a `specType = Reflectance()` then the input `Xexp` should be a reflectance spectrum, and if it is `specType = Transmittance()`, then the input should be a transmittance spectrum.
-
-**This array has as many elements as `beam.λ`, i.e., the spectrum ranges the whole input wavelength**.
 
 ### Information of the layers
 
