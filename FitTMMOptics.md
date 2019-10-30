@@ -41,6 +41,8 @@ solution = FitTMMOptics(
                alg=SAMIN(),
                lb=0.5.*xinit,
                ub=1.5.*xinit,
+               alpha=false,
+               oftype=MeanAbs(),
 )
 ```
 
@@ -151,7 +153,7 @@ layers = [
 ]
 ```
 
-The numbers commented on each line are the index used to define the order in which you want them to appear:
+The numbers commented on each line are the indices used to define the order in which you want them to appear:
 ```julia
 order = [1 # incident medium
          repeat([2, 3], 9) # DBR
@@ -160,6 +162,35 @@ order = [1 # incident medium
 ```
 
 In this case, we construct the DBR using a period of 9 with the second and third layers. This way, you can pass this into the main function, and the thin-film system to fit will be that in order using the layers defined above.
+
+### Monotonic decrease of thickness
+
+For a multilayer case depending on your fabrication process (particularly, top-bottom) it can be considered that the thickness of each layer decreases as the thin-film grows into the substrate. This can be taken into account by setting `alpha=true`. Also, you need to add the initial guess for this parameter at the end of the `seed` input. For instance, if you want to fit the thicknesses and porosity of a binary Bragg reflector, you can set `alpha=true` and the `seed` as:
+```julia
+seed = [
+   [300.0, 0.8], # layer 1 of the DBR
+   [50.0, 0.5], # layer 2 of the DBR
+   [0.95], # alpha
+]
+```
+
+By default, `alpha=false`.
+
+### Metric of the objective function
+
+You can set the metric to consider in the objective function to optimise the spectrum. By default, `oftype=MeanAbs()`, but it can also be set to `SumAbs()` and `SumMeanAbs()`. Consider the modelled spectrum `X` and the experimental spectrum `Xexp`:
+```julia
+_absq = abs2.(X .- Xexp)./σ
+_mse = mean(_absq, dims=1)
+_sse = sum(_absq, dims=1)
+```
+
+Then the metrics are calculated as:
+```julia
+MeanAbs() -> mean(_absq)
+SumAbs() -> sum(_absq)
+SumMeanAbs() -> sqrt(sum(_mse + _sse)/size(Xexp, 1))
+```
 
 ## Output argument
 
