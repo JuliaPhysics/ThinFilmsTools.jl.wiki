@@ -6,7 +6,7 @@ By default uses the `mean(abs2.(Xexp .- X)./σ)` as the objective function, wher
 
 So far, the `SAMIN()` (default), `LBFGS()` and `NelderMead()` are the supported algorithms from [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/). The `LBFGS()` requires the gradient to perform the optimisation, which can be avoided using the auto-differentiation from Optim.jl. This makes the optimisation computation heavier, but for two or three parameters, `LBFGS()` work well. Otherwise, the `SAMIN()` is the way to go as it supports boundaries to the parameters.
 
-If one knows well the system to fit and what the parameters look like, then you can try the `LBFGS()` straightaway. However, if one is lost about the values of the parameters, the best choice is the `SAMIN()` and patience. For convergence speed on `SAMIN()` one can play with the algorithm's options.
+If one knows well the system to fit and what the parameters look like, then you can try the `LBFGS()` right away. However, if one is lost about the values of the parameters, the best choice is the `SAMIN()` and patience. For convergence speed on `SAMIN()` one can play with the algorithm's options.
 
 **Note**: When using an effective medium approximation to fit a layer keep in mind that only two components can build up that layer, i.e., only two indices of refraction can be set per layer. This is not a restriction from the models (except for the Bruggeman and Monecke) since they accept multi-component input, but of the design.
 
