@@ -17,12 +17,11 @@ julia> RI.Info()
         gem(x, n) -> EMA
         sellmeier(x, λ)
         cauchyurbach(x, λ)
-        drudelorentz(x, λ)
-        tauclorentz(x, λ)
-        forouhibloomer(x, λ)
-        forouhibloomermodified(x, λ)
-        lorentzplasmon(x, λ)
-        codylorentz(x, λ; cme=:dipole)
+        drudelorentz(x, ħω)
+        tauclorentz(x, ħω)
+        forouhibloomer(x, ħω)
+        lorentzplasmon(x, ħω)
+        codylorentz(x, ħω; cme=:dipole)
 
         To use any of these functions type: ?RI.function
 	
