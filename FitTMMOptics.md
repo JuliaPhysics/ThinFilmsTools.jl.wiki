@@ -4,7 +4,7 @@ The theory behind it is the same as the one developed for [TMMOptics](https://gi
 
 By default uses the `mean(abs2.(Xexp .- X)./σ)` as the objective function, where `Xexp` and `X` are the experimental and modelled spectra, and `σ` is the standard deviation of the spectrum for each wavelength. Other metric options are available as well.
 
-So far, the `SAMIN()` (default), `LBFGS()` and `NelderMead()` are the supported algorithms from [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/). The `LBFGS()` requires the gradient to perform the optimisation, which can be avoided using the auto-differentiation from Optim.jl. This makes the optimisation computation heavier, but for two or three parameters, `LBFGS()` work well. Otherwise, the `SAMIN()` is the way to go as it supports boundaries to the parameters.
+So far, the `SAMIN()` (default), `LBFGS()`, `NewtonTrustRegion()` and `NelderMead()` are the supported algorithms from [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/). The `LBFGS()` and `NewtonTrustRegion()` require the jacobian (gradient) and hessian to perform the optimisation, but the procedure run using the auto-differentiation from Optim.jl. This makes the optimisation computation heavier, but for two or three parameters, `LBFGS()` and `NewtonTrustRegion()` work well. Otherwise, the `SAMIN()` is the way to go as it supports boundaries to the parameters.
 
 If one knows well the system to fit and what the parameters look like, then you can try the `LBFGS()` right away. However, if one is lost about the values of the parameters, the best choice is the `SAMIN()` and patience. For convergence speed on `SAMIN()` one can play with the algorithm's options.
 
