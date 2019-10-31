@@ -208,6 +208,6 @@ The `solution` is a NamedTuple structure with the following fields:
 
  * `objfunMin`: Optimum value of objective function MSE
 
- * `beam`: Structure of the light used
+ * `Beam`: Structure of the light used
 
  * `fitOptions`: NamedTuple with information about the fitting procedure
