@@ -191,7 +191,7 @@ Then the metrics are calculated as:
 ```julia
 MeanAbs() -> mean(_absq)
 SumAbs() -> sum(_absq)
-SumMeanAbs() -> sqrt(sum(_mse + _sse)/size(Xexp, 1)) -> approximated to χ
+SumMeanAbs() -> sqrt(sum(_mse + _sse)/size(Xexp, 1)) -> approximated to χ²
 ```
 
 ## Output argument
