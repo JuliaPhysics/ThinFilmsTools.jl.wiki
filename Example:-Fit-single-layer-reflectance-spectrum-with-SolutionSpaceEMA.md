@@ -9,14 +9,8 @@ The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTo
 ```julia
 using Plots
 pyplot()
-closeall()
-using Optim
 using ThinFilmsTools
-```
-
-### Type of spectrum
-```julia
-stype = Reflectance()
+using Optim
 ```
 
 ### Light source
@@ -39,7 +33,7 @@ emergent = RIdb.silicon(beam.λ)
 # Define the RI model to use
 layers = [
    LayerTMMO(incident),
-   ModelFit(:looyenga; N=(incident, emergent)),
+   ModelFit(:looyenga; N=(ninc=incident, nhost=emergent)),
    LayerTMMO(emergent),
 ]
 ```
@@ -55,7 +49,7 @@ Rexp = SpectraDB.SL2ExpSpectrum(beam.λ)
 Rref = SpectraDB.SL2RefSpectrum(beam.λ)
 
 # Theoretical reflectance spectrum for the reference
-Rthe = TheoreticalSpectrum(stype, beam, incident, emergent)
+Rthe = TheoreticalSpectrum(Reflectance(), beam, incident, emergent)
 
 # Calculate the absolute normalised measured spectra to fit 
 Rexp_norm = NormalizeReflectance(beam.λ, [beam.λ Rexp], [beam.λ Rthe], [beam.λ Rref])
@@ -72,7 +66,7 @@ When using `SolutionSpaceEMA`, remember that the instead of fitting the thicknes
 b = BoundariesFit(7000.0, 7300.0, 0.5, 0.65)
 
 # Brute force search
-sol = SolutionSpaceEMA(stype, b, beam, Rexp_norm, layers)
+sol = SolutionSpaceEMA(Reflectance(Rexp_norm), b, beam, layers)
 
 plot(SpaceSolution(),
      sol.od, sol.p, sol.solSpace,
@@ -103,11 +97,11 @@ The results from solution space are not optimal but serve as a good initial gues
 seed = vcat(sol.optThickness, sol.optParams)
 
 options = Optim.Options(
-    g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, store_trace=true, show_trace=true,
+    g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, store_trace=true, show_trace=false,
 )
 
 solOptim = FitTMMOptics(
-     ftype, [seed], beam, Rexp_norm, layers;
+     Reflectance(Rexp_norm), [seed], beam, layers;
      options=options, alg=SAMIN(), lb=[0.8.*seed], ub=[1.2.*seed],
 )
 
