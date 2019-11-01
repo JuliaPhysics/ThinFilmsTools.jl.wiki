@@ -74,3 +74,14 @@ gui()
 ```
 
 ![Fit results](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitLayerSc2O3_ForouhiBloomer.png "Fit results")
+
+The results are as follow:
+
+```julia
+julia> solOptim.optParams
+1-element Array{Array{Float64,1},1}:
+  [90.88655754983442, 1.66146996602935, 4.46759332648431, 0.1259720051120285, 16.050999236624072, 65.05502550184274]
+
+julia> solOptim.objfunMin
+5.3174022618089364e-5
+```
