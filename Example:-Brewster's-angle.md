@@ -10,7 +10,7 @@ We will use the `Plots` and main modules for calculation and plotting:
 
 ```julia
 using Plots, LaTeXStrings
-pyplot(reuse=false, grid=false)
+pyplot()
 using ThinFilmsTools
 ```
 
@@ -29,9 +29,9 @@ beam = PlaneWave(λ, θ)
 Here, we notice that `λ` is outside the range, but instead of specifying the `nλ0` parameter in the second layer, we use the one by default, since there is only one wavelength. Also, we simulate the systems with three layers although we are actually interested in the interface of the first two, for which put different thicknesses in the last two.
 
 ```julia
-layers = [ LayerTMMO1DIso(RIdb.dummy(beam.λ, 1., 0.)),
-           LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.5, 0.); d=10.),
-           LayerTMMOor1DIso(RIdb.dummy(beam.λ, 1.5, 0.)) ]
+layers = [ LayerTMMO(RIdb.dummy(beam.λ, 1., 0.)),
+           LayerTMMO(RIdb.dummy(beam.λ, 1.5, 0.); d=10.),
+           LayerTMMO(RIdb.dummy(beam.λ, 1.5, 0.)) ]
 ```
 
 ### Reference wavelength
@@ -42,10 +42,10 @@ layers = [ LayerTMMO1DIso(RIdb.dummy(beam.λ, 1., 0.)),
 
 ### Call the main script
 
-After defining the parameters we call the main function for it `TMMO1DIsotropic` and store the results in sol:
+After defining the parameters we call the main function for it `TMMOptics` and store the results in `sol`:
 
 ```julia
-sol = TMMO1DIsotropic(beam, layers; λ0=λ0)the
+sol = TMMOptics(beam, layers; λ0=λ0)
 ```
 
 ### Optional examples to plot results
@@ -53,7 +53,7 @@ sol = TMMO1DIsotropic(beam, layers; λ0=λ0)the
 We plot the reflectance for both polarizations and the ratio:
 
 ```julia
-plot(TMMOplotSpectraAngle1D(), 
+plot(SpectrumAngle1D(), 
      sol.Beam.θ, [sol.Spectra.Rp[1,:], sol.Spectra.Rs[1,:],
      sol.Spectra.Rs[1,:]./sol.Spectra.Rp[1,:]./1000.],
      label=["p-wave" "s-wave" "(Rs/Rp)/1000"],
@@ -68,7 +68,7 @@ gui()
 And we plot the refractive index profile
 
 ```julia
-plot(TMMOplotNprofile(), sol)
+plot(RIprofile(), sol)
 gui()
 ```
 
