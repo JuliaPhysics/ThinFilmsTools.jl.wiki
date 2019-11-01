@@ -33,13 +33,13 @@ Notice that in the previous examples, the layers to fit were guessed by their `M
 incident = RIdb.air(beam.λ)
 emergent = RIdb.silicon(beam.λ)
 
-layer1 = ModelFit(:looyenga; N=(incident, emergent))
-layer2 = ModelFit(:looyenga; N=(incident, emergent))
+layer1 = ModelFit(:looyenga; N=(ninc=incident, nhost=emergent))
+layer2 = ModelFit(:looyenga; N=(ninc=incident, nhost=emergent))
 layers = [
-   LayerTMMO1DIso(incident),
+   LayerTMMO(incident),
    layer1,
    layer2,
-   LayerTMMO1DIso(emergent),
+   LayerTMMO(emergent),
 ]
 ```
 
@@ -65,7 +65,7 @@ Rexp = SpectraDB.BraggSpectrum(beam.λ)
 
 ```julia
 options = Optim.Options(
-   g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=true,
+   g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=false,
 );
 
 # Seeds for each ModelFit layer defined above (without alpha)
@@ -75,7 +75,7 @@ seed = [
 ]
 
 solOptim = FitTMMOptics(
-    Reflectance(), seed, beam, Rexp, layers;
+    Reflectance(Rexp), seed, beam, layers;
     order=order, options=options, alg=SAMIN(), lb=0.5.*seed, ub=1.5.*seed,
 )
 
@@ -111,7 +111,7 @@ seed2 = [
 ]
 
 solOptim2 = FitTMMOptics(
-    Reflectance(), seed2, beam, Rexp, layers;
+    Reflectance(Rexp), seed2, beam, layers;
     order=order, options=options, alg=SAMIN(), lb=0.5.*seed2, ub=1.5.*seed2, alpha=true,
 )
 
