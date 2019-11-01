@@ -26,7 +26,7 @@ Examples are posted in the following pages, and the full code for them can be ob
   * [Example: Fit Fabry-Perot (microcavity) reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-Fabry-Perot-(microcavity)-reflectance-spectrum)
  * [Example: Fit single layer transmittance spectrum (2)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-transmittance-spectrum-(2))
  * [Example: Fit two layers with separating layer in between (demo)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-two-layers-with-separating-layer-in-between-(demo))
- * [Example: Fit single layer ellipsometry (tantala)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-ellipsometry-tantala)
+ * [Example: Fit single layer ellipsometry 1](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-ellipsometry-1)
 
 
 ## Usage and description
