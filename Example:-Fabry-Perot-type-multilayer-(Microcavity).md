@@ -25,39 +25,41 @@ beam = PlaneWave(λ, θ)
 The way is constructed, the defect has to be written one by one. Here, we define a defect layer with ten times the optical thickness of layer 1. To do this, we write down `l1` ten times by concatenating the left-side mirror with the defect using `repeat([l1], 1, 10)` and the right-side mirror. The `repeat([l1], 1, 10)` conveniently allows repeating the `l1` the number of times we want.
 
 ```julia
-l0 = LayerTMMO1DIso(RIdb.air(beam.λ))
-l1 = LayerTMMO1DIso(RI.looyengaspheresbin(0.86,RIdb.air(beam.λ),RIdb.silicon(beam.λ)); type=:OT, d=1/4.)
-l2 = LayerTMMO1DIso(RI.looyengaspheresbin(0.54,RIdb.air(beam.λ),RIdb.silicon(beam.λ)); type=:OT, d=1/4.)
-l3 = LayerTMMO1DIso(RIdb.glass(beam.λ./1e3))
+n1 = RIdb.air(beam.λ)
+n2 = RIdb.silicon(beam.λ)
+l0 = LayerTMMO(n1)
+l1 = LayerTMMO(RI.looyenga([0.86 1.0-0.86],[n1 n2]); type=:OT, d=1.0/4.0)
+l2 = LayerTMMO(RI.looyenga([0.54 1.0-0.54],[n1 n2]); type=:OT, d=1.0/4.0)
+l3 = LayerTMMO(RIdb.glass(beam.λ./1e3)) # λ for glass input in micrometers
 layers = vec([l0 l1 l2 l1 l2 l1 l2 l1 l2 repeat([l1], 1, 10) l2 l1 l2 l1 l2 l1 l2 l1 l3])
 ```
 
 ### Reference wavelength
 
 ```julia
-λ0 = 730. 
+λ0 = 730.0 
 ```
 
 ### Solve
 ```julia
-sol = TMMO1DIsotropic(beam, layers; λ0 =λ0, emfflag=true, h=10)
+sol = TMMOptics(beam, layers; λ0 =λ0, emfflag=true, h=10)
 ```
 
 ### Optional examples to plot results
 
 ```julia
-plot(TMMOplotSpectra1D(),
+plot(Spectrum1D(),
      sol.Beam.λ, [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(sol.Spectra.Rp.+sol.Spectra.Tp)],
      label=["Reflectance" "Transmittance" "Absorbance"],
      line=([:solid :dash :dashdot]), xlims=(sol.Beam.λ[1], sol.Beam.λ[end]),
      yaxis=("Transmittance", (0.,1.0)));
 gui()
 
-plot(TMMOplotEMF2D(),
+plot(EMF2D(),
      sol.Beam.λ, sol.Misc.ℓ, sol.Field.emfp[:,1,:])
 gui()
 
-plot(TMMOPlotNprofile(), sol)
+plot(RIprofile(), sol)
 gui()
 ```
 
