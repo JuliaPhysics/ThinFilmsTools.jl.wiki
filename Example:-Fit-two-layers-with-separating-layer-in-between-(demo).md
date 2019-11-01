@@ -27,7 +27,7 @@ function glass_transmittance(beam, incident, emergent)
         LayerTMMO(emergent),
     ]
     sol = TMMOptics(beam, layers)[1]
-    return beam.p.*sol.Tp .+ (1.0 - beam.p).*sol.Ts
+    return vec(beam.p.*sol.Tp .+ (1.0 - beam.p).*sol.Ts)
 end
 ##
 ```
@@ -55,7 +55,7 @@ emergent = RIdb.silicon(beam.λ)
 # Define the RI model to use
 layers = [
     LayerTMMO(incident), # 1
-    ModelFit(:looyenga; N=(incident, emergent)), # 2
+    ModelFit(:looyenga; N=(ninc=incident, nhost=emergent)), # 2
     LayerTMMO(RIdb.glass(beam.λ./1e3); d=300.), # 3
     ModelFit(:cauchyurbach), # 4
     LayerTMMO(emergent), # 5
@@ -71,7 +71,7 @@ Texp = glass_transmittance(beam, incident, emergent)
 
 ```julia
 options = Optim.Options(
-    g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=true,
+    g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=false,
 );
 
 # Seeds of the ModelFit that appears in layers. The order here matters
@@ -83,7 +83,7 @@ seed = [
 ]
 
 solOptim = FitTMMOptics(
-    Transmittance(), seed, beam, Texp, layers;
+    Transmittance(Texp), seed, beam, layers;
     options=options, alg=SAMIN(), lb=0.5.*seed, ub=1.5.*seed,
 )
 
