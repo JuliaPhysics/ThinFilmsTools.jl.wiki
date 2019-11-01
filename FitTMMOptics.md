@@ -18,14 +18,16 @@ The structures used here are very much the same as those in the `TMMOptics` to c
 
 Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
 
-  * [Example 1: Fit single layer reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-1:-Fit-single-layer-reflectance)
-  * [Example 2: Fit single layer reflectance spectrum with SolutionSpaceEMA](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-2:-Fit-single-layer-reflectance-spectrum-with-SolutionSpaceEMA)
-  * [Example 3: Fit two layers reflectance spectrum (demo)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-3:-Fit-two-layers-reflectance-spectrum-(demo))
-  * [Example 4: Fit single layer transmittance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-4:-Fit-single-layer-transmittance-spectrum)
-  * [Example 5: Fit Photonic-Crystal (DBR) reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-5:-Fit-Photonic-Crystal-(DBR)-reflectance-spectrum)
-  * [Example 6: Fit Fabry-Perot (microcavity) reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-6:-Fit-Fabry-Perot-(microcavity)-reflectance-spectrum)
- * [Example 7: Fit single layer transmittance spectrum (2)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-7:-Fit-single-layer-transmittance-spectrum-(2))
- * [Example 8: Fit two layers with separating layer in between (demo)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-8:-Fit-two-layers-with-separating-layer-in-between-(demo))
+  * [Example: Fit single layer reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-reflectance)
+  * [Example: Fit single layer reflectance spectrum with SolutionSpaceEMA](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-reflectance-spectrum-with-SolutionSpaceEMA)
+  * [Example: Fit two layers reflectance spectrum (demo)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-two-layers-reflectance-spectrum-(demo))
+  * [Example: Fit single layer transmittance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-transmittance-spectrum)
+  * [Example: Fit Photonic-Crystal (DBR) reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-Photonic-Crystal-(DBR)-reflectance-spectrum)
+  * [Example: Fit Fabry-Perot (microcavity) reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-Fabry-Perot-(microcavity)-reflectance-spectrum)
+ * [Example: Fit single layer transmittance spectrum (2)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-transmittance-spectrum-(2))
+ * [Example: Fit two layers with separating layer in between (demo)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-two-layers-with-separating-layer-in-between-(demo))
+ * [Example: Fit single layer ellipsometry (tantala)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-ellipsometry-tantala)
+
 
 ## Usage and description
 
