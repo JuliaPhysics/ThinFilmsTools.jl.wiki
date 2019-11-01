@@ -6,7 +6,7 @@ The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTo
 
 ```julia
 using Plots, LaTeXStrings
-pyplot(reuse=false, grid=false)
+pyplot()
 using ThinFilmsTools
 ```
 
@@ -33,23 +33,23 @@ beam = PlaneWave(λ, θ)
 
 ### Build up layers
 ```julia
-l0 = LayerTMMO1DIso(RIdb.air(beam.λ))
-l1 = LayerTMMO1DIso(RIdb.dummy(beam.λ, 4.6, 0.); d=800.)
-l2 = LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.6, 0.); d=1650.)
-l3 = LayerTMMO1DIso(nacl.(beam.λ)) # Notice the "." in nacl to use the array input
+l0 = LayerTMMO(RIdb.air(beam.λ))
+l1 = LayerTMMO(RIdb.dummy(beam.λ, 4.6, 0.); d=800.)
+l2 = LayerTMMO(RIdb.dummy(beam.λ, 1.6, 0.); d=1650.)
+l3 = LayerTMMO(nacl.(beam.λ)) # Notice the "." in nacl to use the array input
 layers = [l0, l1, l2, l1, l2, l1, l2, l1, l2, l1, l3]
 ```
 
 ### Reference wavelength
 
 ```julia
-λ0 = 12000.
+λ0 = 12000.0
 ```
 
 ### Solve
 
 ```julia
-sol = TMMO1DIsotropic(beam, layers; λ0=λ0, pbgflag=true)
+sol = TMMOptics(beam, layers; λ0=λ0, pbgflag=true)
 ```
 
 ### Optional examples to plot results
@@ -57,20 +57,20 @@ sol = TMMO1DIsotropic(beam, layers; λ0=λ0, pbgflag=true)
 Let's first plot the spectra for 0, 45 and 80 degrees:
 
 ```julia
-t45 = findmin(abs.(sol.Beam.θ .- 45.0))[2][1]
-t80 = findmin(abs.(sol.Beam.θ .- 80.0))[2][1]
+t45 = Utils.findClosest(sol.Beam.θ, 45.0)
+t80 = Utils.findClosest(sol.Beam.θ, 80.0)
 
-p1 = plot(TMMOplotSpectra1D(),
+p1 = plot(Spectrum1D(),
           sol.Beam.λ, [sol.Spectra.Rp[:,1,:], sol.Spectra.Rs[:,1,:]],
           label=["p-wave" "s-wave"], yaxis=("Reflectance", (0., 1.)),
           xlims=(sol.Beam.λ[1], sol.Beam.λ[end]),
           title=(L"$\theta$ = 0 [$\degree$]"));
-p2 = plot(TMMOplotSpectra1D(),
+p2 = plot(Spectrum1D(),
           sol.Beam.λ, [sol.Spectra.Rp[:,t45,:], sol.Spectra.Rs[:,t45,:]],
           label=["p-wave" "s-wave"], yaxis=("Reflectance", (0., 1.)),
           xlims=(sol.Beam.λ[1], sol.Beam.λ[end]),
           title=(L"$\theta$ = 45 [$\degree$]"));
-p3 = plot(TMMOplotSpectra1D(),
+p3 = plot(Spectrum1D(),
           sol.Beam.λ, [sol.Spectra.Rp[:,t80,:], sol.Spectra.Rs[:,t80,:]],
           label=["p-wave" "s-wave"], yaxis=("Reflectance", (0., 1.)),
           xlims=(sol.Beam.λ[1], sol.Beam.λ[end]),
@@ -84,11 +84,11 @@ gui()
 And now let's plot the reflectance for both polarization on the entire range of angles:
 
 ```julia
-plot(TMMOplotSpectra2D(),
+plot(Spectrum2D(),
      sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rp,
      title=("p-wave Reflectance"))
 gui()
-plot(TMMOplotSpectra2D(),
+plot(Spectrum2D(),
      sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rs,
      title=("s-wave Reflectance"))
 gui()
@@ -102,7 +102,7 @@ gui()
 The refractive index profile
 
 ```julia
-plot(TMMOplotNprofile(), sol)
+plot(RIprofile(), sol)
 gui()
 ```
 
@@ -111,7 +111,7 @@ gui()
 And the photonic dispersion
 
 ```julia
-plot(TMMOPlotDispersion2Dalt(), sol.Bloch)
+plot(PBGDispersion2Dalt(), sol.Bloch)
 gui()
 ```
 
