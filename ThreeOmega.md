@@ -8,9 +8,9 @@ Details about the main structures to construct the models can be found in [Commo
 
 Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
 
-  * [Example 1: Heater on a substrate](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-1:-Heater-on-a-substrate-(single-layer))
-  * [Example 2: Heater on two layers](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-2:-Heater-on-two-layers)
-  * [Example 3: Heater on three layers](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-3:-Heater-on-three-layers)
+  * [Example: Heater on a substrate](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Heater-on-a-substrate-(single-layer))
+  * [Example: Heater on two layers](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Heater-on-two-layers)
+  * [Example: Heater on three layers](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Heater-on-three-layers)
 
 ## Usage and description
 
