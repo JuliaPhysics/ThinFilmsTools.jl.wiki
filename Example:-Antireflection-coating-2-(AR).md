@@ -6,7 +6,7 @@ The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTo
 
 ```julia
 using Plots, LaTeXStrings
-pyplot(reuse=false, grid=false)
+pyplot()
 using ThinFilmsTools
 ```
 
@@ -25,15 +25,19 @@ beam = PlaneWave(λ, θ)
 We have two different systems of AR with active layers being tantalum oxide and yttrium oxide, respectively. Here we explicitly defined the thicknesses as quarter and half-wavelength.
 
 ```julia
-layers1 = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
-            LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.38, 0.); type=:OT, d=1/4.),
-            LayerTMMO1DIso(RIdb.dummy(beam.λ, 2.15, 0.); type=:OT, d=1/2.),
-            LayerTMMO1DIso(RIdb.bk7(beam.λ)) ]
+layers1 = [
+   LayerTMMO(RIdb.air(beam.λ)),
+   LayerTMMO(RIdb.dummy(beam.λ, 1.38, 0.0); type=:OT, d=1.0/4.0),
+   LayerTMMO(RIdb.dummy(beam.λ, 2.15, 0.0); type=:OT, d=1.0/2.0),
+   LayerTMMO(RIdb.bk7(beam.λ)),
+]
 
-layers2 = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
-            LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.38, 0.); type=:OT, d=1/4.),
-            LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.9, 0.); type=:OT, d=1/2.),
-            LayerTMMO1DIso(RIdb.bk7(beam.λ)) ]
+layers2 = [ 
+   LayerTMMO(RIdb.air(beam.λ)),
+   LayerTMMO(RIdb.dummy(beam.λ, 1.38, 0.0); type=:OT, d=1.0/4.0),
+   LayerTMMO(RIdb.dummy(beam.λ, 1.90, 0.0); type=:OT, d=1.0/2.0),
+   LayerTMMO(RIdb.bk7(beam.λ)),
+]
 ```
 
 ### Reference wavelength
@@ -49,8 +53,8 @@ We set the reference wavelength to be 509.8 nm, so the thickness is calculated a
 We solve for the two systems:
 
 ```julia
-sol1 = TMMO1DIsotropic(beam, layers1; λ0=λ0)
-sol2 = TMMO1DIsotropic(beam, layers2; λ0=λ0)
+sol1 = TMMOptics(beam, layers1; λ0=λ0)
+sol2 = TMMOptics(beam, layers2; λ0=λ0)
 ```
 
 ### Optional examples to plot results
@@ -58,11 +62,11 @@ sol2 = TMMO1DIsotropic(beam, layers2; λ0=λ0)
 We plot the Reflectance spectra for the two systems as follow:
 
 ```julia
-plot(TMMOplotSpectra1D(),
+plot(Spectrum1D(),
      sol1.Beam.λ, sol1.Spectra.Rs, label=L"Ta$_2$O$_5$", 
      line=(:solid),
      ylims=(0.0, 0.025), xlims=(sol1.Beam.λ[1], sol1.Beam.λ[end]))
-plot!(TMMOplotSpectra1D(), sol2.Beam.λ, sol2.Spectra.Rs,
+plot!(Spectrum1D(), sol2.Beam.λ, sol2.Spectra.Rs,
       label=L"Y$_2$O$_3$", line=(:dashdot))
 gui()
 ```
@@ -72,14 +76,14 @@ gui()
 And the indices profiles as well, for tantala and yttria, respectively:
 
 ```julia
-plot(TMMOplotNprofile(), sol1)
+plot(RIprofile(), sol1)
 gui()
 ```
 
 ![Example 4: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoatingMacleod-jl/Nprofile_1.png "Example 4: AR Coating, Nprofile 1")
 
 ```julia
-plot(TMMOplotNprofile(), sol2)
+plot(RIprofile(), sol2)
 gui()
 ```
 
