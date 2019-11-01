@@ -2,7 +2,7 @@ In this example, we will fit the transmittance spectrum of a hafnium oxide thin 
 
 We will use the Tauc-Lorentz parametrization of the dielectric function in this case, for different numbers of oscillators.
 
-The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitLayerHfO2_TaucLorentz.jl). Also, there is another example using the same spectrum but fitting a different model [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitLayerHfO2_ForouhiBloomerModified.jl).
+The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitLayerHfO2_TaucLorentz.jl).
 
 ## Load modules
 
@@ -29,7 +29,7 @@ beam = PlaneWave(λ, θ; p=pol)
 ```julia
 # Refractive indices of incident (0) and substrate (2)
 incident = RIdb.air(beam.λ)
-emergent = RIdb.fusedsilicauv2(beam.λ)
+emergent = RIdb.fusedsilicauv(beam.λ)
 
 # Define the RI model to use
 layers = [
@@ -47,7 +47,7 @@ Texp = SpectraDB.HafniaSpectrum(beam.λ)
 ## Optimisation
 ```julia
 options = Optim.Options(
-    g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=true,
+    g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=false,
 );
 ```
 
@@ -55,7 +55,7 @@ options = Optim.Options(
 
 ```julia
 seed = [vcat(175.0, # thickness
-             [3.0, # high-frequency index
+             [3.0, # high-frequency dielectric constant
                2.5, 2.5, 2.37, 5.0], # osc 1
         ),
 ]
