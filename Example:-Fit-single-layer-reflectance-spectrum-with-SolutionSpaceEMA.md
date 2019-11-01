@@ -1,4 +1,4 @@
-Here we have a similar system as in [Example 1](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-1:-Fit-single-layer-reflectance), with a porous silicon layer between the incident medium, air, and a crystalline silicon substrate.
+Here we have a similar system as in [this](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-reflectance) example, with a porous silicon layer between the incident medium, air, and a crystalline silicon substrate.
 
 We will use the brute force search to explore the solution space in order to check the objective function minima.
 
