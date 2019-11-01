@@ -88,6 +88,8 @@ plot(FitSpectrumEllip(),
 gui()
 ```
 
+![Fit Single Layer TL 3 osc](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/fitSpectra/fitTa2O5_TL_Ellipsometry_samin.png "Fit TL three osc")
+
 Results as follow:
 ```julia
 julia> solOptim.optParams
