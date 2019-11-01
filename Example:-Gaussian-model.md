@@ -35,7 +35,7 @@ y_data = Utils.gaussian(x, seed1) .+ randn(len_x)
 We run the optimiser and plot the results:
 ```julia
 sol = FitCurveModel(:gaussian, x, y_data, seed1)
-plot(PlotFitSpectrum(), x, y_data, sol.ymodel)
+plot(FitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
 
@@ -50,7 +50,7 @@ seed2 = [[1.0], # offset
          [10.0, 1.5, sqrt(0.1)]] # second peak
 y_data = Utils.gaussian(x, seed2) .+ randn(len_x)
 sol = FitCurveModel(:gaussian, x, y_data, seed2)
-plot(PlotFitSpectrum(), x, y_data, sol.ymodel)
+plot(FitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
 
