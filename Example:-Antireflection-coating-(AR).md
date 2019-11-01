@@ -7,7 +7,7 @@ We will use the `Plots` and `LaTeXStrings` packages for plotting and then load t
 
 ```julia
 using Plots, LaTeXStrings
-pyplot(reuse=false, grid=false)
+pyplot()
 using ThinFilmsTools
 ```
 
@@ -27,36 +27,38 @@ beam = PlaneWave(λ, θ)
 Here we define the information for each layer of interest that will be used in the calculations. For each layer we have to define the type `:GT` (geometrical or physical thickness), the index of refraction `n` and the thickness `d`.
 
 ```julia
-layers = [ LayerTMMO1DIso(RIdb.air(beam.λ)),
-           LayerTMMO1DIso(RI.looyengaspheresbin(0.89,RIdb.air(beam.λ),RIdb.silicon(beam.λ)); d=77.),
-           LayerTMMO1DIso(RI.looyengaspheresbin(0.70,RIdb.air(beam.λ),RIdb.silicon(beam.λ)); d=56.),
-           LayerTMMO1DIso(RI.looyengaspheresbin(0.41,RIdb.air(beam.λ),RIdb.silicon(beam.λ)), d=39.),
-           LayerTMMO1DIso(RIdb.silicon(beam.λ)) ]
+n1 = RIdb.air(beam.λ)
+n2 = RIdb.silicon(beam.λ)
+layers = [ LayerTMMO(n1),
+           LayerTMMO(RI.looyenga([0.89 1.0-0.89],[n1 n2]); d=77.),
+           LayerTMMO(RI.looyenga([0.70 1.0-0.70],[n1 n2]); d=56.),
+           LayerTMMO(RI.looyenga([0.41 1.0-0.41],[n1 n2]); d=39.),
+           LayerTMMO(n2) ]
 ```
 
 You could also do
 
 ```julia
-l0 = LayerTMMO1DIso(RIdb.air(beam.λ))
-l1 = LayerTMMO1DIso(RI.looyengaspheresbin(0.89,RIdb.air(beam.λ),RIdb.silicon(beam.λ)); d=77.)
-l2 = LayerTMMO1DIso(RI.looyengaspheresbin(0.70,RIdb.air(beam.λ),RIdb.silicon(beam.λ)); d=56.)
-l3 = LayerTMMO1DIso(RI.looyengaspheresbin(0.41,RIdb.air(beam.λ),RIdb.silicon(beam.λ)), d=39.)
-l4 = LayerTMMO1DIso(RIdb.silicon(beam.λ))
+l0 = LayerTMMO(n1)
+l1 = LayerTMMO(RI.looyenga([0.89 1.0-0.89],[n1 n2]); d=77.)
+l2 = LayerTMMO(RI.looyenga([0.70 1.0-0.70],[n1 n2]); d=56.)
+l3 = LayerTMMO(RI.looyenga([0.41 1.0-0.41],[n1 n2]); d=39.)
+l4 = LayerTMMO(n2)
 layers = [l0, l1, l2, l3, l4, l5]
 ```
 
-### Call main script
-After defining the parameters we call the main function for it `TMMO1DIsotropic` and store the results in `sol`:
+### Call the main script
+After defining the parameters we call the main function for it `TMMOptics` and store the results in `sol`:
 
 ```julia
-sol = TMMO1DIsotropic(beam, layers)
+sol = TMMOptics(beam, layers)
 ```
 
 ### Optional examples to plot results
 The results can be plotted using some recipes and functions included in the package. For instance, for plotting the Reflectance, Transmittance and Absorbance spectra, we could do:
 
 ```julia
-plot(TMMOplotSpectra1D(), sol.Beam.λ,
+plot(Spectrum1D(), sol.Beam.λ,
      [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(sol.Spectra.Rp.+sol.Spectra.Tp)],
      label=["Reflectance" "Transmittance" "Absorbance"],
      line=([:solid :dash :dashdot]), grid=false)
@@ -69,7 +71,7 @@ And to plot the profile of indexes of refraction inside the structure:
 
 
 ```julia
-plot(TMMOplotNprofile(), sol)
+plot(RIprofile(), sol)
 gui()
 ```
 ![Example 3: AR Coating](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/arCoating-jl/Nprofile.png "Example 3: AR Coating, Index of refraction profile")
