@@ -25,21 +25,21 @@ beam = PlaneWave(λ, θ)
 ### Build up the system
 
 ```julia
-l0 = LayerTMMO1DIso(RIdb.air(beam.λ))
-l1 = LayerTMMO1DIso(RIdb.dummy(beam.λ, 1.45, 0.); type=:OT, d=1/4.)
-l2 = LayerTMMO1DIso(RIdb.dummy(beam.λ, 3.45, 0.); type=:OT, d=1/4.)
+l0 = LayerTMMO(RIdb.air(beam.λ))
+l1 = LayerTMMO(RIdb.dummy(beam.λ, 1.45, 0.0); type=:OT, d=1.0/4.0)
+l2 = LayerTMMO(RIdb.dummy(beam.λ, 3.45, 0.0); type=:OT, d=1.0/4.0)
 layers = [l0, l1, l2, l1, l2, l1, l2, l1, l2, l0]
 ```
 
 ### Reference wavelenth
 ```julia
-λ0 = 700.
+λ0 = 700.0
 ```
 
 ### Solve
 
 ```julia
-sol = TMMO1DIsotropic(beam, layers; λ0=λ0, emfflag=true, h=10, pbgflag=true)
+sol = TMMOptics(beam, layers; λ0=λ0, emfflag=true, h=10, pbgflag=true)
 ```
 
 ### Optional examples to plot results
@@ -47,9 +47,15 @@ sol = TMMO1DIsotropic(beam, layers; λ0=λ0, emfflag=true, h=10, pbgflag=true)
 We first plot the reflectance for p-TM and s-TE waves:
 
 ```julia
-plot(TMMOplotSpectra2D(), sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rp)
+plot(Spectrum2D(),
+        sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rp,
+        title="Reflectance, p-TM", clims=(0.0, 1.0),
+)
 gui()
-plot(TMMOplotSpectra2D(), sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rs)
+plot(Spectrum2D(),
+        sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rs,
+        title="Reflectance, s-TE", clims=(0.0, 1.0),
+)
 gui()
 ```
 
@@ -57,20 +63,20 @@ gui()
 
 ![Example 6: DBR 2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/braggStack2D-jl/SpectraRef_s.png "Example 6: DBR 2, Spectra Rs")
 
-Now the EMF for both types of polarizations, for normal incidence and for 15°:
+Now the EMF for both types of polarisation, for normal incidence and for 15°:
 
 ```julia
-plot(TMMOplotEMF2D(),
+plot(EMF2D(),
      sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,1,:]),
      title="Log EMF intesnsity, p-TM")
 gui()
 
-plot(TMMOplotEMF2D(),
+plot(EMF2D(),
      sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfs[:,1,:]), 
      title="Log EMF intesnsity, s-TE")
 gui()
 
-aux1 = findmin(abs.(sol.Beam.θ .- 15.0))[2][1]
+aux1 = Utils.findClosest(sol.Beam.θ, 15.0)
 plot(TMMOplotEMF2D(), 
      sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,aux1,:]), 
      title="Log EMF intesnsity, p-TM, θ = 15 [°]")
@@ -93,7 +99,7 @@ gui()
 Plot the refractive index profile
 
 ```julia
-plot(TMMOPlotNprofile(), sol; plotemf=true)
+plot(RIprofile(), sol; plotemf=true)
 gui()
 ```
 
@@ -105,13 +111,13 @@ gui()
 And at last the photonic dispersion:
 
 ```julia
-plot(TMMOPlotDispersion2D(), sol.Bloch; wave=:p)
+plot(PBGDispersion2D(), sol.Bloch; wave=:p)
 gui()
 
-plot(TMMOPlotDispersion2D(), sol.Bloch; wave=:s)
+plot(PBGDispersion2D(), sol.Bloch; wave=:s)
 gui()
 
-plot(TMMOPlotDispersion2Dalt(), sol.Bloch)
+plot(PBGDispersion2Dalt(), sol.Bloch)
 gui()
 ```
 
