@@ -8,9 +8,9 @@ Here, we provide a small method to use those models and fit them in order to obt
 
 Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
 
-  * [Example 1: Gaussian model](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-1:-Gaussian-model)
-  * [Example 2: Lorentzian model](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-2:-Lorentzian-model)
-  * [Example 3: Voigtian model](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-3:-Voigtian-model)
+  * [Example: Gaussian model](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Gaussian-model)
+  * [Example: Lorentzian model](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Lorentzian-model)
+  * [Example: Voigtian model](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Voigtian-model)
 
 ## Usage
 
