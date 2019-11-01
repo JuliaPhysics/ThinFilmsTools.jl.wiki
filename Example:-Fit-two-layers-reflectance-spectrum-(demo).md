@@ -23,7 +23,7 @@ function bilayerReflectance(beam, incident, emergent)
                 LayerTMMO(RIdb.glass(beam.λ./1e3); d=250.),
                 LayerTMMO(emergent) ]
     sol = TMMOptics(beam, layers2)
-    return beam.p.*sol.Spectra.Rp .+ (1.0 - beam.p).*sol.Spectra.Rs
+    return vec(beam.p.*sol.Spectra.Rp .+ (1.0 - beam.p).*sol.Spectra.Rs)
 end
 ```
 
@@ -54,7 +54,7 @@ emergent = RIdb.silicon(beam.λ)
 
 layers = [
    LayerTMMO(incident),
-   ModelFit(:looyenga; N=(incident, emergent)),
+   ModelFit(:looyenga; N=(ninc=incident, nhost=emergent)),
    ModelFit(:sellmeier),
    LayerTMMO(emergent),
 ]
@@ -66,7 +66,7 @@ Notice the `seed` parameter wraps in an array, the two array initial guesses for
 
 ```julia
 options = Optim.Options(
-   g_abstol=1e-8, g_reltol=1e-8, iterations=10^6, show_trace=true, store_trace=true,
+   g_abstol=1e-8, g_reltol=1e-8, iterations=10^6, show_trace=true, store_trace=false,
 );
 
 seed = [
@@ -75,7 +75,7 @@ seed = [
 ]
 
 solOptim = FitTMMOptics(
-    Reflectance(), seed, beam, Rexp_norm, layers;
+    Reflectance(Rexp_norm), seed, beam, layers;
     options=options, alg=SAMIN(), lb=0.5.*seed, ub=1.5.*seed,
 )
 
