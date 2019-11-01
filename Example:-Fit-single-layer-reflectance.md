@@ -9,18 +9,10 @@ The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTo
 ### Import the modules
 
 ```julia
-using Optim
-using Plots
-pyplot(reuse=false, size=(640, 480), grid=false)
-closeall()
+using Plots, LaTeXStrings
+pyplot()
 using ThinFilmsTools
-```
-
-### Type of spectrum
-
-Since we have a reflectance spectrum we define a parameter `stype` to use it several times:
-```julia
-stype = Reflectance()
+using Optim
 ```
 
 ### Beam definition
@@ -36,18 +28,20 @@ beam = PlaneWave(λ, θ; p=pol)
 
 ### Define the system
 
-Here we define the system of layers using the `LayerTMMO1dIso` structure and the indices of refraction database `RIdb`:
+Here we define the system of layers using the `LayerTMMO` structure and the indices of refraction database `RIdb`:
 
 ```julia
 incident = RIdb.air(beam.λ)
 emergent = RIdb.silicon(beam.λ)
-layer1 = ModelFit(:looyengaspheresbin; N=(incident, emergent))
-layers = [ LayerTMMO1DIso(incident),
-           layer1,
-           LayerTMMO1DIso(emergent) ]
+layer1 = ModelFit(:looyenga; N=(ninc=incident, nhost=emergent))
+layers = [
+   LayerTMMO(incident),
+   layer1,
+   LayerTMMO(emergent) 
+]
 ```
 
-We model the layer 1 with the binary Looyenga-Landau-Lifshitz effective medium approximation using air for the porosity and silicon as a host matrix, indicated with the optional parameter `N`.
+We model the layer 1 with the binary Looyenga-Landau-Lifshitz effective medium approximation using air for the porosity and silicon as a host matrix, indicated with the optional parameter `N`, with the index of refraction of the inclusions declared in `ninc` and the host material `nhost`.
 
 ### Obtaining the absolute reflectance spectrum
 
@@ -61,7 +55,7 @@ Rexp = SpectraDB.SL1ExpSpectrum(beam.λ)
 Rref = SpectraDB.SL1RefSpectrum(beam.λ)
 
 # Theoretical reflectance spectrum for the reference
-Rthe = TheoreticalSpectrum(stype, beam, incident, emergent)
+Rthe = TheoreticalSpectrum(Reflectance(), beam, incident, emergent)
 
 # Calculate the absolute normalised measured spectra to fit 
 Rexp_norm = NormalizeReflectance(beam.λ, [beam.λ Rexp], [beam.λ Rthe], [beam.λ Rref])
@@ -71,24 +65,17 @@ The module `SpectraDB` is exported by `ThinFilmsTools` and contains a bunch of s
 
 ### Optimisation
 
-We proceed now with the optimisation process, setting first the `seed` as the initial guess for the algorithm, then the options, and finally run the optimisation with the simulated annealing algorithm with bounds.
+We proceed now with the optimisation process, setting first the `seed` as the initial guess for the algorithm, then the options, and finally run the optimisation with the `LBFGS()` algorithm.
 
 ```julia
 seed = [3300, 0.85]
 options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5,
-                        store_trace=true, show_trace=false)
-solOptim = FitTMMO1DIsotropic(stype, [seed], beam, Rexp_norm, layers;
-                              options=options, alg=SAMIN(),
-                              lb=[0.5.*seed], ub=[1.5.*seed])
+                        store_trace=false, show_trace=false)
+solOptim = FitTMMOptics(
+    Reflectance(Rexp), [seed], beam, layers;
+    alg=LBFGS(), options=options,
+)
 ```
-
-We could have just written 
-```julia
-solOptim = FitTMMO1DIsotropic(stype, [seed], beam, Rexp_norm, layers;
-                              options)
-```
-
-since the `alg=SAMIN(), lb=[0.5.*seed], ub=[1.5.*seed]` are the default argument's values.
 
 ### Results
 
@@ -112,7 +99,7 @@ The first element of `solOptim.optParams` is the thickness in nanometers, and th
 Once the process finishes, we plot the results comparing the model reflectance to the data of the experimental one.
 
 ```julia
-plot(PlotFitSpectrum(),
+plot(FitSpectrum(),
      solOptim.Beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
 gui() # If you are in Atom editor
 ```
