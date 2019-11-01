@@ -8,14 +8,14 @@ Details about the main structures to construct the models can be found in [Commo
 
 Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
 
-  * [Example 1: Thin film single layer](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-1:-Thin-film-single-layer)
-  * [Example 2: Brewster's angle](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-2:-Brewster's-angle)
-  * [Example 3: Antireflection coating (AR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-3:-Antireflection-coating-(AR))
-  * [Example 4: Antireflection coating 2 (AR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-4:-Antireflection-coating-2-(AR))
-  * [Example 5: Multilayer-stack (DBR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-5:-Multilayer-stack-(Distributed-Bragg-Reflector,-DBR))
-  * [Example 6: Multilayer-stack 2 (DBR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-6:-Multilayer-stack-2-(DBR),-angle-and-wavelength)
-  * [Example 7: Omnidirectional mirror](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-7:-Omnidirectional-mirror)
-  * [Example 8: Fabry-Perot/Microcavity](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example-8:-Fabry-Perot-type-multilayer-(Microcavity))
+  * [Example: Thin film single layer](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Thin-film-single-layer)
+  * [Example: Brewster's angle](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Brewster's-angle)
+  * [Example: Antireflection coating (AR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Antireflection-coating-(AR))
+  * [Example: Antireflection coating 2 (AR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Antireflection-coating-2-(AR))
+  * [Example: Multilayer-stack (DBR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Multilayer-stack-(Distributed-Bragg-Reflector,-DBR))
+  * [Example: Multilayer-stack 2 (DBR)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Multilayer-stack-2-(DBR),-angle-and-wavelength)
+  * [Example: Omnidirectional mirror](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Omnidirectional-mirror)
+  * [Example: Fabry-Perot/Microcavity](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fabry-Perot-type-multilayer-(Microcavity))
 
 ## Usage and description
 
