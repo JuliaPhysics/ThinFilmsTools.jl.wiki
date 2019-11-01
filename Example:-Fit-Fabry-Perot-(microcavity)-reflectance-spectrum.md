@@ -36,9 +36,9 @@ n3 = RIdb.glass(beam.λ)
 
 layers = [
    LayerTMMO(n1),
-   ModelFit(:looyenga; N=(n1, n2)),
-   ModelFit(:looyenga; N=(n1, n2)),
-   LayerTMMO1DIso(n3),
+   ModelFit(:looyenga; N=(ninc=n1, nhost=n2)),
+   ModelFit(:looyenga; N=(ninc=n1, nhost=n2)),
+   LayerTMMO(n3),
 ]
 ```
 
@@ -67,7 +67,7 @@ Rexp = SpectraDB.FPSpectrum(beam.λ)
 
 ```julia
 options = Optim.Options(
-   g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=true,
+   g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, show_trace=true, store_trace=false,
 );
 
 # Seeds for each ModelFit layer defined above (No alpha)
@@ -77,7 +77,7 @@ seed = [
 ]
 
 solOptim = FitTMMOptics(
-    Reflectance(), seed, beam, Rexp, layers;
+    Reflectance(Rexp), seed, beam, layers;
     order=order, options=options, alg=SAMIN(), lb=0.5.*seed, ub=1.5.*seed,
 )
 
@@ -100,7 +100,7 @@ julia> solOptim.objfunMin
 
 ### Optimisation using `alpha=true`
 
-The fitting function allows using an optional input argument to tell the optimisation procedure to force the thicknesses of the layers to linearly decrease from the first layer up (interface with incident medium) to the last one (interface with the substrate). For some fabrication processes, this may work, for others not so much.
+The fitting function allows using an optional input argument to tell the optimisation procedure to force the thicknesses of the layers to linearly decrease from the first layer up (interface with the incident medium) to the last one (interface with the substrate). For some fabrication processes, this may work, for others not so much.
 
 Notice that the `seed2` now has another element, the third, which has the initial guess for the alpha parameter.
 
@@ -113,7 +113,7 @@ seed2 = [
 ]
 
 solOptim2 = FitTMMOptics(
-    Reflectance(), seed2, beam, Rexp, layers;
+    Reflectance(Rexp), seed2, beam, layers;
     order=order, options=options, alg=SAMIN(), lb=0.5.*seed2, ub=1.5.*seed2, alpha=true,
 )
 
