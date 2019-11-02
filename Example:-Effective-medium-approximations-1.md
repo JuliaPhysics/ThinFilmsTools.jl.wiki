@@ -37,7 +37,9 @@ gui()
 
 ![EMA](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/EMA.png "Effective medium approximations")
 
-Another mixing rule mostly used for liquids mixtures is the Lorentz-Lorenz EMA. We try to reproduce the Figure 1 from [Thin Solid Films 519 (2011) 2994-2997](https://doi.org/10.1016/j.tsf.2010.12.053).
+By default we let the depolarisation factors be equal to 1/3 for spheres. For more information on how to change this option, check out the help of each function.
+
+Another mixing rule mostly used for liquids mixtures is the Lorentz-Lorenz EMA. We try to reproduce Figure 1 from [Thin Solid Films 519 (2011) 2994-2997](https://doi.org/10.1016/j.tsf.2010.12.053).
 
 ```julia
 lss = [:solid :dash :dashdot :dot :solid]
