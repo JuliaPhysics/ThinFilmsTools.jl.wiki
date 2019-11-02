@@ -9,6 +9,8 @@ pyplot()
 using ThinFilmsTools
 ```
 
+### Sellmeier equation
+
 We use the Sellmeier equation to reproduce the indices of refraction of [several glasses](https://en.wikipedia.org/wiki/Sellmeier_equation):
 ```julia
 lg = ["BK7" "Sapphire (OW)" "Sapphire (EW)" "Fused Silica" "MgF2"]
@@ -31,3 +33,20 @@ gui()
 
 ![Sellmeier](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/Sellmeier.png "Sellmeier Eq")
 
+### Drude-Lorentz model
+
+The Drude-Lorentz dispersion model is tested for several materials, taken the values from [here](https://www.horiba.com/fileadmin/uploads/Scientific/Downloads/OpticalSchool_CN/TN/ellipsometer/Lorentz_Dispersion_Model.pdf):
+
+**AlGaN**
+```julia
+ħω = 0.6:0.01:4
+x = [
+     [1.0], # ϵinf
+     [1.0, 13.7, 7.22, 0.127], # f1, ħωₚ1, ħω₀1, Γ1
+]
+n = RI.drudelorentz(x, ħω)
+plot(ħω, [real.(n) imag.(n)], label=["n = ℜ{N}" "k = ℑ{N}"], line=([:solid :dashdot]))
+xaxis!("Energy [eV]")
+yaxis!("Drude-Lorentz AlGaN index of refraction")
+gui()
+```
