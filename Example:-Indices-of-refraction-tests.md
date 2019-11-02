@@ -53,3 +53,35 @@ gui()
 
 ![DrudeLorentz AlGaN](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/DrudeLorentzAlGaN.png "DrudeLorentz AlGaN")
 
+**SiO2**
+```julia
+ħω = 0.6:0.01:5
+x = [
+     [1.0], # ϵinf
+     [1.0, 12.7, 12, 0.1], # f1, ħωₚ1, ħω₀1, Γ1
+]
+n = RI.drudelorentz(x, ħω)
+plot(ħω, [real.(n) imag.(n)], label=["n = ℜ{N}" "k = ℑ{N}"], line=([:solid :dashdot]))
+xaxis!("Energy [eV]")
+yaxis!("Drude-Lorentz SiO2 index of refraction")
+gui()
+```
+
+![DrudeLorentz SiO2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/DrudeLorentzSiO2.png "DrudeLorentz SiO2")
+
+**CuPc**
+```julia
+ħω = 0.6:0.01:5
+x = [
+     [1.8], # ϵinf
+     [1.34, 1.686, 1.686, 0.31], # f1, ħωₚ1, ħω₀1, Γ1
+     [0.152, 3.541, 3.541, 0.292], # f2, ħωₚ2, ħω₀2, Γ2
+]
+n = RI.drudelorentz(x, ħω)
+plot(ħω, [real.(n) imag.(n)], label=["n = ℜ{N}" "k = ℑ{N}"], line=([:solid :dashdot]))
+xaxis!("Energy [eV]")
+yaxis!("Drude-Lorentz CuPc index of refraction")
+gui()
+```
+
+![DrudeLorentz CuPc](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/DrudeLorentzCuPc.png "DrudeLorentz CuPc")
