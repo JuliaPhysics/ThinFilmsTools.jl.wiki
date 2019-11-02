@@ -3,9 +3,31 @@ Here we perform some tests for several indices of refraction supported by ThinFi
 The complete code of this example can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/indices_refraction_tests.jl).
 
 First, we load the modules:
-
+```julia
 using Plots, LaTeXStrings
 pyplot()
 using ThinFilmsTools
+```
 
-...
+We use the Sellmeier equation to reproduce the indices of refraction of [several glasses](https://en.wikipedia.org/wiki/Sellmeier_equation):
+```julia
+lg = ["BK7" "Sapphire (OW)" "Sapphire (EW)" "Fused Silica" "MgF2"]
+plt = plot();
+λ = float.(0.2:0.001:1.6)
+B₁ = [1.03961212, 1.43134930, 1.5039759, 0.696166300, 0.48755108]
+B₂ = [0.231792344, 0.65054713, 0.55069141, 0.407942600, 0.39875031]
+B₃ = [1.01046945, 5.3414021, 6.5927379, 0.897479400, 0.897479400]
+C₁ = [6.00069867e-3, 5.2799261e-3, 5.48041129e-3, 4.67914826e-3, 0.001882178]
+C₂ = [2.00179144e-2, 1.42382647e-2, 1.47994281e-2, 1.35120631e-2, 0.008951888]
+C₃ = [103.560653, 325.017834, 402.89514, 97.9340025, 566.13559]
+for i in eachindex(B₁)
+    n = RI.sellmeier([B₁[i], B₂[i], B₃[i], C₁[i], C₂[i], C₃[i]], λ)
+    plot!(plt, λ.*1e3, real.(n), label=lg[i]);
+end
+xaxis!("Wavelength [nm]")
+yaxis!("Sellmeier index of refraction")
+gui()
+```
+
+![Sellmeier](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/Sellmeier.png "Sellmeier Eq")
+
