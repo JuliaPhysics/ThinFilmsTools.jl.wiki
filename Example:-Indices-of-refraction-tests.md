@@ -50,3 +50,6 @@ xaxis!("Energy [eV]")
 yaxis!("Drude-Lorentz AlGaN index of refraction")
 gui()
 ```
+
+![DrudeLorentz AlGaN](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/DrudeLorentzAlGaN.png "DrudeLorentz AlGaN")
+
