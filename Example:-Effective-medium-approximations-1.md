@@ -35,5 +35,4 @@ yaxis!("Effective dielectric permittivity")
 gui()
 ```
 
-
-(https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/EMA.png)
+![EMA](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/EMA.png "Effective medium approximations")
