@@ -1,5 +1,14 @@
 This module contains several ways to combine indices of refraction functions of host materials with embedded materials. All functions exported by this module are for binary mixtures, i.e., you can combine two different indices of refraction, with different rules.
 
+## Examples and tests
+
+Examples are posted in the following pages, and the full code for them can be obtained from [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/tree/master/examples).
+
+ * [Example: Effective medium approximations 1](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Effective-medium-approximations-1)
+ * [Example: Indices of refraction tests](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Indices-of-refraction-tests)
+
+## Usage
+
 The exported module is under the name `RI`, including the following functions:
 
 ```julia
