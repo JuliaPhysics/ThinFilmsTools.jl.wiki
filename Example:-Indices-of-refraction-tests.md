@@ -85,3 +85,152 @@ gui()
 ```
 
 ![DrudeLorentz CuPc](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/DrudeLorentzCuPc.png "DrudeLorentz CuPc")
+
+### Tauc-Lorentz
+
+For the Tauc-Lorentz parameterization of the dielectric function, we use the values from [Appl. Phys. Lett. 69 (3), 15 July 1996](https://aip.scitation.org/doi/abs/10.1063/1.118064) and [Erratum](https://aip.scitation.org/doi/abs/10.1063/1.118155).
+
+**a-Si(II)**
+```julia
+ħω = 0.8:0.01:5.9
+x = [
+     [1.15, 1.2],
+     [122, 3.45, 2.54], # A1, E01, Γ1
+]
+n = RI.tauclorentz(x, ħω)
+plot(ħω, [real.(n) imag.(n)], label=["n = ℜ{N}" "k = ℑ{N}"], line=([:solid :dashdot]))
+xaxis!("Energy [eV]")
+yaxis!("Tauc-Lorentz a-Si(II) index of refraction")
+gui()
+```
+
+![Tauc-Lorentz a-Si](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/TaucLorentzaSi(II).png "Tauc-Lorentz a-Si")
+
+**Si3N4**
+```julia
+ħω = 1.5:0.01:6
+x = [
+     [3.10, 4.5],
+     [59.2, 6.78, 0.49], # A1, E01, Γ1
+]
+n = RI.tauclorentz(x, ħω)
+plot(ħω, [real.(n) imag.(n)], label=["n = ℜ{N}" "k = ℑ{N}"], line=([:solid :dashdot]))
+xaxis!("Energy [eV]")
+yaxis!("Tauc-Lorentz Si3N4 index of refraction")
+gui()
+```
+
+![Tauc-Lorentz Si3N4](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/TaucLorentzSi3N4.png "Tauc-Lorentz Si3N4")
+
+### Forouhi-Bloomer
+
+We test the model for two materials with different numbers of oscillators, and take the parameters from [Physical Review B, 38, 1865 (1988)](https://doi.org/10.1103/PhysRevB.38.1865):
+
+**SiC, 1 term**
+```julia
+ħω = 0:0.01:15
+x = [
+     [1.680, 2.5],
+     [0.25926, 14.359, 53.747], # first oscillator
+]
+n = RI.forouhibloomer(x, ħω)
+plot(ħω, [real.(n) imag.(n)], label=["n = ℜ{N}" "k = ℑ{N}"], line=([:solid :dashdot]))
+xaxis!("Energy [eV]")
+yaxis!("Forouhi-Bloomer SiC index of refraction (1 term)")
+gui()
+```
+
+![Forouhi-Bloomer SiC-1](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/ForouhiBloomerSiC_1term.png "Forouhi-Bloomer SiC-1")
+
+**SiC, 2 terms**
+```julia
+ħω = 0:0.01:15
+x = [
+     [1.337, 2.5],
+     [0.18028, 14.222, 52.148], # first oscillator
+     [0.10700, 19.397, 99.605], # second oscillator
+]
+n = RI.forouhibloomer(x, ħω)
+plot(ħω, [real.(n) imag.(n)], label=["n = ℜ{N}" "k = ℑ{N}"], line=([:solid :dashdot]))
+xaxis!("Energy [eV]")
+yaxis!("Forouhi-Bloomer SiC index of refraction (2 terms)")
+gui()
+```
+
+![Forouhi-Bloomer SiC-2](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/ForouhiBloomerSiC_2terms.png "Forouhi-Bloomer SiC-2")
+
+**SiC, 4 terms**
+```julia
+ħω = 0:0.01:15
+x = [
+     [1.353, 2.5],
+     [0.00108, 13.227, 43.798], # first oscillator
+     [0.19054, 14.447, 53.860], # second oscillator
+     [0.00646, 19.335, 94.105], # third oscillator
+     [0.05366, 21.940, 125.443], # fourth oscillator
+]
+n = RI.forouhibloomer(x, ħω)
+plot(ħω, [real.(n) imag.(n)], label=["n = ℜ{N}" "k = ℑ{N}"], line=([:solid :dashdot]))
+xaxis!("Energy [eV]")
+yaxis!("Forouhi-Bloomer SiC index of refraction (4 terms)")
+gui()
+```
+
+![Forouhi-Bloomer SiC-4](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/ForouhiBloomerSiC_4terms.png "Forouhi-Bloomer SiC-4")
+
+**InAs, 4 terms**
+```julia
+ħω = 0:0.01:8
+x = [
+     [1.691, 0.3],
+     [0.18463, 5.277, 7.504], # first oscillator
+     [0.00941, 9.130, 20.934], # second oscillator
+     [0.05242, 9.865, 25.172], # third oscillator
+     [0.03467, 13.956, 50.062], # fourth oscillator
+]
+n = RI.forouhibloomer(x, ħω)
+plot(ħω, [real.(n) imag.(n)], label=["n = ℜ{N}" "k = ℑ{N}"], line=([:solid :dashdot]))
+xaxis!("Energy [eV]")
+yaxis!("Forouhi-Bloomer InAs index of refraction (4 terms)")
+gui()
+```
+
+![Forouhi-Bloomer InAs-4](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/ForouhiBloomerInAs_4terms.png "Forouhi-Bloomer InAs-4")
+
+### Cody-Lorentz
+
+We test this function using the parameters from [J. Appl. Phys., 92, No. 5, 2424 (2002)](https://aip.scitation.org/doi/10.1063/1.1497462). 
+
+**Dipole option**
+```julia
+ħω = 1.0:0.01:5
+x = [
+     [1.0, 1.35, 1.5, 0.7, 0.055], # ϵinf, Eg, Et, Ep, Eu
+     [60, 3.7, 2.7], # first oscillator, A1, E01, Γ1
+]
+n = RI.codylorentz(x, ħω)
+ϵ = n.^2
+plot(ħω, [real.(ϵ) imag.(ϵ)], label=["ϵ₁ = ℜ{ϵ}" "ϵ₂ = ℑ{ϵ}"], line=([:solid :dashdot]))
+xaxis!("Energy [eV]")
+yaxis!("Cody-Lorentz a-Si(H) index of refraction")
+gui()
+```
+
+![Cody-Lorentz aSiH](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/CodyLorentzaSiH.png "Cody-Lorentz aSiH")
+
+**Momentum option**
+```julia
+ħω = 1.0:0.01:5
+x = [
+     [1.0, 1.35, 1.5, 0.7, 0.055], # ϵinf, Eg, Et, Ep, Eu
+     [60, 3.7, 2.7], # first oscillator, A1, E01, Γ1
+]
+n = RI.codylorentz(x, ħω; cme=:momentum)
+ϵ = n.^2
+plot(ħω, [real.(ϵ) imag.(ϵ)], label=["ϵ₁ = ℜ{ϵ}" "ϵ₂ = ℑ{ϵ}"], line=([:solid :dashdot]))
+xaxis!("Energy [eV]")
+yaxis!("Cody-Lorentz a-Si(H) index of refraction")
+gui()
+```
+
+![Cody-Lorentz aSiH momentum](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/4wiki/RI-tests/CodyLorentzaSiH_momentum.png "Cody-Lorentz aSiH momentum")
