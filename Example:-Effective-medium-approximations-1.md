@@ -40,6 +40,8 @@ gui()
 Another mixing rule mostly used for liquids mixtures is the Lorentz-Lorenz EMA. We try to reproduce the Figure 1 from [Thin Solid Films 519 (2011) 2994-2997](https://doi.org/10.1016/j.tsf.2010.12.053).
 
 ```julia
+lss = [:solid :dash :dashdot :dot :solid]
+lww = [ones(1,4) 3.0]
 plt = plot();
 f = [0.0,0.25,0.5,0.75,1.0]
 ϵg = complex.(1.0:0.005:1.8)
@@ -47,7 +49,7 @@ f = [0.0,0.25,0.5,0.75,1.0]
 n = sqrt.([ϵg ϵₘ])
 for i in eachindex(f)
     neff = RI.lorentzlorenz(f[i], n)
-    plot!(plt, real.(ϵg), real.(neff.^2), label="f = $(f[i])")
+    plot!(plt, real.(ϵg), real.(neff.^2), label="f = $(f[i])", line=(lww[i], lss[i]))
 end
 xaxis!("Guest dielectric constant, ϵg")
 yaxis!("Lorentz-Lorenz effective permittivity")
