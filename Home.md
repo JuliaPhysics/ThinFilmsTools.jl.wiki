@@ -37,6 +37,7 @@ ThinFilmsTools.jl depends on the following (non-in-Base) packages:
    * Plots.jl needs a backend to work, usually [GR.jl](https://github.com/jheinen/GR.jl) or [PyPlot.jl](https://github.com/JuliaPy/PyPlot.jl) work just fine.
  * [LaTeXStrings.jl](https://github.com/stevengj/LaTeXStrings.jl)
  * [Optim.jl](https://github.com/JuliaNLSolvers/Optim.jl/)
+ * [BlackBoxOptim.jl](https://github.com/robertfeldt/BlackBoxOptim.jl)
  * [QuadGK.jl](https://github.com/JuliaMath/QuadGK.jl)
  * [Interpolations.jl](https://github.com/JuliaMath/Interpolations.jl)
  * [Polynomials.jl](https://github.com/JuliaMath/Polynomials.jl)
