@@ -47,3 +47,4 @@ ThinFilmsTools.jl depends on the following (non-in-Base) packages:
  * [ChemometricsTools.jl](https://github.com/caseykneale/ChemometricsTools.jl)
  * [GPlot.jl](https://github.com/tlienart/GPlot.jl)
  * [ABCDBeamTrace.jl](https://github.com/ngedwin98/ABCDBeamTrace.jl)
+ * [Spectra.jl](https://github.com/charlesll/Spectra.jl)
