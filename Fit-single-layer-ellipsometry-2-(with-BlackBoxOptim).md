@@ -39,8 +39,11 @@ layers = [
 ```
 
 ## Experimental spectrum from the SpectraDB
+
 ```julia
-Texp = SpectraDB.HafniaEllips(beam.λ)
+Ψexp, Δexp = SpectraDB.HafniaEllips(beam.λ)
+# Spectrum type: ellipsometry with the input experimental spectra
+spectype = Ellipsometry([Ψexp Δexp])
 ```
 
 ## Optimisation
