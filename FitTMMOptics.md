@@ -47,6 +47,7 @@ solution = FitTMMOptics(
                ub=1.5.*xinit,
                alpha=false,
                oftype=MeanAbs(),
+               optbbo=BlackBoxOptim.DefaultParameters,
 )
 ```
 
@@ -195,6 +196,40 @@ MeanAbs() -> mean(_absq)
 SumAbs() -> sum(_absq)
 SumMeanAbs() -> sum(_mse + _sse)/size(Xexp, 1) -> approximated to χ²
 ```
+
+### BlackBoxOptim options
+
+`optbbo` contains the options declared for the optimisation with the BlackBoxOptim algorithms. The options that are available are as follow:
+
+```julia
+optbbo = (
+    SearchRange=(-1.0, 1.0),
+    NumDimensions=2,
+    FitnessScheme=ScalarFitnessScheme{true}(),
+    PopulationSize=50,
+    MaxTime=0.0,
+    Method=:adaptive_de_rand_1_bin_radiuslimited,
+    MaxNumStepsWithoutFuncEvals=100,
+    RngSeed=1234,
+    MaxFuncEvals=0,
+    SaveTrace=false,
+    SaveFitnessTraceToCsv=false,
+    CallbackInterval=-1.0,
+    TargetFitness=nothing,
+    TraceMode=:compact,
+    MinDeltaFitnessTolerance=1.0e-50,
+    FitnessTolerance=1.0e-8,
+    TraceInterval=0.5,
+    MaxStepsWithoutProgress=10000,
+    MaxSteps=10000,
+    SaveParameters=false,
+    SearchSpace=false,
+    NumRepetitions=1,
+    RandomizeRngSeed=true,
+)
+```
+
+For more information about them check the [BlackBoxOptim.jl](https://github.com/robertfeldt/BlackBoxOptim.jl) site and the `BlackBoxOptim.DefaultParameters`.
 
 ## Output argument
 
