@@ -24,7 +24,7 @@ For the simulation of the index of refraction mixtures, there is also available 
 
 The [FitCurveModel](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitCurveModel) allows fitting the spectral line shapes of different processes using a simple function. It supports three models for an arbitrary number of peaks: Gaussian, Lorentzian, and Voigtian.
 
-A bunch of functions and recipes are included ([PlottingTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlottingTools.jl)) for convenience to plot results from FitTMMOptics, TMMOptics and ThreeOmegaMethod.
+A bunch of functions and recipes are included ([PlottingTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlottingTools.jl)) for convenience to plot results from FitTMMOptics, TMMOptics and ThreeOmega.
 
 Examples are added inside each of the main functions to describe their functionality.
 
