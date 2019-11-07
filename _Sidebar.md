@@ -1,4 +1,5 @@
 * [Home](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki)
+* [Examples](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Examples)
 * [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures)
 * [ThreeOmega](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmega)
 * [TMMOoptics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics)
