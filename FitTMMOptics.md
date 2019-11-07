@@ -24,7 +24,6 @@ Examples are posted in the following pages, and the full code for them can be ob
   * [Example: Fit single layer transmittance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-transmittance-spectrum)
   * [Example: Fit Photonic-Crystal (DBR) reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-Photonic-Crystal-(DBR)-reflectance-spectrum)
   * [Example: Fit Fabry-Perot (microcavity) reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-Fabry-Perot-(microcavity)-reflectance-spectrum)
-(https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-transmittance-spectrum-(2))
  * [Example: Fit two layers with separating layer in between (demo)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-two-layers-with-separating-layer-in-between-(demo))
  * [Example: Fit single layer ellipsometry 1](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-ellipsometry-1)
  * [Example: Fit single layer ellipsometry 2 (with BlackBoxOptim)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Fit-single-layer-ellipsometry-2-(with-BlackBoxOptim))
