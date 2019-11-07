@@ -29,8 +29,16 @@ Compendium of all of the examples listed in different sections of ThinFilmsTools
  * [Example: Fit single layer ellipsometry 1](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-ellipsometry-1)
  * [Example: Fit single layer ellipsometry 2 (with BlackBoxOptim)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Fit-single-layer-ellipsometry-2-(with-BlackBoxOptim))
 
+## FitCurveModel
 
+* [Example: Gaussian model](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Gaussian-model)
+* [Example: Lorentzian model](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Lorentzian-model)
+* [Example: Voigtian model](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Voigtian-model)
 
+## RefractiveIndicesModels
+
+ * [Example: Effective medium approximations 1](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Effective-medium-approximations-1)
+ * [Example: Indices of refraction tests](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Indices-of-refraction-tests)
 
 
 
