@@ -36,14 +36,14 @@ layers = [
 ### Reference wavelength
 
 ```julia
-λ0 = 700.
+λ0 = 700.0
 ```
 
 ### Call the main script
-After defining the parameters we call the main function for it `TMMOptics` and store the results in `sol`:
+After defining the parameters we call the main function for it `tmm_optics` and store the results in `sol`:
 
 ```julia
-sol = TMMOptics(beam, layers; λ0=λ0)
+sol = tmm_optics(beam, layers; λ0=λ0)
 ```
 
 ### Optional examples to plot results
@@ -51,7 +51,7 @@ The results can be plotted using some recipes and functions included in the pack
 
 ```julia
 plot(Spectrum1D(),
-     sol.Beam.λ, [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(sol.Spectra.Rp.+sol.Spectra.Tp)],
+     sol.beam.λ, [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(sol.Spectra.Rp.+sol.Spectra.Tp)],
      label=["Reflectance" "Transmittance" "Absorbance"],
      line=([:solid :dash :dashdot]),
 )
