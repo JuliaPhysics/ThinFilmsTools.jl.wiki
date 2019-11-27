@@ -16,15 +16,15 @@ ThinFilmsTools.jl is compatible with Julia version 1.1 or later.
 
 ## ThinFilmsTools.jl
 
-The package includes modules for the calculation of parameters of thin films: [TMMOptics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics) (replacing [TMMOptics.jl](https://github.com/lnacquaroli/TMMOptics.jl)) for the simulation of optical properties of thin films, [FitTMMOptics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMOptics) to fit thin films spectrum and [ThreeOmega](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmega) to model the thermal properties of thin films based on the 3ω method.
+The package includes modules for the calculation of parameters of thin films: [tmm_optics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics) (replacing [TMMOptics.jl](https://github.com/lnacquaroli/TMMOptics.jl)) for the simulation of optical properties of thin films, [fit_tmm_optics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMOptics) to fit thin films spectrum and [three_omega](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmega) to model the thermal properties of thin films based on the 3ω method.
 
 The package also contains a number of indices of refraction for different materials in a database [RefractiveIndicesDB.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesDB.jl) ready to use.
 
 For the simulation of the index of refraction mixtures, there is also available a database [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) that contains several mixing rules for this.
 
-The [FitCurveModel](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitCurveModel) allows fitting the spectral line shapes of different processes using a simple function. It supports three models for an arbitrary number of peaks: Gaussian, Lorentzian, and Voigtian.
+The [fit_curve_model](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitCurveModel) allows fitting the spectral line shapes of different processes using a simple function. It supports three models for an arbitrary number of peaks: Gaussian, Lorentzian, and Voigtian.
 
-A bunch of functions and recipes are included ([PlottingTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlottingTools.jl)) for convenience to plot results from FitTMMOptics, TMMOptics and ThreeOmega.
+A bunch of functions and recipes are included ([PlottingTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlottingTools.jl)) for convenience to plot results from `fit_tmm_optics`, `tmm_optics` and `three_omega`.
 
 Examples are added inside each of the main functions to describe their functionality.
 
