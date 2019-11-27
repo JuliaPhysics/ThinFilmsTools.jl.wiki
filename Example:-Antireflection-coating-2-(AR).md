@@ -53,8 +53,8 @@ We set the reference wavelength to be 509.8 nm, so the thickness is calculated a
 We solve for the two systems:
 
 ```julia
-sol1 = TMMOptics(beam, layers1; λ0=λ0)
-sol2 = TMMOptics(beam, layers2; λ0=λ0)
+sol1 = tmm_optics(beam, layers1; λ0=λ0)
+sol2 = tmm_optics(beam, layers2; λ0=λ0)
 ```
 
 ### Optional examples to plot results
@@ -63,10 +63,10 @@ We plot the Reflectance spectra for the two systems as follow:
 
 ```julia
 plot(Spectrum1D(),
-     sol1.Beam.λ, sol1.Spectra.Rs, label=L"Ta$_2$O$_5$", 
+     sol1.beam.λ, sol1.Spectra.Rs, label=L"Ta$_2$O$_5$", 
      line=(:solid),
-     ylims=(0.0, 0.025), xlims=(sol1.Beam.λ[1], sol1.Beam.λ[end]))
-plot!(Spectrum1D(), sol2.Beam.λ, sol2.Spectra.Rs,
+     ylims=(0.0, 0.025), xlims=(sol1.beam.λ[1], sol1.beam.λ[end]))
+plot!(Spectrum1D(), sol2.beam.λ, sol2.Spectra.Rs,
       label=L"Y$_2$O$_3$", line=(:dashdot))
 gui()
 ```
