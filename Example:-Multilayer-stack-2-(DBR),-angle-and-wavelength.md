@@ -39,7 +39,7 @@ layers = [l0, l1, l2, l1, l2, l1, l2, l1, l2, l0]
 ### Solve
 
 ```julia
-sol = TMMOptics(beam, layers; λ0=λ0, emfflag=true, h=10, pbgflag=true)
+sol = tmm_optics(beam, layers; λ0=λ0, emfflag=true, h=10, pbgflag=true)
 ```
 
 ### Optional examples to plot results
@@ -48,12 +48,12 @@ We first plot the reflectance for p-TM and s-TE waves:
 
 ```julia
 plot(Spectrum2D(),
-        sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rp,
+        sol.beam.λ, sol.beam.θ, sol.Spectra.Rp,
         title="Reflectance, p-TM", clims=(0.0, 1.0),
 )
 gui()
 plot(Spectrum2D(),
-        sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rs,
+        sol.beam.λ, sol.beam.θ, sol.Spectra.Rs,
         title="Reflectance, s-TE", clims=(0.0, 1.0),
 )
 gui()
@@ -67,23 +67,23 @@ Now the EMF for both types of polarisation, for normal incidence and for 15°:
 
 ```julia
 plot(EMF2D(),
-     sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,1,:]),
+     sol.beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,1,:]),
      title="Log EMF intesnsity, p-TM")
 gui()
 
 plot(EMF2D(),
-     sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfs[:,1,:]), 
+     sol.beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfs[:,1,:]), 
      title="Log EMF intesnsity, s-TE")
 gui()
 
 aux1 = Utils.findClosest(sol.Beam.θ, 15.0)
 plot(TMMOplotEMF2D(), 
-     sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,aux1,:]), 
+     sol.beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfp[:,aux1,:]), 
      title="Log EMF intesnsity, p-TM, θ = 15 [°]")
 gui()
 
 plot(TMMOplotEMF2D(), 
-     sol.Beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfs[:,aux1,:]), 
+     sol.beam.λ, sol.Misc.ℓ, log10.(sol.Field.emfs[:,aux1,:]), 
      title="Log EMF intesnsity, s-TE, θ = 15 [°]")
 gui()
 ```
