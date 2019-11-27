@@ -42,21 +42,21 @@ layers = vec([l0 l1 l2 l1 l2 l1 l2 l1 l2 repeat([l1], 1, 10) l2 l1 l2 l1 l2 l1 l
 
 ### Solve
 ```julia
-sol = TMMOptics(beam, layers; λ0 =λ0, emfflag=true, h=10)
+sol = tmm_optics(beam, layers; λ0 =λ0, emfflag=true, h=10)
 ```
 
 ### Optional examples to plot results
 
 ```julia
 plot(Spectrum1D(),
-     sol.Beam.λ, [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(sol.Spectra.Rp.+sol.Spectra.Tp)],
+     sol.beam.λ, [sol.Spectra.Rp, sol.Spectra.Tp, 1.0.-(sol.Spectra.Rp.+sol.Spectra.Tp)],
      label=["Reflectance" "Transmittance" "Absorbance"],
      line=([:solid :dash :dashdot]), xlims=(sol.Beam.λ[1], sol.Beam.λ[end]),
      yaxis=("Transmittance", (0.,1.0)));
 gui()
 
 plot(EMF2D(),
-     sol.Beam.λ, sol.Misc.ℓ, sol.Field.emfp[:,1,:])
+     sol.beam.λ, sol.Misc.ℓ, sol.Field.emfp[:,1,:])
 gui()
 
 plot(RIprofile(), sol)
