@@ -36,7 +36,7 @@ y_data = Utils.voigtian(x, seed1) .+ randn(len_x)
 
 We run the optimiser and plot the results:
 ```julia
-sol = FitCurveModel(:voigtian, x, y_data, seed1)
+sol = fit_curve_model(:voigtian, x, y_data, seed1)
 plot(FitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
@@ -51,7 +51,7 @@ seed2 = [[0.0], # offset
          [10.0, -1.6, 0.0, 1.53], # first peak
          [24.0, 5.0, 0.0, 1.53]] # second peak
 y_data = Utils.voigtian(x, seed2) .+ randn(len_x)
-sol = FitCurveModel(:voigtian, x, y_data, seed2)
+sol = fit_curve_model(:voigtian, x, y_data, seed2)
 plot(FitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
