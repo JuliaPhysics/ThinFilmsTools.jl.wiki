@@ -42,10 +42,10 @@ layers = [ LayerTMMO(RIdb.dummy(beam.λ, 1., 0.)),
 
 ### Call the main script
 
-After defining the parameters we call the main function for it `TMMOptics` and store the results in `sol`:
+After defining the parameters we call the main function for it `tmm_optics` and store the results in `sol`:
 
 ```julia
-sol = TMMOptics(beam, layers; λ0=λ0)
+sol = tmm_optics(beam, layers; λ0=λ0)
 ```
 
 ### Optional examples to plot results
@@ -54,11 +54,11 @@ We plot the reflectance for both polarizations and the ratio:
 
 ```julia
 plot(SpectrumAngle1D(), 
-     sol.Beam.θ, [sol.Spectra.Rp[1,:], sol.Spectra.Rs[1,:],
+     sol.beam.θ, [sol.Spectra.Rp[1,:], sol.Spectra.Rs[1,:],
      sol.Spectra.Rs[1,:]./sol.Spectra.Rp[1,:]./1000.],
      label=["p-wave" "s-wave" "(Rs/Rp)/1000"],
      line=([:solid :dash :dashdot]),
-     xlims=(sol.Beam.θ[1], sol.Beam.θ[end]), yaxis=("Reflectance", (0.,0.2)))
+     xlims=(sol.beam.θ[1], sol.Beam.θ[end]), yaxis=("Reflectance", (0.,0.2)))
 gui()
 ```
 
