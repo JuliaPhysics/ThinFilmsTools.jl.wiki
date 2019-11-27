@@ -24,9 +24,9 @@ f = exp10.(LinRange(0, 9, 1500))
 # Power [W] = current^2 * resistance
 p = 0.030^2*22.11
 # Heater thermal resistance
-ρh = [0. 0.]
+ρh = [0.0 0.0]
 # Interface thermal resistances
-thresistances = [0.]
+thresistances = [0.0]
 ```
 
 ### Wrap information into structures
@@ -36,7 +36,7 @@ We construct the system of layers where the heater is at the top and the substra
 ```julia
 layers = [
    LayerTOM(310.0, 1.0, 0.2e-6, 2.441e6), # heater
-   LayerTOM(160.0, 1.0, 525.0e-6, 2320*700.), # substrate
+   LayerTOM(160.0, 1.0, 525.0e-6, 2320*700.0), # substrate
 ]
 hgeometry = HeaterGeometry(b, l, ρh)
 source = Source(p, f)
@@ -45,7 +45,7 @@ source = Source(p, f)
 ### Solve
 
 ```julia
-sol = ThreeOmega(layers, hgeometry, source, thresistances; int_limit=5.0e6)
+sol = three_omega(layers, hgeometry, source, thresistances; int_limit=5.0e6)
 ```
 
 ### Plot results
