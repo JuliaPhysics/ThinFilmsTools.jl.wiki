@@ -50,7 +50,7 @@ f = [0.0,0.25,0.5,0.75,1.0]
 ϵₘ = 2.1*ones(length(ϵg))
 n = sqrt.([ϵg ϵₘ])
 for i in eachindex(f)
-    neff = RI.lorentzlorenz(f[i], n)
+    neff = RI.lorentz_lorenz(f[i], n)
     plot!(plt, real.(ϵg), real.(neff.^2), label="f = $(f[i])", line=(lww[i], lss[i]))
 end
 xaxis!("Guest dielectric constant, ϵg")
