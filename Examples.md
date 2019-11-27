@@ -1,12 +1,12 @@
 Compendium of all of the examples listed in different sections of ThinFilmsTools.jl.
 
-## ThreeOmega
+## Three omega, thermal simulations
 
 * [Example: Heater on a substrate](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Heater-on-a-substrate-(single-layer))
 * [Example: Heater on two layers](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Heater-on-two-layers)
 * [Example: Heater on three layers](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Heater-on-three-layers)
 
-## TMMOptics
+## Thin film optics simulations
 
 * [Example: Thin film single layer](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Thin-film-single-layer)
 * [Example: Brewster's angle](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Brewster's-angle)
@@ -17,7 +17,7 @@ Compendium of all of the examples listed in different sections of ThinFilmsTools
 * [Example: Omnidirectional mirror](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Omnidirectional-mirror)
 * [Example: Fabry-Perot/Microcavity](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fabry-Perot-type-multilayer-(Microcavity))
 
-## FitTMMOptics
+## Thin film optics fitting parameters
 
   * [Example: Fit single layer reflectance spectrum](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-reflectance)
   * [Example: Fit single layer reflectance spectrum with SolutionSpaceEMA](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-reflectance-spectrum-with-SolutionSpaceEMA)
@@ -29,7 +29,7 @@ Compendium of all of the examples listed in different sections of ThinFilmsTools
  * [Example: Fit single layer ellipsometry 1](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Fit-single-layer-ellipsometry-1)
  * [Example: Fit single layer ellipsometry 2 (with BlackBoxOptim)](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Fit-single-layer-ellipsometry-2-(with-BlackBoxOptim))
 
-## FitCurveModel
+## Bell-shape spectral curves fitting parameters
 
 * [Example: Gaussian model](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Gaussian-model)
 * [Example: Lorentzian model](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Example:-Lorentzian-model)
