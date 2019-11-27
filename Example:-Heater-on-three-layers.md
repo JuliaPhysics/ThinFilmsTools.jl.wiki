@@ -38,7 +38,7 @@ layers = [
    LayerTOM(310.0, 1.0, 0.2e-6, 2.441e6), # heater
    LayerTOM(1.0, 1.0, 1.0e-6, 2320*700.0), # specimen_1
    LayerTOM(0.1, 1.0, 1.0e-6, 2320*700*0.1), # specimen_2
-   LayerTOM(160.0, 1.0, 525.0e-6, 2320*700.), # substrate
+   LayerTOM(160.0, 1.0, 525.0e-6, 2320*700.0), # substrate
 ]
 hgeometry = HeaterGeometry(b, l, ρh)
 source = Source(p, f)
@@ -47,7 +47,7 @@ source = Source(p, f)
 ### Solve
 
 ```julia
-sol = ThreeOmega(layers, hgeometry, source, thresistances)
+sol = three_omega(layers, hgeometry, source, thresistances)
 ```
 
 ### Plot results
