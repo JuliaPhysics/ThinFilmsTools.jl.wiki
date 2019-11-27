@@ -1,4 +1,4 @@
-The example here will use a custom-built [Gaussian](https://en.wikipedia.org/wiki/Normal_distribution) shape line with one and two modes and fit them using the FitCurveModel tool.
+The example here will use a custom-built [Gaussian](https://en.wikipedia.org/wiki/Normal_distribution) shape line with one and two modes and fit them using the `fit_curve_model` tool.
 
 The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitBellShapes.jl).
 
@@ -34,7 +34,7 @@ y_data = Utils.gaussian(x, seed1) .+ randn(len_x)
 
 We run the optimiser and plot the results:
 ```julia
-sol = FitCurveModel(:gaussian, x, y_data, seed1)
+sol = fit_curve_model(:gaussian, x, y_data, seed1)
 plot(FitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
@@ -49,7 +49,7 @@ seed2 = [[1.0], # offset
          [15.0, -1.0, sqrt(0.2)], # first peak
          [10.0, 1.5, sqrt(0.1)]] # second peak
 y_data = Utils.gaussian(x, seed2) .+ randn(len_x)
-sol = FitCurveModel(:gaussian, x, y_data, seed2)
+sol = fit_curve_model(:gaussian, x, y_data, seed2)
 plot(FitSpectrum(), x, y_data, sol.ymodel)
 gui()
 ```
