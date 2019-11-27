@@ -1,4 +1,4 @@
-The example here will use a custom-built [Voigtian](https://en.wikipedia.org/wiki/Voigt_profile) shape line with one and two modes and fit them using the FitCurveModel tool.
+The example here will use a custom-built [Voigtian](https://en.wikipedia.org/wiki/Voigt_profile) shape line with one and two modes and fit them using the `fit_curve_model` tool.
 
 The complete code can be found [here](https://github.com/lnacquaroli/ThinFilmsTools.jl/blob/master/examples/fitBellShapes.jl).
 
