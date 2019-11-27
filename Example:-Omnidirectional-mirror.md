@@ -49,7 +49,7 @@ layers = [l0, l1, l2, l1, l2, l1, l2, l1, l2, l1, l3]
 ### Solve
 
 ```julia
-sol = TMMOptics(beam, layers; λ0=λ0, pbgflag=true)
+sol = tmm_optics(beam, layers; λ0=λ0, pbgflag=true)
 ```
 
 ### Optional examples to plot results
@@ -57,23 +57,23 @@ sol = TMMOptics(beam, layers; λ0=λ0, pbgflag=true)
 Let's first plot the spectra for 0, 45 and 80 degrees:
 
 ```julia
-t45 = Utils.findClosest(sol.Beam.θ, 45.0)
-t80 = Utils.findClosest(sol.Beam.θ, 80.0)
+t45 = Utils.find_closest(sol.beam.θ, 45.0)
+t80 = Utils.find_closest(sol.beam.θ, 80.0)
 
 p1 = plot(Spectrum1D(),
           sol.Beam.λ, [sol.Spectra.Rp[:,1,:], sol.Spectra.Rs[:,1,:]],
           label=["p-wave" "s-wave"], yaxis=("Reflectance", (0., 1.)),
-          xlims=(sol.Beam.λ[1], sol.Beam.λ[end]),
+          xlims=(sol.beam.λ[1], sol.beam.λ[end]),
           title=(L"$\theta$ = 0 [$\degree$]"));
 p2 = plot(Spectrum1D(),
-          sol.Beam.λ, [sol.Spectra.Rp[:,t45,:], sol.Spectra.Rs[:,t45,:]],
+          sol.beam.λ, [sol.Spectra.Rp[:,t45,:], sol.Spectra.Rs[:,t45,:]],
           label=["p-wave" "s-wave"], yaxis=("Reflectance", (0., 1.)),
-          xlims=(sol.Beam.λ[1], sol.Beam.λ[end]),
+          xlims=(sol.beam.λ[1], sol.beam.λ[end]),
           title=(L"$\theta$ = 45 [$\degree$]"));
 p3 = plot(Spectrum1D(),
           sol.Beam.λ, [sol.Spectra.Rp[:,t80,:], sol.Spectra.Rs[:,t80,:]],
           label=["p-wave" "s-wave"], yaxis=("Reflectance", (0., 1.)),
-          xlims=(sol.Beam.λ[1], sol.Beam.λ[end]),
+          xlims=(sol.beam.λ[1], sol.beam.λ[end]),
           title=(L"$\theta$ = 80 [$\degree$]"));
 plot(p1, p2, p3, layout=(3,1))
 gui()
@@ -85,11 +85,11 @@ And now let's plot the reflectance for both polarization on the entire range of 
 
 ```julia
 plot(Spectrum2D(),
-     sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rp,
+     sol.beam.λ, sol.beam.θ, sol.Spectra.Rp,
      title=("p-wave Reflectance"))
 gui()
 plot(Spectrum2D(),
-     sol.Beam.λ, sol.Beam.θ, sol.Spectra.Rs,
+     sol.beam.λ, sol.beam.θ, sol.Spectra.Rs,
      title=("s-wave Reflectance"))
 gui()
 ```
