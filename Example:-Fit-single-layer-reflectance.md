@@ -49,19 +49,19 @@ Since we have the information about the raw spectrum and the reference spectrum 
 
 ```julia
 # Raw measured spectrum stored in Utils
-Rexp = SpectraDB.SL1ExpSpectrum(beam.λ)
+Rexp = SpectraDB.sl1_exp_spectrum(beam.λ)
 
 # Reference measured spectrum stored in Utils
-Rref = SpectraDB.SL1RefSpectrum(beam.λ)
+Rref = SpectraDB.sl1_ref_spectrum(beam.λ)
 
 # Theoretical reflectance spectrum for the reference
-Rthe = TheoreticalSpectrum(Reflectance(), beam, incident, emergent)
+Rthe = theoretical_spectrum(Reflectance(), beam, incident, emergent)
 
 # Calculate the absolute normalised measured spectra to fit 
-Rexp_norm = NormalizeReflectance(beam.λ, [beam.λ Rexp], [beam.λ Rthe], [beam.λ Rref])
+Rexp_norm = normalize_reflectance(beam.λ, [beam.λ Rexp], [beam.λ Rthe], [beam.λ Rref])
 ```
 
-The module `SpectraDB` is exported by `ThinFilmsTools` and contains a bunch of spectra to load directly. 
+The module `SpectraDB` is exported by `ThinFilmsTools.jl` and contains a bunch of spectra to load directly. 
 
 ### Optimisation
 
@@ -71,7 +71,7 @@ We proceed now with the optimisation process, setting first the `seed` as the in
 seed = [3300, 0.85]
 options = Optim.Options(g_abstol=1e-8, g_reltol=1e-8, iterations=10^5,
                         store_trace=false, show_trace=false)
-solOptim = FitTMMOptics(
+solOptim = fit_tmm_optics(
     Reflectance(Rexp), [seed], beam, layers;
     alg=LBFGS(), options=options,
 )
@@ -100,7 +100,7 @@ Once the process finishes, we plot the results comparing the model reflectance t
 
 ```julia
 plot(FitSpectrum(),
-     solOptim.Beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
+     solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
 gui() # If you are in Atom editor
 ```
 
