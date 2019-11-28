@@ -22,13 +22,13 @@ Examples are posted in the following pages, and the full code for them can be ob
 The typical calling structure is as follow (check out the examples as well):
 
 ```julia
-solution = TMMOptics(
+solution = tmm_optics(
                beam, layers;
                λ0=mean(beam.λ), emfflag=false, h=10, pbgflag=false,
 )
 ```
 
-Where `TMMOptics` is the main function to compute the optical properties using `ThinFilmsTools.jl`.
+Where `tmm_optics` is the main function to compute the optical properties using `ThinFilmsTools.jl`.
 
 ## Input arguments
 
@@ -42,7 +42,7 @@ Where `TMMOptics` is the main function to compute the optical properties using `
 beam = PlaneWave(λ, θ)
 ```
 
-`TMMO1DIsotropic.jl` performs the calculations by default for both types of polarisation, p/TM and s/TE, at every run. For more details see [PlaneWave structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure) inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-structures).
+`tmm_optics` performs the calculations by default for both types of polarisation, p/TM and s/TE, at every run. For more details see [PlaneWave structure](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure) inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-structures).
 
 ### Material type
 
@@ -87,7 +87,7 @@ By default, the code assigns to the reference wavelength the average of the wave
 
 ### `solution` in details
 
-`solutions::NamedTuple` is a structure containing different subfields of outputs depending on their relation (more or less). There are five subfields included in the output:
+`solutions::TMMOptics` is a structure containing different subfields of outputs depending on their relation (more or less). There are five subfields included in the output:
 
 ### Spectra output
 
@@ -157,7 +157,7 @@ By default, the code assigns to the reference wavelength the average of the wave
 
 ### Beam
 
-`solution.Beam`: wraps the information of the input beam with `PlaneWave` structure.
+`solution.beam`: wraps the information of the input beam with `PlaneWave` structure.
 
 ### Information about layers
 
