@@ -46,7 +46,7 @@ solution = fit_tmm_optics(
                ub=1.5.*xinit,
                alpha=false,
                oftype=MeanAbs(),
-               optionsForBBO, --> check at the bottom of the page
+               optionsForBBO, --> [check at the bottom of the page](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMOptics#blackboxoptim-options)
 )
 ```
 
