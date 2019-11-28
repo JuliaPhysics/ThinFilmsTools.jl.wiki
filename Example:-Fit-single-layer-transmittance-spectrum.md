@@ -27,7 +27,7 @@ We define the layers as the incident medium to be air and the substrate is fused
 
 ```julia
 incident = RIdb.air(beam.λ)
-emergent = RIdb.fusedsilicauv(beam.λ)
+emergent = RIdb.fused_silica_uv(beam.λ)
 
 layers = [
    LayerTMMO(incident),
@@ -41,7 +41,7 @@ layers = [
 Get the transmittance spectrum from the spectra database.
 
 ```julia
-Texp = SpectraDB.ScandiaSpectrum(beam.λ)
+Texp = SpectraDB.scandia_spectrum(beam.λ)
 ```
 
 ### Optimisation
@@ -61,13 +61,13 @@ seed = [vcat(95.0, # thickness
         ),
 ]
 
-solOptim = FitTMMOptics(
+solOptim = fit_tmm_optics(
     Transmittance(Texp), seed, beam, layers;
     options=options, alg=LBFGS(),
 )
 
 plot(FitSpectrum(),
-    solOptim.Beam.λ, solOptim.spectrumExp, solOptim.spectrumFit,
+    solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit,
     xaxis=("Wavelength [nm]"), yaxis=("Transmittance"),
 )
 gui()
