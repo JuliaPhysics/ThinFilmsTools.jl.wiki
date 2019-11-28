@@ -17,7 +17,7 @@ Examples are posted in the following pages, and the full code for them can be ob
 To call the main program we can do as follow:
 
 ```julia
-solution = ThreeOmega(layers, hgeometry, source, thresistances;
+solution = three_omega(layers, hgeometry, source, thresistances;
                       int_limit=1.0e6)
 ```
 
@@ -74,7 +74,7 @@ The method implemented here allows us to input the resistances given by the inte
 
 ## Output arguments
 
-`solution::NamedTuple` contains the following fields:
+`solution::ThreeOmega` contains the following fields:
 
 `solution.f`, with the frequency range input.
 
