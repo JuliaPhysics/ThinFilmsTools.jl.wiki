@@ -42,7 +42,7 @@ ThinFilmsTools.jl depends on the following (non-in-Base) packages:
  * [Interpolations.jl](https://github.com/JuliaMath/Interpolations.jl)
  * [Polynomials.jl](https://github.com/JuliaMath/Polynomials.jl)
 
-## Interesting projects
+## Interesting projects I found on github
 
  * [ChemometricsTools.jl](https://github.com/caseykneale/ChemometricsTools.jl)
  * [GPlot.jl](https://github.com/tlienart/GPlot.jl)
