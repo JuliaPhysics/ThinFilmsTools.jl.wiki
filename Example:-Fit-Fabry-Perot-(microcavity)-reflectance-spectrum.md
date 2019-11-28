@@ -60,7 +60,7 @@ order = [1, # incident medium
 ### Absolute reflectance spectrum to fit stored in SpectraDB
 
 ```julia
-Rexp = SpectraDB.FPSpectrum(beam.λ)
+Rexp = SpectraDB.fp_spectrum(beam.λ)
 ```
 
 ### Optimisation
@@ -76,12 +76,12 @@ seed = [
     [76.0, 0.5], # layers[3]
 ]
 
-solOptim = FitTMMOptics(
+solOptim = fit_tmm_optics(
     Reflectance(Rexp), seed, beam, layers;
     order=order, options=options, alg=SAMIN(), lb=0.5.*seed, ub=1.5.*seed,
 )
 
-plot(FitSpectrum(), solOptim.Beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
+plot(FitSpectrum(), solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
 gui()
 ```
 
@@ -112,12 +112,12 @@ seed2 = [
     [0.995], # alpha
 ]
 
-solOptim2 = FitTMMOptics(
+solOptim2 = fit_tmm_optics(
     Reflectance(Rexp), seed2, beam, layers;
     order=order, options=options, alg=SAMIN(), lb=0.5.*seed2, ub=1.5.*seed2, alpha=true,
 )
 
-plot(FitSpectrum(), solOptim2.Beam.λ, solOptim2.spectrumExp, solOptim2.spectrumFit)
+plot(FitSpectrum(), solOptim2.beam.λ, solOptim2.spectrumExp, solOptim2.spectrumFit)
 gui()
 ```
 
