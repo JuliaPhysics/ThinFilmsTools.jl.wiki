@@ -28,7 +28,7 @@ beam = PlaneWave(λ, θ; p=pol)
 ```julia
 # Refractive indices of incident (0) and substrate (2)
 incident = RIdb.air(beam.λ)
-emergent = RIdb.fusedsilicauv(beam.λ)
+emergent = RIdb.fused_silica_uv(beam.λ)
 
 # Define the RI model to use
 layers = [
@@ -41,7 +41,7 @@ layers = [
 ## Experimental spectrum from the SpectraDB
 
 ```julia
-Ψexp, Δexp = SpectraDB.HafniaEllips(beam.λ)
+Ψexp, Δexp = SpectraDB.hafnia_ellips(beam.λ)
 # Spectrum type: ellipsometry with the input experimental spectra
 spectype = Ellipsometry([Ψexp Δexp])
 ```
@@ -66,14 +66,14 @@ ub[1][1] = 200
 lb[1][3] = 4.0
 ub[1][3] = 6.0
 
-solOptim = FitTMMOptics(
+solOptim = fit_tmm_optics(
     spectype, seed, beam, layers;
     alg=:BBO,
     SearchRange=Utils.unfoldbnd(lb,ub),
 )
 
 plot(FitSpectrumEllip(),
-    solOptim.Beam.λ, solOptim.spectrumExp, solOptim.spectrumFit,
+    solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit,
     xaxis=("Wavelength [nm]"),
 )
 gui()
