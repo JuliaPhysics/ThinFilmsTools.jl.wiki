@@ -46,7 +46,7 @@ solution = fit_tmm_optics(
                ub=1.5.*xinit,
                alpha=false,
                oftype=MeanAbs(),
-               optionsForBBO, --> [check at the bottom of the page](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMOptics#blackboxoptim-options)
+               optionsForBBO, --> check below the BlackBoxOptim options
 )
 ```
 
@@ -198,7 +198,7 @@ SumMeanAbs() -> sum(_mse + _sse)/size(Xexp, 1) -> approximated to χ²
 
 ### BlackBoxOptim options
 
-The `optionsForBBO` refers to the optional arguments that can be passed to the BlackBoxOptim algorithms. The options that are available are as follow:
+Once you set the `alg=:BBO` you can pass the other optional arguments for the BlackBoxOptim algorithms. The options that are available are as follow:
 
 ```julia
     SearchRange=(-1.0, 1.0),
@@ -223,7 +223,7 @@ The `optionsForBBO` refers to the optional arguments that can be passed to the B
     SaveParameters=false,
     SearchSpace=false,
     NumRepetitions=1,
-    RandomizeRngSeed=true,
+    RandomizeRngSeed=true
 ```
 
 For more information about them check the [BlackBoxOptim.jl](https://github.com/robertfeldt/BlackBoxOptim.jl) site and the `BlackBoxOptim.DefaultParameters`.
