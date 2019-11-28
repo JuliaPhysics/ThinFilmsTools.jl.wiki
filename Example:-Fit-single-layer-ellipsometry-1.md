@@ -22,7 +22,7 @@ beam = PlaneWave(200:2100, [60.])
 ```julia
 # Refractive indices of media
 incident = RIdb.air(beam.λ)
-emergent = RIdb.fusedsilicauv(beam.λ)
+emergent = RIdb.fused_silica_uv(beam.λ)
 
 # Define the RI model to use
 layers = [
@@ -34,7 +34,7 @@ layers = [
 
 ### Measured spectra from DB
 ```julia
-Ψexp, Δexp = SpectraDB.TantalaSpectrum(beam.λ)
+Ψexp, Δexp = SpectraDB.tantala_spectrum(beam.λ)
 ```
 
 ### Optimisation
@@ -60,7 +60,7 @@ options = Optim.Options(
 );
 
 # Solve with LBFGS()
-solOptim0 = FitTMMOptics(
+solOptim0 = fit_tmm_optics(
     spectype, seed, beam, layers;
     options=options, alg = LBFGS(), oftype=SumMeanAbs(),
 )
@@ -77,12 +77,12 @@ ub[1][1] = 1.2.*solOptim0.optParams[1][1]
 lb[1][3] = 3.0
 ub[1][3] = 6.0
 
-solOptim = FitTMMOptics(
+solOptim = fit_tmm_optics(
     spectype, solOptim0.optParams, beam, layers;
     options=options, alg=SAMIN(), lb=lb, ub=ub, oftype=SumMeanAbs(),
 )
 plot(FitSpectrumEllip(),
-    solOptim.Beam.λ, solOptim.spectrumExp, solOptim.spectrumFit,
+    solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit,
     xaxis=("Wavelength [nm]"),
 )
 gui()
