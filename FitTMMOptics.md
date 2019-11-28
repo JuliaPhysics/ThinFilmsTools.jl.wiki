@@ -1,18 +1,18 @@
 This function is used in the fitting procedure, to fit a reflection or transmission spectrum of a thin-film system using the [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/) and the [BlackBoxOptim.jl](https://github.com/robertfeldt/BlackBoxOptim.jl) packages. The idea is to fit an input spectrum (usually an experimental spectrum) to a theoretical one based on an index of refraction model.
 
-The theory behind it is the same as the one developed for [TMMOptics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics), as it uses the same functions. The idea of the package is to help with the construction of the system of interest and perform the optimisation of the thickness and the parameters of the index of refraction model. The models used here available within the [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) module.
+The theory behind it is the same as the one developed for the [Thin-film optics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics), as it uses the same functions. The idea of the package is to help with the construction of the system of interest and perform the optimisation of the thickness and the parameters of the index of refraction model. The models used here available within the [RefractiveIndicesModels.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/RefractiveIndicesModels.jl) module.
 
 By default uses the `mean(abs2.(Xexp .- X)./σ)` as the objective function, where `Xexp` and `X` are the experimental and modelled spectra, and `σ` is the standard deviation of the spectrum for each wavelength. Other metric options are available as well.
 
 [BlackBoxOptim.jl](https://github.com/robertfeldt/BlackBoxOptim.jl) is a global optimization package and all the algorithms are supported and the options can be passed as well. This option is actually faster when exploring data you don not know a priori. It does not use any gradient information.
 
-From [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/), the `SAMIN()` (default), `LBFGS()`, `NewtonTrustRegion()` and `NelderMead()` are the supported. The `LBFGS()` and `NewtonTrustRegion()` require the jacobian (gradient) and hessian to perform the optimisation, but the procedure run using the auto-differentiation from Optim.jl. This makes the optimisation computation heavier, but for two or three parameters, `LBFGS()` and `NewtonTrustRegion()` work well. Otherwise, the `SAMIN()` is the way to go as it supports boundaries to the parameters. If one knows well the system to fit and what the parameters look like, then you can try the `LBFGS()` right away. However, if one is lost about the values of the parameters, the best choice is the `SAMIN()` (and patience). For convergence speed on `SAMIN()` one can play with the algorithm's options. Another way to get into the rough idea of the parameters to fit is by performing simulations with the `TMMOptics` function setting up the system to fit, and changing the parameters manually with some insight from other materials.
+From [Optim.jl](https://julianlsolvers.github.io/Optim.jl/stable/), the `SAMIN()` (default), `LBFGS()`, `NewtonTrustRegion()` and `NelderMead()` are the supported. The `LBFGS()` and `NewtonTrustRegion()` require the jacobian (gradient) and hessian to perform the optimisation, but the procedure run using the auto-differentiation from Optim.jl. This makes the optimisation computation heavier, but for two or three parameters, `LBFGS()` and `NewtonTrustRegion()` work well. Otherwise, the `SAMIN()` is the way to go as it supports boundaries to the parameters. If one knows well the system to fit and what the parameters look like, then you can try the `LBFGS()` right away. However, if one is lost about the values of the parameters, the best choice is the `SAMIN()` (and patience). For convergence speed on `SAMIN()` one can play with the algorithm's options. Another way to get into the rough idea of the parameters to fit is by performing simulations with the `tmm_optics` function setting up the system to fit, and changing the parameters manually with some insight from other materials.
 
 **Note**: When using an effective medium approximation to fit a layer keep in mind that only two components can build up that layer, i.e., only two indices of refraction can be set per layer. This is not a restriction from the models (except for the Bruggeman and Monecke) since they accept multi-component input, but of the design.
 
 ## Main structures
 
-The structures used here are very much the same as those in the `TMMOptics` to construct the system and are described in [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
+The structures used here are very much the same as those in the `tmm_optics` to construct the system and are described in [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-Structures).
 
 ## Examples
 
@@ -33,7 +33,7 @@ Examples are posted in the following pages, and the full code for them can be ob
 The typical calling structure is as follow (check out the examples as well):
 
 ```julia
-solution = FitTMMOptics(
+solution = fit_tmm_optics(
                specType,
                seed,
                beam,
@@ -46,11 +46,11 @@ solution = FitTMMOptics(
                ub=1.5.*xinit,
                alpha=false,
                oftype=MeanAbs(),
-               optionsForBBO, --> check below
+               optionsForBBO, --> check at the bottom of the page
 )
 ```
 
-where `FitTMMOptics` is the main function to fit the optical constants.
+where `fit_tmm_optics` is the main function to fit the optical constants.
 
 ## Input arguments
 
@@ -64,7 +64,7 @@ Notice that for the `Ellipsometry([Ψ Δ])` option, the inputs are the `Ψ` and 
 
 ### Initial parameters
 
-To optimise the parameters, you need to input and initial estimation of them. This is not a minor matter, as it is always better to know your system before performing the optimisation and input the best initial guess as possible. This indeed will help to a faster optimisation process and also to a better physical meaning of the parameters. You can always try to simulate your system first with [TMMOptics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics) have an idea of where you are standing. 
+To optimise the parameters, you need to input and initial estimation of them. This is not a minor matter, as it is always better to know your system before performing the optimisation and input the best initial guess as possible. This indeed will help to a faster optimisation process and also to a better physical meaning of the parameters. You can always try to simulate your system first with [Thin-film optics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics) have an idea of where you are standing. 
 
 The `seed::Array{Array{Float64,1},1}` is constructed in a special way to cope with the quirks of the package. For instance, for a single layer on a substrate, we could do:
 
@@ -98,7 +98,7 @@ The parameters required by each model built inside the package are described in 
 
 ### LightSource type
 
-`beam::PlaneWave` can be constructed using the PlaneWave subtype of LightSource. It usually wraps the wavelength range, the angles of incidence and the polarisation. The main difference from the way used in [TMMOptics.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics.jl) is that you have to define the optional parameter `p` for the polarisation, which defaults to `0.5`. The reason is that the optimisation is carried out over a single modelled spectrum which is basically calculated as a polarisation averaged using `p` as weight. For more details see [PlaneWave](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure) structure inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-structures).
+`beam::PlaneWave` can be constructed using the PlaneWave subtype of LightSource. It usually wraps the wavelength range, the angles of incidence and the polarisation. The main difference from the way used in `tmm_optics` is that you have to define the optional parameter `p` for the polarisation, which defaults to `0.5`. The reason is that the optimisation is carried out over a single modelled spectrum which is basically calculated as a polarisation averaged using `p` as weight. For more details see [PlaneWave](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/PlaneWave-structure) structure inside [Common Structures](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/Common-structures).
 
 For example:
 
@@ -230,7 +230,7 @@ For more information about them check the [BlackBoxOptim.jl](https://github.com/
 
 ## Output argument
 
-The `solution` is a NamedTuple structure with the following fields:
+The `solution::FitTMMOptics` structure contains the following fields:
 
  * `OptimSolverInfo`: Status info from the Optim solver
 
@@ -242,6 +242,6 @@ The `solution` is a NamedTuple structure with the following fields:
 
  * `objfunMin`: Optimum value of objective function MSE
 
- * `Beam`: Structure of the light used
+ * `beam`: Structure of the light used
 
  * `fitOptions`: NamedTuple with information about the fitting procedure
