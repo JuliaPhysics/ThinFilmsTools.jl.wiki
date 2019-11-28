@@ -17,12 +17,12 @@ using ThinFilmsTools
 
 Since we do not have a two layer system available, and for simplicity, we create the reflectance spectrum using the `TMMOptics` function.
 ```julia
-function bilayerReflectance(beam, incident, emergent)
+function bilayer_reflectance(beam, incident, emergent)
     layers2 = [ LayerTMMO(incident),
                 LayerTMMO(RI.looyenga([0.70 1.0-0.70],[incident emergent]); d=300.),
                 LayerTMMO(RIdb.glass(beam.λ./1e3); d=250.),
                 LayerTMMO(emergent) ]
-    sol = TMMOptics(beam, layers2)
+    sol = tmm_optics(beam, layers2)
     return vec(beam.p.*sol.Spectra.Rp .+ (1.0 - beam.p).*sol.Spectra.Rs)
 end
 ```
@@ -41,7 +41,7 @@ beam = PlaneWave(λ, θ; p=pol)
 
 ### Create the absolute reflectance spectrum to fit
 ```julia
-Rexp_norm = bilayerReflectance(beam, incident, emergent)
+Rexp_norm = bilayer_reflectance(beam, incident, emergent)
 ```
 
 ### System of layers to fit
@@ -74,12 +74,12 @@ seed = [
    vcat(250.0, [1.0, 0.23, 1.0, 6e-3, 2e-2, 1e-2]),
 ]
 
-solOptim = FitTMMOptics(
+solOptim = fit_tmm_optics(
     Reflectance(Rexp_norm), seed, beam, layers;
     options=options, alg=SAMIN(), lb=0.5.*seed, ub=1.5.*seed,
 )
 
-plot(FitSpectrum(), solOptim.Beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
+plot(FitSpectrum(), solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
 gui()
 ```
 
