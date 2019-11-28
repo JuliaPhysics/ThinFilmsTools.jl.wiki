@@ -43,30 +43,28 @@ layers = [
 We use the information stored in the `SpectraDB` database and normalise the reflection measurement to obtain the absolute one.
 ```julia
 # Raw measured spectrum stored in Utils
-Rexp = SpectraDB.SL2ExpSpectrum(beam.λ)
+Rexp = SpectraDB.sl2_exp_spectrum(beam.λ)
 
 # Reference measured spectrum stored in Utils
-Rref = SpectraDB.SL2RefSpectrum(beam.λ)
+Rref = SpectraDB.sl2_ref_spectrum(beam.λ)
 
 # Theoretical reflectance spectrum for the reference
-Rthe = TheoreticalSpectrum(Reflectance(), beam, incident, emergent)
+Rthe = theoretical_spectrum(Reflectance(), beam, incident, emergent)
 
 # Calculate the absolute normalised measured spectra to fit 
-Rexp_norm = NormalizeReflectance(beam.λ, [beam.λ Rexp], [beam.λ Rthe], [beam.λ Rref])
+Rexp_norm = normalize_reflectance(beam.λ, [beam.λ Rexp], [beam.λ Rthe], [beam.λ Rref])
 ```
 
 ### Solution space exploration
 
-We explore the solution space by selecting a range of values for the optimisation parameters, thickness, and porosity. Remember that `SpaceSolution2D` only works with two parameters. We create boundaries using the `BoundariesFit` structure.
-
-When using `SolutionSpaceEMA`, remember that the instead of fitting the thickness in the first parameter, we fit the optical thickness, i.e., the thickness times the average index of refraction of the layer over the wavelength. After, we plot the results.
+We explore the solution space by selecting a range of values for the optimisation parameters, thickness, and porosity. Remember that `space_solution_ema` only works with two parameters. We create boundaries using the `BoundariesFit` structure. Also, when using `space_solution_ema`, instead of fitting the thickness in the first parameter, we fit the optical thickness, i.e., the thickness times the average index of refraction of the layer over the wavelength. After, we plot the results.
 
 ```julia
 # Boundaries for the space solution and number of grid points
 b = BoundariesFit(7000.0, 7300.0, 0.5, 0.65)
 
 # Brute force search
-sol = SolutionSpaceEMA(Reflectance(Rexp_norm), b, beam, layers)
+sol = space_solution_ema(Reflectance(Rexp_norm), b, beam, layers)
 
 plot(SpaceSolution(),
      sol.od, sol.p, sol.solSpace,
@@ -100,12 +98,12 @@ options = Optim.Options(
     g_abstol=1e-8, g_reltol=1e-8, iterations=10^5, store_trace=true, show_trace=false,
 )
 
-solOptim = FitTMMOptics(
+solOptim = fit_tmm_optics(
      Reflectance(Rexp_norm), [seed], beam, layers;
      options=options, alg=SAMIN(), lb=[0.8.*seed], ub=[1.2.*seed],
 )
 
-plot(FitSpectrum(), solOptim.Beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
+plot(FitSpectrum(), solOptim.beam.λ, solOptim.spectrumExp, solOptim.spectrumFit)
 gui()
 ```
 
