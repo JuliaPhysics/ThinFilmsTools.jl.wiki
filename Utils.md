@@ -34,18 +34,18 @@ julia> ?
 help?> Utils.averagePolarisation
   Return the polarisation averaged spectrum.
   
-      X = Utils.averagePolarisation(pol, Xp, Xs)
+      X = Utils.average_polarisation(pol, Xp, Xs)
   
           pol: indicates the polarisation (1.0 = p, 0.0 = s, between 0.0 and 1.0 = average)
           Xp: p/TM polarisation quantity (e.g. Rp)
           Xs: s/TE polarisation quantity (e.g. Rs)
           Xavg: unpolarized quantity = pol*Rp + (1.0 - pol)*Rs
 
-help?> Utils.bbRadiation
+help?> Utils.blackbody_radiation
   Returns the spectral radiance (W·sr^-1·m^-3), given the
 wavelength (m) and the absolute temperature (K).
   
-  	B = Utils.bbRadiation(λ, T)
+  	B = Utils.blackbody_radiation(λ, T)
   
   		λ: range of wavelengths [m]
   		T: range of temperatures [K]
