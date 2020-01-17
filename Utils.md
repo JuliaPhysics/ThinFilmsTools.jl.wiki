@@ -31,7 +31,7 @@ julia> Utils.Info()
 Also, you can check the information per functions:
 ```julia
 julia> ?
-help?> Utils.averagePolarisation
+help?> Utils.average_polarisation
   Return the polarisation averaged spectrum.
   
       X = Utils.average_polarisation(pol, Xp, Xs)
