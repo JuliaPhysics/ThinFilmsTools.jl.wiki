@@ -72,17 +72,17 @@ help?> Utils.gaussian
   
   Source: https://en.wikipedia.org/wiki/Normal_distribution
 
-help?> Utils.savitzkyGolay
+help?> Utils.savitzky_golay
   Implementation of the Savitzky-Golay filter of window half-width M and degree N.
   
-    y = Utils.savitzkyGolay(m, n, x)
+    y = Utils.savitzky_golay(m, n, x)
         m: is the number of points before and after to interpolate, the full width
            of the window is 2m+1.
         n: is the polynomial order (must be lower than window size).
         x: unfiltered data vector.
         y: filtered data vector.
   
-    sgf = Utils.savitzkyGolay(m, n)
+    sgf = Utils.savitzky_golay(m, n)
             m: is the number of points before and after to interpolate, the full width
                of the window is 2m+1.
             n: is the polynomial order (must be lower than window size).
@@ -91,18 +91,5 @@ help?> Utils.savitzkyGolay
   
   Adapted from https://gist.github.com/jiahao/b8b5ac328c18b7ae8a17
 
-help?> Utils.savitzkyGolay2
-  Polynomial smoothing with the Savitzky Golay filters.
-  
-    ysmooth = Utils.savitzkyGolay2(m,n,x; deriv=0)
-  
-        x: array of noisy data to smooth
-        m: Window size must be an odd integer
-        n: Polynomial order must me lower than window size
-            deriv: Derivative order to slice out
-  
-        ysmooth: smoothed data
-  
-  Sources: https://github.com/BBN-Q/Qlab.jl/blob/master/src/SavitskyGolay.jl
 ```
 
