@@ -74,22 +74,17 @@ help?> Utils.gaussian
 
 help?> Utils.savitzky_golay
   Implementation of the Savitzky-Golay filter of window half-width M and degree N.
+	y = Utils.savitzky_golay(signal, window_size, order; deriv=0, rate=1)
+		order: is the polynomial order (must be lower than window_size).
+		signal: unfiltered data vector.
+		sg: solution
+			y: filtered signal
+			params: input parameters
+			coeff: coefficients
   
-    y = Utils.savitzky_golay(m, n, x)
-        m: is the number of points before and after to interpolate, the full width
-           of the window is 2m+1.
-        n: is the polynomial order (must be lower than window size).
-        x: unfiltered data vector.
-        y: filtered data vector.
-  
-    sgf = Utils.savitzky_golay(m, n)
-            m: is the number of points before and after to interpolate, the full width
-               of the window is 2m+1.
-            n: is the polynomial order (must be lower than window size).
-            sgf: Savitzky-Golay filter object.
-                 Then you can use it as: sgf(x)
-  
-  Adapted from https://gist.github.com/jiahao/b8b5ac328c18b7ae8a17
+ References:
+ https://scipy-cookbook.readthedocs.io/items/SavitzkyGolay.html
+ https://stackoverflow.com/a/48421852
 
 ```
 
