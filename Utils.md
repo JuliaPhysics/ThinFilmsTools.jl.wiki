@@ -15,7 +15,6 @@ julia> Utils.Info()
 	wavelength2rgb(λ)
 	simple_moving_average(x)
         exponential_moving_average(x)
-	savitzky_golay(y, window_size, order; deriv=0, rate=1)
 	flatten_arrays(x)
 	array_arrays(x, y)
 	average_polarisation(pol, Xp, Xs)
@@ -71,20 +70,6 @@ help?> Utils.gaussian
             i = 1,...,n
   
   Source: https://en.wikipedia.org/wiki/Normal_distribution
-
-help?> Utils.savitzky_golay
-  Implementation of the Savitzky-Golay filter of window half-width M and degree N.
-	y = Utils.savitzky_golay(signal, window_size, order; deriv=0, rate=1)
-		order: is the polynomial order (must be lower than window_size).
-		signal: unfiltered data vector.
-		sg: solution
-			y: filtered signal
-			params: input parameters
-			coeff: coefficients
-  
- References:
- https://scipy-cookbook.readthedocs.io/items/SavitzkyGolay.html
- https://stackoverflow.com/a/48421852
 
 ```
 
