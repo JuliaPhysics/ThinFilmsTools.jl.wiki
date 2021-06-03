@@ -17,7 +17,7 @@ Examples are posted in the following pages, and the full code for them can be ob
 In order to use this module we can invoke as follow:
 
 ```julia
-solFC = FitCurveModel(
+solFC = fit_curve_model(
           model,
           x_data,
           y_data,
