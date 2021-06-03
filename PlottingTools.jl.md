@@ -1,4 +1,4 @@
-This module contains a bunch of functions and recipes for convenience to plot results from [TMMOptics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/TMMOptics), [FitTMMOptics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitTMMOptics) and [ThreeOmega](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/ThreeOmega). It can also serve for solutions from [FitCurveModel](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/FitCurveModel).
+This module contains a bunch of functions and recipes for convenience to plot results from [tmm_optics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/tmm_optics), [fit_tmm_optics](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/fit_tmm_optics) and [three_omega](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/three_omega). It can also serve for solutions from [fit_curve_model](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/fit_curve_model).
 
 This is an optional module that exports functions for convenience, otherwise, you can use your own. All the recipes are based on [RecipesBase.jl](https://github.com/JuliaPlots/RecipesBase.jl) so you need to load [Plots.jl]((https://github.com/JuliaPlots/Plots.jl)) when using any of the functions as below. To install `Plots`, type:
 
@@ -7,31 +7,24 @@ julia> ]
 pkg> add Plots
 ```
 
-Plots.jl has different backends for plotting. One of them is [PyPlot.jl](https://github.com/JuliaPy/PyPlot.jl) which is a wrapper around [Matplotlib](https://matplotlib.org/) library. You can install it by typing:
+Plots.jl has different backends for plotting. By default, uses [GR.jl](https://github.com/jheinen/GR.jl), which is installed with `Plots`. Another alternative is [PyPlot.jl](https://github.com/JuliaPy/PyPlot.jl), which is a wrapper around [Matplotlib](https://matplotlib.org/) library. You can install it by typing:
 
 ```julia
 julia> ]
 pkg> add PyPlot
 ```
 
-from the REPL. Check the [PyPlot.jl](https://github.com/JuliaPy/PyPlot.jl#installation) installation for details. Another alternative is using the [GR.jl](https://github.com/jheinen/GR.jl) backend, which can be installed by
-
-```julia
-julia> ]
-pkg> add GR
-```
-
 If you don't feel like using the PlottingTools.jl, you can load the plotting library you desire, and use it instead. Check the visualization ecosystem available in Julia [here](https://julialang.org/#tab-viz).
 
 ## PlottingTools.jl options
 
-### TMMOptics
+### tmm_optics
 
-The options to plot the results from `TMMOptics` are more numerous given the number of results obtained from running this method.
+The options to plot the results from `tmm_optics` are more numerous given the number of results obtained from running this method.
 
 #### Plot spectra 1D for wavelengths
 
-Plot the spectrum of reflectance, transmittance or/and absorbance as a function of the wavelength.
+Plot the spectrum of reflectance, transmittance, or/and absorbance as a function of the wavelength.
 
 ```julia
 plot(Spectrum1D(), λ, S; s=(640,480))
@@ -42,7 +35,7 @@ where `λ` is the wavelength range, and `S` is the array of spectra.
 
 #### Plot spectra 1D for angles of incidence
 
-Plot the spectrum of reflectance, transmittance or/and absorbance as a function of the angle of incidence.
+Plot the spectrum of reflectance, transmittance, or/and absorbance as a function of the angle of incidence.
 
 ```julia
 plot(SpectrumAngle1D(), θ, S, s=(640,480))
@@ -71,7 +64,7 @@ plot(EMF2D(), λ, ℓ, emf; num_levels=80, s=(640,480))
 gui()
 ```
 
-where `ℓ` is the depth of the multilayer that takes into account the `h` parameter, and `emf` is the selected field distribution to plot.
+where `ℓ` is the depth of the multilayer that takes into account the `h` parameter, and `emf` is the selected field distribution for plotting.
 
 #### EMF plot for depth and angles of incidence
 
@@ -84,13 +77,12 @@ gui()
 
 #### Refractive indices profile
 
-Plot the indices of refraction at certain wavelength (default to λ0) and angle of incidence (default to θ[1]) of a multilayer structure computed from `TMMOptics`.
+Plot the indices of refraction at a certain wavelength (default to λ0) and angle of incidence (default to θ[1]) of a multilayer structure computed from `tmm_optics`.
 
 ```julia
 plot(RIprofile(), solution;
      plotemf=false, wave=:b, λ=[solution.Misc.λ0],
      θ=[solution.Beam.θ[1]], s=(640,480))
-gui()
 ```
 
 If the EMF was also calculated, you can pass `plotemf=true`, then a second plot shows the EMF overlapping the profile of indices of refraction across the multilayer. This is useful to see the field distribution inside the structure. Here, you can pass the optional parameter `wave=:p` for p/TM-wave, or `wave=:s` for the s/TE-wave of the EMF to overlap. By default `wave=:b`, plots both types of polarisation.
@@ -105,13 +97,10 @@ This is used when you computed the photonic dispersion using a range of waveleng
 
 ```julia
 plot(PBGDispersion1D(), solution.Bloch; kpart=:real, wave=:p, s=(640,480))
-gui()
 
 plot(PBGDispersion1Dimre(), solution.Bloch; wave=:p, s=(640,480))
-gui()
 
 plot(PBGDispersion1Dalt(), solution.Bloch; kpart=:real, s=(640,480))
-gui()
 ```
 
 **2D option**
@@ -120,20 +109,17 @@ This is used when you computed the photonic dispersion using a range of waveleng
 
 ```julia
 plot(PBGDispersion2D(), solution.Bloch; wave=:p, s=(640,480), num_levels=90)
-gui()
 
 plot(PBGDispersion2Dalt(), solution.Bloch; s=(640,480), num_levels=90)
-gui()
 ```
 
 These plots also draw the light line and the range to mid-range ratio as described [here](https://science.sciencemag.org/content/282/5394/1679).
 
-### FitTMMOptics
+### fit_tmm_optics
 The results from any of these fitting procedures can be plotted using the following recipe:
 
 ```julia
 plot(FitSpectrum(), solution.Beam.λ, solution.spectrumExp, solution.spectrumFit)
-gui()
 ```
 
 If you used the [`SpaceSolutionEMA`](https://github.com/lnacquaroli/ThinFilmsTools.jl/wiki/SpaceSolutionEMA) function you can also get the map of the objective function as follow:
@@ -141,16 +127,14 @@ If you used the [`SpaceSolutionEMA`](https://github.com/lnacquaroli/ThinFilmsToo
 plot(SpaceSolution(),
      solution.od, solution.p, solution.solSpace,
      xaxis=("Optical thickness [nm]"), yaxis=("Porosity"))
-gui()
 ```
 
-### ThreeOmega
+### three_omega
 
-The results from `ThreeOmega` are quite simple and the recipe to plot them can be invoked as follow:
+The results from `three_omega` are quite simple and the recipe to plot them can be invoked as follow:
 
 ```julia
 plot(TOMPlot(), solution; s=(640,480))
-gui()
 ```
 
-where `solution` is a structure returned by `ThreeOmega`, and `s` is an optional parameter for the size of the figure.
+where `solution` is a structure returned by `three_omega`, and `s` is an optional parameter for the size of the figure.
