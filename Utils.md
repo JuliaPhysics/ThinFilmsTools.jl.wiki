@@ -1,4 +1,4 @@
-This module wraps some useful functions used inside the ThinFilmsTools.jl module.
+This module wraps some useful functions used inside the [ThinFilmsTools.jl](https://github.com/lnacquaroli/ThinFilmsTools.jl) module.
 
 ## Usage
 
