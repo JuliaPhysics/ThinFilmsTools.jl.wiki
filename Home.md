@@ -6,10 +6,10 @@ So far, it includes options for thin-film systems to study optics using a matrix
 
 ## Installation
 
-This package is not yet registered. It can be installed in Julia with the following ([see further](https://docs.julialang.org/en/v1/stdlib/Pkg/index.html#Adding-unregistered-packages-1)):
+This package is registered and can be installed in Julia with the following:
 ```julia
 julia> ]
-pkg> add https://github.com/lnacquaroli/ThinFilmsTools.jl
+pkg> add ThinFilmsTools
 ```
 
 ThinFilmsTools.jl is compatible with Julia version 1.1 or later.
